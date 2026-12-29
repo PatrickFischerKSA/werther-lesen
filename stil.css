@@ -154,3 +154,11 @@ html{scroll-padding-bottom:76px}
 #meinCode,#eingabe{width:100%;padding:12px;font:16px monospace;cursor:text;background:white;border:1px solid var(--rule)}
 @media(max-width:1040px){nav{gap:4px}}
 @media(max-width:540px){nav{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}.brand{grid-column:span 2}#count{grid-column:span 1;white-space:nowrap}nav button,#count{font-size:12px;padding:8px 2px}.brand{font-size:20px}.brand svg{width:22px}}
+#tourStep{width:auto;min-width:0;max-width:70%;color:var(--red);font:600 14px var(--sans);padding:9px 4px;border:0;background:transparent;text-overflow:ellipsis}
+#skip{flex-shrink:0}
+#tour .uebung{border-block:1px solid var(--rule);padding:12px 0;margin:12px 0}
+#tour .uebung button{display:block;width:100%;text-align:left;margin:6px 0;border:1px solid var(--rule);padding:10px;font:16px/1.35 Georgia,serif}
+#tour .uebung button[aria-pressed=true]{background:var(--ink);color:#fff9e9}
+#leseRat:empty{display:none}
+#tour #geraete{margin:8px 0}
+#tour #geraete button{padding-inline:3px}

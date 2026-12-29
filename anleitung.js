@@ -1,7 +1,30 @@
 const tour=ui('tour'), probeFilm=ui('beispiel')
-const tourKey='werther-anleitung-2'
-const titel=['Ein Brief für dich','Musik und Filmszenen','Wilhelm schreibt','Wer erzählt die Geschichte?','Dein Buch als PDF']
+const tourKey='werther-anleitung-3'
+const titel=['Ein Brief für dich','Musik und Filmszenen','Wilhelm schreibt','Eckermanns KI','Gerät wechseln','Wer erzählt die Geschichte?','Dein Buch als PDF']
 let schritt=0,blatt=9,probenZiel
+titel.forEach((text,i)=>ui('tourStep').add(new Option((i+1)+' / '+titel.length+' · '+text,i)))
+ui('tourStep').onchange=e=>tourSeite(e.target.selectedIndex)
+const lesarten=tour.querySelectorAll('[data-lesart]')
+function leseProbe(wahl){
+ lesarten.forEach((el,i)=>el.setAttribute('aria-pressed',String(wahl===i)))
+ ui('leseRat').textContent=[
+ 'Die Stichwörter stimmen. Aber was hat Werther getan? Probiere die zweite Antwort.',
+ 'Die Gegenfrage bringt Werthers eigenes Handeln ins Spiel. Der Gedankenstrich lässt Wilhelm kurz innehalten, bevor er widerspricht.'
+ ][wahl]||''
+}
+lesarten.forEach((el,i)=>el.onclick=()=>leseProbe(i))
+const geraete=tour.querySelectorAll('[data-geraet]')
+function geraet(wahl){
+ geraete.forEach((el,i)=>el.setAttribute('aria-pressed',String(wahl===i)))
+ ui('sichernLernen').hidden=wahl!==0
+ ui('ladenLernen').hidden=wahl!==1
+}
+geraete.forEach((el,i)=>el.onclick=()=>geraet(i))
+ui('geraeteWechsel').onclick=()=>{
+ geraet(1)
+ geraete[1].focus({preventScroll:true})
+ tour.scrollTop=0
+}
 function anleitung(){
  if(!film.paused)film.pause()
  blatt=9
@@ -13,6 +36,9 @@ function anleitung(){
  ui('rat').setAttribute('aria-expanded','false')
  ui('probeWahl').selectedIndex=0
  ui('probeStatus').textContent=''
+ leseProbe(-1)
+ geraet(0)
+ tour.querySelectorAll('details').forEach(el=>el.open=false)
  probeSetzen()
  tour.showModal()
  tourSeite(0)
@@ -21,7 +47,7 @@ function tourSeite(i){
  probeFilm.pause()
  schritt=i
  tour.querySelectorAll('section').forEach((el,j)=>el.hidden=j!==i)
- ui('tourStep').textContent='Anleitung · '+(i+1)+' / '+titel.length
+ ui('tourStep').selectedIndex=i
  ui('tourTitle').textContent=titel[i]
  ui('zurueck').hidden=i===0
  ui('weiter').textContent=i===titel.length-1?'Zum Brief →':'Weiter →'

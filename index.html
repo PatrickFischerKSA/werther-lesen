@@ -1,5 +1,5 @@
 <!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Werthers Briefe · Wilhelms Spiel</title>
-<link rel="stylesheet" href="stil.css?v=4">
+<link rel="stylesheet" href="stil.css?v=5">
 <header><nav><button class="brand" onclick="rolle()"><svg width="35" height="38" viewBox="0 0 40 40" fill="#efbc70"><path d="M2 39Q17 16 31 8L12 28Q20 27 25 21L19 22L29 17Q35 10 37 1Q13 5 10 24Z"/></svg> Werthers Briefe</button><button onclick="anleitung()">Anleitung</button><button onclick="archiv()" id="count"></button><button onclick="edition()">Herausgabe</button><button id="cloudStand" onclick="Speicher.oeffnen()">Spielstand</button><button class="music" onclick="musik()">♫ Musik</button></nav></header>
 <main>
 <section id="head"></section><section id="panels"></section>
@@ -24,7 +24,7 @@
 <div class="leiste"><button id="start">▶ Musik</button><button id="ton">Stumm</button><button id="auf" aria-controls="studio" aria-expanded="false">Film &amp; Ton ↑</button></div>
 </section>
 <script src="briefe.js"></script><script src="klang.js"></script><script src="lib/pdf-lib.min.js"></script><script src="ausgabe.js?v=4"></script><script src="eckermann.js?v=4"></script><script src="spiel.js?v=4"></script><dialog id="tour" aria-labelledby="tourTitle">
- <div class="line"><b id="tourStep"></b><button id="skip">Überspringen ×</button></div>
+ <div class="line"><select id="tourStep" aria-label="Schritt der Anleitung wählen"></select><button id="skip">Überspringen ×</button></div>
  <h2 id="tourTitle" tabindex="-1"></h2>
  <section>
   <div class="tourArt" aria-hidden="true"></div>
@@ -52,7 +52,46 @@
   <button id="rat" class="primary" aria-expanded="false">Eckermann um Rat fragen</button>
   <div id="ratText" hidden><p>Was tat Werther denn? Lass ihn noch einmal vor dir stehen.</p><blockquote>«Du fragst, ob du schuldlos seist – wer aber nährte Leonores Hoffnung, wenn du bei ihrer Schwester sassest?»</blockquote></div>
   <p>Sprich Werther mit «du» an, unterschreibe mit «Wilhelm». <strong>Vor dem Siegel</strong> zeigst du an einem Satz, wie du den Brief liest.</p>
-  <small>Über «Eckermann liest mit» kannst du die KI auf deinem Gerät starten. Sie vergleicht deinen Text mit den Originalen und kann sich irren. Eckermann ist eine erfundene Lektorfigur. Seine Vorschläge sind Schreibübungen, keine historischen Zitate.</small>
+  <small>Eckermann ist eine erfundene Lektorfigur. Seine Vorschläge sind Schreibübungen, keine historischen Zitate.</small>
+ </section>
+ <section hidden>
+  <p>Schreibe mindestens zwölf Wörter. Tippe unter deinem Entwurf auf <strong>«Eckermann liest mit»</strong> und dann auf <strong>«KI · Inhalt und Duktus prüfen»</strong>.</p>
+  <small>Beim ersten Mal lädt dein Gerät rund 145 MB. Nutze dafür WLAN. Dein Entwurf wird auf dem Gerät geprüft. Du kannst auch die «Schreibhilfe ohne KI» öffnen.</small>
+  <div class="uebung">
+   <b>Probe ohne Download</b>
+   <blockquote>Werther schreibt «Und doch – bin ich ganz unschuldig?»</blockquote>
+   <p>Welche Antwort greift seinen Zweifel auf?</p>
+   <button data-lesart="0">«Leonore und die Schuld beschäftigen mich.»</button>
+   <button data-lesart="1">«Du fragst nach deiner Schuld – wer nährte denn Leonores Hoffnung?»</button>
+   <small id="leseRat" role="status"></small>
+  </div>
+  <p>Vergleiche deinen Satz mit der Originalstelle, die Eckermann zeigt. Lies unter <strong>«Duktus»</strong>, wie Wortwahl und Rhythmus wirken. Die KI kann sich irren. Entscheide selbst, was du unter <strong>«Weiterfeilen»</strong> änderst, und prüfe den Entwurf erneut.</p>
+ </section>
+ <section hidden>
+  <p>Dein Browser speichert automatisch auf diesem Gerät. <strong>Sichere für den Wechsel eine Cloud-Kopie und lade sie mit deinem Code auf dem zweiten Gerät.</strong></p>
+  <div class="choices" id="geraete">
+   <button data-geraet="0">1 · Speichern</button>
+   <button data-geraet="1">2 · Laden</button>
+  </div>
+  <div id="sichernLernen">
+   <ol class="schritte">
+    <li>Öffne oben <strong>«Spielstand»</strong>. Tippe auf <strong>«In der Cloud sichern und Code erhalten»</strong>.</li>
+    <li>Warte auf «Gespeichert». Tippe auf <strong>«Code kopieren»</strong> und bewahre den vollständigen Code privat auf, etwa im Passwortmanager.</li>
+    <li>Sichere vor dem Wechsel den neuesten Stand mit <strong>«Änderungen speichern»</strong>. Warte auf die Bestätigung.</li>
+   </ol>
+   <button id="geraeteWechsel" class="primary">Wie lade ich am zweiten Gerät? →</button>
+  </div>
+  <div id="ladenLernen" hidden>
+   <ol class="schritte">
+    <li>Öffne denselben Spiellink auf dem zweiten Gerät. Schliesse die Anleitung und öffne <strong>«Spielstand»</strong>.</li>
+    <li>Füge den ganzen Code bei <strong>«Mit vorhandenem Code laden»</strong> ein. Tippe auf <strong>«Spielstand abrufen»</strong>.</li>
+    <li>Prüfe Blatt und Anzahl der Antworten. <strong>«Lokalen Stand ersetzen»</strong> überschreibt ungesicherte Arbeit auf diesem Gerät. Sichere sie vorher, falls du sie behalten willst.</li>
+   </ol>
+   <small>Schreibe weiter und tippe danach wieder auf «Änderungen speichern». Lade beim Zurückwechseln zuerst die neueste Kopie.</small>
+  </div>
+  <small><strong>Halte den Code geheim.</strong> Wer ihn kennt, kann deine Kopie lesen, ändern oder löschen. Ein verlorener Code lässt sich nicht wiederherstellen.</small>
+  <details><summary>«Änderungen speichern» fehlt?</summary><small>Nach dem Schliessen des Tabs kennt das Spiel deinen Code eventuell nicht mehr. Wenn du lokal weitergeschrieben hast, sichere diesen Stand mit einem neuen Code. Sonst kannst du den bisherigen Stand mit deinem alten Code laden.</small></details>
+  <details><summary>Du teilst das Gerät mit anderen?</summary><small>Prüfe zuerst, ob du den Code privat aufbewahrt und die letzte Änderung gesichert hast. Wähle «Code in diesem Tab vergessen». Setze dann den lokalen Spielstand zurück. Deine Cloud-Kopie bleibt erhalten.</small></details>
  </section>
  <section hidden>
   <p>Goethe lässt einen erfundenen Herausgeber auftreten. Er tut so, als habe er echte Briefe gesammelt. Er wählt aus, ordnet und erzählt am Schluss selbst. Schon seine Vorrede bittet uns um Mitgefühl.</p>
@@ -62,7 +101,7 @@
   <small id="wirkung"></small>
  </section>
  <section hidden>
-  <small>«Spielstand» sichert auf Wunsch eine verschlüsselte Kopie für ein zweites Gerät. Bewahre den Code privat auf.</small><ol class="schritte">
+  <ol class="schritte">
    <li>Öffne am Schluss oben <strong>Herausgabe</strong>. Gib deiner Ausgabe einen Titel und schreibe eine Vorrede. Warum hast du gerade diese Briefe ausgewählt?</li>
    <li>Entscheide für jede versiegelte Antwort, was du druckst. Prüfe die Vorschau.</li>
    <li>Tippe auf <strong>PDF speichern</strong>. Öffnet sich eine Vorschau, wähle «Teilen» und «In Dateien sichern» oder das Downloadsymbol.</li>
@@ -78,5 +117,5 @@
  </section>
  <div class="actions"><button id="zurueck">← Zurück</button><button class="primary" id="weiter">Weiter →</button></div>
 </dialog>
-<script src="speicher.js"></script><script src="lektuere.js"></script><script src="anleitung.js?v=3"></script>
+<script src="speicher.js"></script><script src="lektuere.js"></script><script src="anleitung.js?v=5"></script>
 </html>
