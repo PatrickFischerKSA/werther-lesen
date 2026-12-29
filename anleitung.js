@@ -65,11 +65,18 @@ function neueBriefmappe(){
  function zeige(titel,text,aktionen,fokus=true){
   blatt.innerHTML=`<strong>${titel}</strong><div>${text}</div>`
   wahl.replaceChildren()
-  for(const [name,weiter] of aktionen){
+  for(const [name,weiter,hinweis] of aktionen){
    const knopf=document.createElement('button')
    knopf.type='button'
    knopf.textContent=name
    if(!wahl.childElementCount)knopf.className='primary'
+   if(hinweis){
+    const rat=document.createElement('small')
+    rat.id='mappenRat'+wahl.childElementCount
+    rat.textContent=hinweis
+    knopf.setAttribute('aria-describedby',rat.id)
+    wahl.append(rat)
+   }
    knopf.onclick=weiter
    wahl.append(knopf)
   }
@@ -121,8 +128,11 @@ function neueBriefmappe(){
   zeige('Weiter bei Blatt '+abschrift.blatt+'?',`Die Abschrift enthält ${abschrift.siegel} versiegelte Antworten. Stimmt das mit deiner Erinnerung überein? Beim Laden gehen neuere Zeilen auf diesem Gerät verloren.`,
    [['Lokalen Stand ersetzen',()=>{
     mappe={...abschrift}
-    zeige('Blatt '+mappe.blatt+' · '+mappe.siegel+' Siegel wieder da',`Auch dein angefangener Brief ist wieder da. <em>${mappe.entwurf}</em>Die Probe ist vollendet. Für deine eigene Abschrift brauchst du deinen persönlichen Code. Der Übungscode gilt nur hier.`,
-     [[spielZiel().name,insSpiel],['Mit persönlichem Code laden',mitCodeLaden],
+    const {vorhanden,name}=spielZiel()
+    const rat=vorhanden?'Dein neuester Spielstand liegt auf diesem Gerät? Schreib hier weiter.':'Du spielst zum ersten Mal? Lies Werthers ersten Brief.'
+    zeige('Blatt '+mappe.blatt+' · '+mappe.siegel+' Siegel wieder da',`<em>${mappe.entwurf}</em>Die Probe ist vollendet. Der Übungscode gilt nur hier.`,
+     [[name,insSpiel,rat],
+      ['Mit persönlichem Code laden',mitCodeLaden,'Gerät gewechselt oder Spielstand getilgt? Lade deine zuletzt gesicherte Abschrift.'],
       ['Noch einmal üben',()=>{neueBriefmappe();blatt.focus()}]])
    }],['Zurück zur Notiz',laden]])
  }
