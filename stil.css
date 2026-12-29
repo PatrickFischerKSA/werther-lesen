@@ -146,3 +146,11 @@ html{scroll-padding-bottom:76px}
 #themes .mini{margin-bottom:12px}
 #pdfStatus{margin:10px 0}
 @media print{#print{white-space:normal!important}#print h3{break-after:avoid}#print p{orphans:3;widows:3}}
+#lektuere{padding:16px 0;border-block:1px solid var(--rule)}
+#lektuere h3{font-size:23px;margin:18px 0 6px}
+#kiMeldung,#syncInfo,#syncFehler{margin-top:10px;color:var(--red);font:15px/1.5 var(--sans)}
+#lektuere blockquote{font-size:17px}
+#lektuere .beleg{padding:10px;background:#eee4cb;font-size:16px}
+#meinCode,#eingabe{width:100%;padding:12px;font:16px monospace;cursor:text;background:white;border:1px solid var(--rule)}
+@media(max-width:1040px){nav{gap:4px}}
+@media(max-width:540px){nav{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}.brand{grid-column:span 2}#count{grid-column:span 1;white-space:nowrap}nav button,#count{font-size:12px;padding:8px 2px}.brand{font-size:20px}.brand svg{width:22px}}

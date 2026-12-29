@@ -1,6 +1,6 @@
 <!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Werthers Briefe · Wilhelms Spiel</title>
-<link rel="stylesheet" href="stil.css?v=3">
-<header><nav><button class="brand" onclick="rolle()"><svg width="35" height="38" viewBox="0 0 40 40" fill="#efbc70"><path d="M2 39Q17 16 31 8L12 28Q20 27 25 21L19 22L29 17Q35 10 37 1Q13 5 10 24Z"/></svg> Werthers Briefe</button><button onclick="anleitung()">Anleitung</button><button onclick="archiv()" id="count"></button><button onclick="edition()">Herausgabe</button><button class="music" onclick="musik()">♫ Musik</button></nav></header>
+<link rel="stylesheet" href="stil.css?v=4">
+<header><nav><button class="brand" onclick="rolle()"><svg width="35" height="38" viewBox="0 0 40 40" fill="#efbc70"><path d="M2 39Q17 16 31 8L12 28Q20 27 25 21L19 22L29 17Q35 10 37 1Q13 5 10 24Z"/></svg> Werthers Briefe</button><button onclick="anleitung()">Anleitung</button><button onclick="archiv()" id="count"></button><button onclick="edition()">Herausgabe</button><button id="cloudStand" onclick="Speicher.oeffnen()">Spielstand</button><button class="music" onclick="musik()">♫ Musik</button></nav></header>
 <main>
 <section id="head"></section><section id="panels"></section>
 <div class="columns"><article><div class="line"><b id="from"></b><button onclick="document.body.classList.toggle('big')">A− / A+</button></div><div id="letter"></div><button class="primary" onclick="$('#reply').focus()">Antwort verfassen ↓</button></article>
@@ -23,7 +23,7 @@
 </div>
 <div class="leiste"><button id="start">▶ Musik</button><button id="ton">Stumm</button><button id="auf" aria-controls="studio" aria-expanded="false">Film &amp; Ton ↑</button></div>
 </section>
-<script src="briefe.js"></script><script src="klang.js"></script><script src="lib/pdf-lib.min.js"></script><script src="ausgabe.js"></script><script src="eckermann.js"></script><script src="spiel.js?v=3"></script><dialog id="tour" aria-labelledby="tourTitle">
+<script src="briefe.js"></script><script src="klang.js"></script><script src="lib/pdf-lib.min.js"></script><script src="ausgabe.js?v=4"></script><script src="eckermann.js?v=4"></script><script src="spiel.js?v=4"></script><dialog id="tour" aria-labelledby="tourTitle">
  <div class="line"><b id="tourStep"></b><button id="skip">Überspringen ×</button></div>
  <h2 id="tourTitle" tabindex="-1"></h2>
  <section>
@@ -52,7 +52,7 @@
   <button id="rat" class="primary" aria-expanded="false">Eckermann um Rat fragen</button>
   <div id="ratText" hidden><p>Was tat Werther denn? Lass ihn noch einmal vor dir stehen.</p><blockquote>«Du fragst, ob du schuldlos seist – wer aber nährte Leonores Hoffnung, wenn du bei ihrer Schwester sassest?»</blockquote></div>
   <p>Sprich Werther mit «du» an, unterschreibe mit «Wilhelm». <strong>Vor dem Siegel</strong> zeigst du an einem Satz, wie du den Brief liest.</p>
-  <small>Eckermann ist hier eine erfundene Lektorfigur. Seine Vorschläge sind Schreibübungen, keine historischen Zitate.</small>
+  <small>Über «Eckermann liest mit» kannst du die KI auf deinem Gerät starten. Sie vergleicht deinen Text mit den Originalen und kann sich irren. Eckermann ist eine erfundene Lektorfigur. Seine Vorschläge sind Schreibübungen, keine historischen Zitate.</small>
  </section>
  <section hidden>
   <p>Goethe lässt einen erfundenen Herausgeber auftreten. Er tut so, als habe er echte Briefe gesammelt. Er wählt aus, ordnet und erzählt am Schluss selbst. Schon seine Vorrede bittet uns um Mitgefühl.</p>
@@ -62,7 +62,7 @@
   <small id="wirkung"></small>
  </section>
  <section hidden>
-  <ol class="schritte">
+  <small>«Spielstand» sichert auf Wunsch eine verschlüsselte Kopie für ein zweites Gerät. Bewahre den Code privat auf.</small><ol class="schritte">
    <li>Öffne am Schluss oben <strong>Herausgabe</strong>. Gib deiner Ausgabe einen Titel und schreibe eine Vorrede. Warum hast du gerade diese Briefe ausgewählt?</li>
    <li>Entscheide für jede versiegelte Antwort, was du druckst. Prüfe die Vorschau.</li>
    <li>Tippe auf <strong>PDF speichern</strong>. Öffnet sich eine Vorschau, wähle «Teilen» und «In Dateien sichern» oder das Downloadsymbol.</li>
@@ -78,5 +78,5 @@
  </section>
  <div class="actions"><button id="zurueck">← Zurück</button><button class="primary" id="weiter">Weiter →</button></div>
 </dialog>
-<script src="anleitung.js?v=3"></script>
+<script src="speicher.js"></script><script src="lektuere.js"></script><script src="anleitung.js?v=3"></script>
 </html>

@@ -71,13 +71,17 @@ function eckermann(){
  /\b(sehr|irgendwie|schön|schlimm|traurig|gefühle|eigentlich)\b/i.test(beispiel)?'Lass mich sehen, was du fühlst. Welche Bewegung der Hand, welcher Blick verrät es?':
  beispiel.includes('?')?'Wie würde Werther sich verteidigen? Gib dem Einwand in deinem nächsten Satz Raum.':'Versuche an der Stelle, wo du urteilst, eine Frage. Welche Fassung lässt dem Freund mehr Freiheit?'
  modal(`<b>Schreibstube · Fiktiver Lektor</b><h2>Eckermann liest mit</h2>
- <small>Die Hinweise entstehen aus lokalen Sprachregeln. Sie sind keine Goethe-Zitate und bewerten deine Deutung nicht.</small>
+ <section id="lektuere"><button class="primary" id="kiStart">KI · Inhalt und Duktus prüfen</button>
+ <small>Der erste Start lädt rund 145 MB. Nutze möglichst WLAN. Die KI liest deinen Entwurf auf diesem Gerät. Sie kann Ähnlichkeiten erkennen, aber auch Ironie oder Widersprüche übersehen.</small>
+ <div role="status" id="kiMeldung"></div></section>
+ <details id="lokal" open><summary>Schreibhilfe ohne KI</summary>
  <h3>Dein Gedanke</h3><p>${r[6]}</p>
  <p>${d.mark!=null&&gemeinsam(r[2][d.mark],t)?'Du greifst Wörter aus der markierten Stelle auf. Was folgerst du daraus?':'An welchem Detail des Originals kann ich deinen Gedanken prüfen?'}</p>
  <p>${bruecke}</p><h3>Ton und Rhythmus</h3>${beispiel?'<blockquote>'+escapeHTML(beispiel)+'</blockquote>':''}<p>${vorschlag}</p>
  ${stellen.map(([pos,alt,neu,warum],j)=>`<div class="korrektur"><del>${escapeHTML(alt)}</del> → <strong>${neu}</strong><p>${warum}</p><button data-fix="${j}">Änderung übernehmen</button></div>`).join('')}
  ${missing.length?'<h3>Vor dem Siegel</h3><ul>'+missing.map(m=>'<li>'+m+'</li>').join('')+'</ul>':''}
- <div class="actions"><button onclick="$('dialog').close();$('#letter').scrollIntoView()">Zum Original</button><button class="primary" onclick="$('dialog').close();$('#reply').focus()">Weiterfeilen</button></div>`)
+ </details><div class="actions"><button onclick="$('dialog').close();$('#letter').scrollIntoView()">Zum Original</button><button class="primary" onclick="$('dialog').close();$('#reply').focus()">Weiterfeilen</button></div>`)
+ ui('kiStart').onclick=()=>Lektuere.start(n,t,d.mark)
  document.querySelectorAll('[data-fix]').forEach(btn=>btn.onclick=()=>{
   const [pos,alt,neu]=stellen[btn.dataset.fix]
   const el=$('#reply')
