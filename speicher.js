@@ -47,7 +47,7 @@ const Speicher=(()=>{
   const stand=kodieren(new Uint8Array([...iv,...new Uint8Array(geheim)]))
   const res=await api({id,action:'speichern',version,stand})
   verbinden({code,version:res.version})
-  danach('Gespeichert. Kopiere jetzt den Code und bewahre ihn privat auf.')
+  danach(neu?'Gespeichert. Kopiere jetzt den Code und bewahre ihn privat auf.':'Gespeichert. Du kannst das Gerät jetzt wechseln. Dein Code bleibt derselbe.')
  }
  async function laden(){
   const code=ui('eingabe').value.trim()
@@ -114,10 +114,9 @@ const Speicher=(()=>{
  }
  function oeffnen(info=''){
   if(location.protocol==='file:')return modal('<h2>Lokale Ausgabe</h2><p>Diese Datei speichert in deinem Browser. Die verschlüsselte Sicherung ist in der <a href="https://patrickfischerksa.github.io/werther-lesen/">Online-Version</a> verfügbar.</p>')
-  modal(`<b>Briefarchiv · Spielstand</b><h2>Auf einem anderen Gerät weiterlesen</h2>
+  modal(`<p id="syncInfo" role="status"></p><b>Briefarchiv · Spielstand</b><h2>Auf einem anderen Gerät weiterlesen</h2>
   <p>Dein Browser speichert beim Schreiben lokal. Hier kannst du Entwürfe, Antworten, Notizen und Ausgabe verschlüsselt bei Cloudflare sichern. Nach Änderungen erneut speichern.</p>
   <small>Wer den Spielcode hat, kann deine Kopie lesen, ändern oder löschen. Verlorene Codes können wir nicht wiederherstellen. Auf einem geteilten Gerät nach dem Sichern den Code vergessen und den Spielstand hier tilgen.</small>
-  <p id="syncInfo" role="status"></p>
   ${aktiv?`<label>Dein Spielcode<input id="meinCode" readonly></label>
   <div class="actions"><button id="kopie">Code kopieren</button><button class="primary" id="aktuell">Änderungen speichern</button></div>
   <div class="actions"><button id="trennen">Code in diesem Tab vergessen</button><button id="delCloud" class="loeschen">Gesicherte Abschrift tilgen</button></div>`:''}
