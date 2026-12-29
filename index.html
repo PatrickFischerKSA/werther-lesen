@@ -91,7 +91,31 @@
   </div>
   <small><strong>Halte den Code geheim.</strong> Wer ihn kennt, kann deine Kopie lesen, ändern oder löschen. Ein verlorener Code lässt sich nicht wiederherstellen.</small>
   <details><summary>«Änderungen speichern» fehlt?</summary><small>Nach dem Schliessen des Tabs kennt das Spiel deinen Code eventuell nicht mehr. Wenn du lokal weitergeschrieben hast, sichere diesen Stand mit einem neuen Code. Sonst kannst du den bisherigen Stand mit deinem alten Code laden.</small></details>
-  <details><summary>Du teilst das Gerät mit anderen?</summary><small>Prüfe zuerst, ob du den Code privat aufbewahrt und die letzte Änderung gesichert hast. Wähle «Code in diesem Tab vergessen». Setze dann den lokalen Spielstand zurück. Deine Cloud-Kopie bleibt erhalten.</small></details>
+  <details><summary>Du teilst das Gerät mit anderen?</summary><small>Wie du deinen Stand sicherst und anschliessend auf diesem Gerät löschst, zeigt dir der nächste Schritt.</small></details>
+ </section>
+ <section hidden>
+  <p>Ein vollständiger Reset löscht deine Arbeit und vergisst deinen Code in diesem Browser. <strong>Deine Online-Kopie bleibt erhalten.</strong></p>
+  <div class="choices">
+   <button data-resetprobe="0">Vor dem Reset</button>
+   <button data-resetprobe="1">Danach laden</button>
+  </div>
+  <div id="vorResetLernen">
+   <ol class="schritte">
+    <li>Tippe oben auf <strong>«Reset»</strong> und dann auf «Gesamtes Spiel neu beginnen».</li>
+    <li>Wähle <strong>«Jetzt online speichern»</strong>. Warte auf «Spielstand online gesichert». Falls das Speichern fehlschlägt, brich den Reset ab.</li>
+    <li>Tippe auf <strong>«Code kopieren»</strong>. Füge den ganzen Code in eine private Notiz ausserhalb des Spiels ein. Prüfe, ob die Notiz gespeichert ist. Die Zwischenablage allein reicht nicht.</li>
+    <li>Setze erst jetzt das Häkchen bei «Ich habe meinen Code sicher aufbewahrt». Tippe auf «Weiter zum Reset» und bestätige mit «Ja, lokal alles löschen».</li>
+   </ol>
+   <button class="primary" id="nachResetZeigen">Wie lade ich meinen Stand wieder? →</button>
+  </div>
+  <div id="nachResetLernen" hidden>
+   <ol class="schritte">
+    <li>Nach dem Reset erscheint die Anleitung erneut. Schliesse sie mit <strong>«Überspringen»</strong> und öffne oben <strong>«Spielstand»</strong>.</li>
+    <li>Kopiere deinen persönlichen Code aus der privaten Notiz. Füge ihn bei «Mit vorhandenem Code laden» ein und tippe auf <strong>«Spielstand abrufen»</strong>.</li>
+    <li>Prüfe das Blatt und die Anzahl der versiegelten Antworten. Stimmt beides? Dann tippe auf <strong>«Lokalen Stand ersetzen»</strong>. So holst du auch deine Entwürfe, Vorrede und Briefauswahl zurück.</li>
+   </ol>
+   <small>Falls du seit dem Reset schon wieder geschrieben hast, sichere diese Arbeit zuerst separat. Beim Laden überschreibst du den lokalen Stand.</small>
+  </div>
  </section>
  <section hidden>
   <p>Goethe lässt einen erfundenen Herausgeber auftreten. Er tut so, als habe er echte Briefe gesammelt. Er wählt aus, ordnet und erzählt am Schluss selbst. Schon seine Vorrede bittet uns um Mitgefühl.</p>
@@ -117,5 +141,5 @@
  </section>
  <div class="actions"><button id="zurueck">← Zurück</button><button class="primary" id="weiter">Weiter →</button></div>
 </dialog>
-<script src="speicher.js?v=2"></script><script src="lektuere.js"></script><script src="anleitung.js?v=5"></script>
+<script src="speicher.js?v=2"></script><script src="lektuere.js"></script><script src="anleitung.js?v=6"></script>
 </html>

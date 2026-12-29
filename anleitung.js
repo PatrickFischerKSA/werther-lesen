@@ -1,6 +1,6 @@
 const tour=ui('tour'), probeFilm=ui('beispiel')
 const tourKey='werther-anleitung-3'
-const titel=['Ein Brief für dich','Musik und Filmszenen','Wilhelm schreibt','Eckermanns KI','Gerät wechseln','Wer erzählt die Geschichte?','Dein Buch als PDF']
+const titel=['Ein Brief für dich','Musik und Filmszenen','Wilhelm schreibt','Eckermanns KI','Gerät wechseln','Reset und Spielstand laden','Wer erzählt die Geschichte?','Dein Buch als PDF']
 let schritt=0,blatt=9,probenZiel
 titel.forEach((text,i)=>ui('tourStep').add(new Option((i+1)+' / '+titel.length+' · '+text,i)))
 ui('tourStep').onchange=e=>tourSeite(e.target.selectedIndex)
@@ -25,6 +25,18 @@ ui('geraeteWechsel').onclick=()=>{
  geraete[1].focus({preventScroll:true})
  tour.scrollTop=0
 }
+const resetProbe=tour.querySelectorAll('[data-resetprobe]')
+function resetHilfe(wahl){
+ resetProbe.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===wahl)))
+ ui('vorResetLernen').hidden=wahl!==0
+ ui('nachResetLernen').hidden=wahl!==1
+}
+resetProbe.forEach((el,i)=>el.onclick=()=>resetHilfe(i))
+ui('nachResetZeigen').onclick=()=>{
+ resetHilfe(1)
+ resetProbe[1].focus({preventScroll:true})
+ tour.scrollTop=0
+}
 function anleitung(){
  if(!film.paused)film.pause()
  blatt=9
@@ -38,6 +50,7 @@ function anleitung(){
  ui('probeStatus').textContent=''
  leseProbe(-1)
  geraet(0)
+ resetHilfe(0)
  tour.querySelectorAll('details').forEach(el=>el.open=false)
  probeSetzen()
  tour.showModal()
