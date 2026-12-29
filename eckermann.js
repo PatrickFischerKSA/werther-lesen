@@ -153,7 +153,7 @@ function befunde(t){
 }
 function eckermann(){
  const t=d.text||'',s=saetze(t),{missing}=test(t,r)
- if(d.mark==null)missing.push('Tippe im Original auf den Absatz, den du beantworten willst.')
+ if(d.mark==null)missing.push('Wähle im Original den Absatz, den du beantworten willst.')
  const stellen=befunde(t)
  const implizit=r.slice(4,6).filter(x=>!motiv(t,x))
  const bruecke=implizit.length?'Du umschreibst vielleicht '+implizit.map(x=>'«'+x+'»').join(' und ')+'. An welchem Satz kann ich das erkennen?':'Du nennst beide Motive. Was verändert das eine am anderen? Streiche probeweise einen Gedanken. Was fehlt dann?'
@@ -263,8 +263,8 @@ function federRat(feld,ideen){
  const rand=document.createElement('div'),id=feld.id+'Rat'
  rand.className='federRat'
  rand.innerHTML=`<button type="button" aria-controls="${id}" aria-expanded="false">✎ Ich komme nicht weiter</button>
- <div id="${id}" hidden><strong>Eckermanns Rat</strong><div role="status"></div>
- <button type="button">Noch ein Tipp</button> <button type="button">Weiterschreiben</button></div>`
+ <div id="${id}" hidden><strong>Eckermanns Ratschlag</strong><div role="status"></div>
+ <button type="button">Noch ein Hinweis</button> <button type="button">Weiterschreiben</button></div>`
  ;(feld.closest('label')||feld).after(rand)
  const [frage,mehr,weiter]=rand.querySelectorAll('button'),box=rand.lastElementChild
  let timer,index=0,angeboten=false
@@ -306,7 +306,7 @@ function briefTipps(row,absatz,text,ton){
  const stimme=['Lies den Satz laut. An welchem Wort stockst du? Beginne mit «Ich stutzte, lieber Freund, als du …».',
  'Wo macht es sich dein Freund zu leicht? Versuch einen kurzen Einwand. «Du sagst … Allein, mein Freund, …»',
  'Was verschweigt er dir vielleicht aus Sorge? Frag ihn behutsam. «Sag mir, lieber Werther, …»'][ton||0]
- if(!absatz)return ['Tippe oben auf «Eine Stelle aus dem Brief wählen». Wo möchtest du Werther beim Lesen unterbrechen? Wähle diesen Absatz.',verbindung,stimme]
+ if(!absatz)return ['Lies Werthers Brief noch einmal. Wo möchtest du Werther beim Lesen unterbrechen? Wähle diesen Absatz.',verbindung,stimme]
  const stellen=saetze(absatz),eigene=saetze(text).filter(s=>woerter(s).length>=5)
  const {a,b}=satzPaar(stellen,eigene,row)
  const {rat,wort}=satzRat(stellen[a]||absatz,eigene[b]||'',row)

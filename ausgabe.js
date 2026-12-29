@@ -18,7 +18,7 @@ function edition(){
  <p id="anzahl" class="mini"></p>
  <div class="actions"><button id="druck" onclick="window.print()">Drucken</button><button class="primary" id="pdf">PDF speichern ↓</button></div>
  <small id="pdfStatus" role="status"></small>
- <small>Falls eine Vorschau erscheint, nutze «Teilen» und «In Dateien sichern» oder das Downloadsymbol. Enthalten sind deine Vorrede, ausgewählte Originalstellen und freigegebene Antworten.</small>
+ <small>Falls eine Vorschau erscheint, nutze «Teilen» und «In Dateien sichern» oder den Pfeil zum Herunterladen. Enthalten sind deine Vorrede, ausgewählte Originalstellen und freigegebene Antworten.</small>
  <hr><b>Vorschau</b><div id="preview"></div>`)
  for(const [id,feld] of [['buchtitel','titel'],['vorrede','preface']]){
   const input=ui(id)

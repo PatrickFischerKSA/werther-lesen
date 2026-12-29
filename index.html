@@ -32,7 +32,7 @@
 <div id="hinweis" role="status"></div>
 </div>
 </section>
-<script src="briefe.js"></script><script src="klang.js?v=2"></script><script src="lib/pdf-lib.min.js"></script><script src="ausgabe.js?v=5"></script><script src="eckermann.js?v=8"></script><script src="spiel.js?v=8"></script><dialog id="tour" aria-labelledby="tourTitle">
+<script src="briefe.js"></script><script src="klang.js?v=2"></script><script src="lib/pdf-lib.min.js"></script><script src="ausgabe.js?v=6"></script><script src="eckermann.js?v=9"></script><script src="spiel.js?v=8"></script><dialog id="tour" aria-labelledby="tourTitle">
  <div class="line"><select id="tourStep" aria-label="Schritt der Anleitung wählen"></select><button id="skip">Überspringen ×</button></div>
  <h2 id="tourTitle" tabindex="-1"></h2>
  <section>
@@ -64,7 +64,7 @@
      <p>Werther schreibt am 4. Mai über Leonore. Wo fragt er sich, ob er ihr selbst Hoffnung gemacht hat?</p>
      <button class="primary" id="probeAuswahl" aria-controls="probeStellen" aria-expanded="false">Eine Stelle aus dem Brief wählen</button>
      <div id="probeStellen" hidden>
-      <small>Tippe auf den passenden Auszug.</small>
+      <small>Wähle den passenden Auszug.</small>
       <button class="fundstelle" data-absatz="2"></button>
       <button class="fundstelle" data-absatz="0"></button>
       <button class="fundstelle" data-absatz="1"></button>
@@ -75,7 +75,7 @@
     <div data-bogen hidden>
      <small>Dein erster Entwurf</small>
      <p class="probepapier">Leonore und die Schuld beschäftigen mich.</p>
-     <p>Reichen die beiden Motive? Hol dir Rat bei Eckermann. Wenn du beim Schreiben stockst, tippe auf «Ich komme nicht weiter».</p>
+     <p>Reichen die beiden Motive? Hol dir Rat bei Eckermann. Stockt dir die Feder? Wähle «Ich komme nicht weiter». Bleibt die Feder eine halbe Minute liegen, gibt dir Eckermann von sich aus einen Rat. Dein Wortlaut bleibt, wie du ihn geschrieben hast.</p>
      <button id="rat" class="primary">✎ Eckermann liest mit</button>
     </div>
     <div data-bogen hidden>
@@ -93,7 +93,7 @@
      <p id="probeBefund" role="status"></p>
     </div>
     <div data-bogen hidden>
-     <p>Dein Satz steht jetzt im Probebrief. Lies ihn noch einmal und tippe auf das Wachssiegel.</p>
+     <p>Dein Satz steht jetzt im Probebrief. Lies ihn noch einmal und drücke das Siegel ins Wachs.</p>
      <p id="probeBriefText" class="probepapier"></p>
      <button id="probeFeilen">Zurück zu Eckermann</button>
      <button id="probeWachs" class="primary"><span class="siegel" aria-hidden="true">W</span>Brief versiegeln</button>
@@ -126,13 +126,13 @@
     </div>
    </div>
   </div>
-  <small>Die Probe bleibt ausserhalb deines Spielstands und braucht keinen KI-Download. Im Spiel schreibst du den ganzen Brief selbst, mit 35–100 Wörtern, vertrauter Anrede und der Unterschrift «Wilhelm».</small>
+  <small>Die Probe bleibt ausserhalb deines Spielstands und kommt ohne KI aus. Im Spiel schreibst du den ganzen Brief selbst, mit 35–100 Wörtern, vertrauter Anrede und der Unterschrift «Wilhelm».</small>
  </section>
  <section hidden>
   <p>Für eine zweite Einschätzung schreibe im Spiel mindestens zwölf Wörter. Tippe unter deinem Entwurf auf <strong>«Eckermann liest mit»</strong> und dann auf <strong>«KI · Inhalt und Duktus prüfen»</strong>.</p>
   <small>Beim ersten Mal lädt dein Gerät rund 145 MB. Nutze dafür WLAN. Dein Entwurf wird auf dem Gerät geprüft. Du kannst auch die «Schreibhilfe ohne KI» öffnen.</small>
   <div class="uebung">
-   <b>Probe ohne Download</b>
+   <b>Eine kleine Leseprobe</b>
    <blockquote>Werther schreibt «Und doch – bin ich ganz unschuldig?»</blockquote>
    <p>Welche Antwort greift seinen Zweifel auf?</p>
    <button data-lesart="0">«Leonore und die Schuld beschäftigen mich.»</button>
@@ -229,7 +229,7 @@
   <ol class="schritte">
    <li>Öffne am Schluss oben <strong>Herausgabe</strong>. Gib deiner Ausgabe einen Titel und schreibe eine Vorrede. Warum hast du gerade diese Briefe ausgewählt?</li>
    <li>Entscheide für jede versiegelte Antwort, was du druckst. Prüfe die Vorschau.</li>
-   <li>Tippe auf <strong>PDF speichern</strong>. Öffnet sich eine Vorschau, wähle «Teilen» und «In Dateien sichern» oder das Downloadsymbol.</li>
+   <li>Tippe auf <strong>PDF speichern</strong>. Öffnet sich eine Vorschau, wähle «Teilen» und «In Dateien sichern» oder den Pfeil zum Herunterladen.</li>
   </ol>
   <button id="musterPdf" class="pdfLink">Probeausgabe als PDF speichern ↓</button>
   <small id="probeStatus" role="status"></small>
