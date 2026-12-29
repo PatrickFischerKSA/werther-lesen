@@ -59,7 +59,7 @@ ui('nachResetZeigen').onclick=()=>{
 // Nur die erfundene Briefmappe lebt in diesem abgeschlossenen Beispiel.
 function neueBriefmappe(){
  const blatt=ui('mappenBlatt'),wahl=ui('mappenWahl')
- const entwurf='«Mein lieber Werther, die Bücher behalte ich vorerst bei mir …»'
+ const entwurf='«Mein lieber Werther, die Bücher behalte ich …»'
  const code='PROBE–Linde–1771'
  let mappe={blatt:3,siegel:2,entwurf},abschrift,ablage='',notiz='',eingabe=''
  function zeige(titel,text,aktionen,fokus=true){
@@ -87,22 +87,22 @@ function neueBriefmappe(){
   }
  }
  function beginn(fokus){
-  zeige('Blatt 3 · Zwei Antworten versiegelt',`Dein dritter Brief ist noch ein Entwurf. Du möchtest die Mappe auf diesem Gerät leeren. Wie bewahrst du deine Arbeit? <em>${mappe.entwurf}</em>`,
+  zeige('Blatt 3 · Zwei Siegel',`Wie sicherst du deinen Entwurf? <em>${mappe.entwurf}</em>`,
    [['Tilgen',()=>zeige('Was möchtest du tilgen?','Wähle den Neubeginn. Noch ist kein Blatt verloren.',[['Gesamtes Spiel neu beginnen',sichern]])]],fokus)
  }
  function sichern(){
-  zeige('Erst die Abschrift sichern','Du hast den dritten Brief noch nirgends sonst aufbewahrt. Misslingt das Sichern im Spiel, brich das Tilgen ab.',
+  zeige('Erst die Abschrift sichern','Dein Entwurf liegt nur hier. Misslingt das Sichern, brich das Tilgen ab.',
    [['Jetzt online speichern',()=>{abschrift={...mappe};kopieren()}],['Ohne Speichern weiter',()=>zeige('Halt, Wilhelm!','Ohne Abschrift verlörest du den Entwurf. Ein alter Code allein bewahrt keine neuen Zeilen.',[['Zurück zum Sichern',sichern]])]])
  }
  function kopieren(){
   zeige('Spielstand online gesichert',`Dein persönlicher Code für diese Probe <em>${code}</em>`,[['Code kopieren',()=>{
    ablage=code
-   zeige('Kopiert · Doch wo bewahrst du ihn auf?','Die Zwischenablage kann beim nächsten Kopieren überschrieben werden. Lege im Spiel eine private Notiz ausserhalb des Spiels an.',
+   zeige('Wohin mit dem Code?','Beim nächsten Kopieren geht der Code verloren. Bewahre ihn in einer privaten Notiz ausserhalb des Spiels auf.',
     [['In die private Notiz einfügen',()=>{notiz=ablage;aufbewahren()}]])
   }]])
  }
  function aufbewahren(){
-  zeige('Private Notiz · gespeichert',`Prüfe, ob der ganze Code in der Notiz steht. <em>${notiz}</em><label><input type="checkbox"> Ich habe meinen Code sicher aufbewahrt.</label>`,
+  zeige('Notiz · Code vollständig?',`<em>${notiz}</em><label><input type="checkbox"> Ich habe meinen Code sicher aufbewahrt.</label>`,
    [['Weiter zum Tilgen',()=>zeige('Letzte Rückfrage','Nur die Mappe auf diesem Gerät wird geleert. Die gesicherte Abschrift bleibt erhalten.',
     [['Ja, hier alles tilgen',tilgen],['Abbrechen',aufbewahren]])]])
   const weiter=wahl.firstElementChild
@@ -126,7 +126,7 @@ function neueBriefmappe(){
  }
  function abrufen(){
   if(eingabe!==code)return laden()
-  zeige('Weiter bei Blatt '+abschrift.blatt+'?',`Die Abschrift enthält ${abschrift.siegel} versiegelte Antworten. Stimmt das mit deiner Erinnerung überein? Beim Laden gehen neuere Zeilen auf diesem Gerät verloren.`,
+  zeige('Weiter bei Blatt '+abschrift.blatt+'?',`Stimmen Blatt und Siegelzahl? Die Abschrift hat ${abschrift.siegel} Siegel. Beim Laden gehen neuere Zeilen auf diesem Gerät verloren.`,
    [['Lokalen Stand ersetzen',()=>{
     mappe={...abschrift}
     const {vorhanden,name}=spielZiel()
