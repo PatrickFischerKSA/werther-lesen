@@ -40,11 +40,12 @@ function render(i,top=true){
  <details><summary>Wilhelms Schreibstube</summary><small>Schreibe 35–100 Wörter mit beiden Motiven. Rede Werther vertraut an. Setze ein Bild neben einen Einwand oder unterbrich dich mit einer Frage. Schliesse mit Wilhelm.</small>
  <select aria-label="Haltung" onchange="d.tone=this.selectedIndex;save();hint()"><option>Der genaue Beobachter</option><option>Der spitze Kritiker</option><option>Der besorgte Freund</option></select><blockquote id="hint"></blockquote></details>
  <textarea id="reply" aria-label="Dein Brief" placeholder="Mein lieber Werther, …" rows="6"></textarea>
+ <button class="lektor" onclick="eckermann()">✎ Eckermann liest mit</button>
  <div id="feedback" class="mini" aria-live="polite"></div><div class="actions"><small id="words"></small><button id="send" class="primary"></button></div>
  <div id="after"></div>`
  $('#desk select').selectedIndex=d.tone||0;hint();source();echoNotiz();zuBrief(n)
  $('#reply').value=d.text||''
- $('#reply').oninput=()=>{d.text=$('#reply').value;d.sent=false;save();check()}
+ $('#reply').oninput=()=>{d.text=$('#reply').value;d.sent=false;delete d.grund;save();check()}
  check()
  if(top)window.scrollTo(0,0)
 }
@@ -52,11 +53,11 @@ function hint(){
  $('#hint').textContent=['Ich hielt die Feder an, da ich von dir las – wie sah denn …','Du malst mir da ein schönes Bild, Freund. Allein, wo blieb …','Ach, könnt’ ich nur an deiner Türe stehen! Sag mir …'][d.tone||0]
 }
 function mark(j){
- d.voice=null;d.mark=d.mark===j?null:j;save()
- document.querySelectorAll('#letter p').forEach((p,i)=>p.classList.toggle('marked',i===d.mark));source()
+ d.voice=null;delete d.beleg;delete d.grund;d.mark=d.mark===j?null:j;save()
+ document.querySelectorAll('#letter p').forEach((p,i)=>p.classList.toggle('marked',i===d.mark));source();check()
 }
 function source(){
- $('#source').innerHTML=(d.pic!=null?'Leitbild '+(d.pic+1)+' · ':'')+(d.mark==null?'Tippe auf einen Absatz, um ihn hierher zu holen.':`<blockquote>${escapeHTML(r[2][d.mark].slice(0,155))}…</blockquote><button onclick="stimme()">Wer spricht hier?</button>`)
+ $('#source').innerHTML=(d.pic!=null?'Leitbild '+(d.pic+1)+' · ':'')+(d.mark==null?'Markiere im Original den Absatz, auf den du antwortest.':`<blockquote>${escapeHTML(r[2][d.mark].slice(0,155))}…</blockquote><button onclick="stimme()">Wer spricht hier?</button>`)
 }
 function stimme(){
  const j=d.mark
@@ -81,42 +82,44 @@ function schicht(value){
 const synonyms={Schuld:'unschuld|verantwort|reue',Tal:'thal|bach|wiese',Kunst:'maler|zeich|pinsel',Krug:'krüg|wasser',Stand:'ständ|rang',Bäume:'baum|bäum',Nähe:'nah|näher',Gehen:'geh|ging',Mutter:'mütter',Tod:'sterb|tode',Hand:'händ',Kind:'knabe',Augen:'auge|blick',Beistand:'beisteh|komme|hilfe',Fort:'reis|aufbruch',Wärme:'warm',Gefallen:'gefällt',Gerecht:'recht',Halt:'halten|hält',Geben:'gib|gab'}
 function test(t,row){
  const words=t.match(/\p{L}+/gu)||[]
- const hits=row.slice(4,6).map(x=>new RegExp(x.slice(0,x.length>5?-1:undefined)+'|'+(synonyms[x]||x),'i').test(t))
+
  const checks=[
  [words.length>=35&&words.length<=100,'35–100 Wörter'],
  [/^(?:[^.!?]{0,40})\b(Werther|Freund|Liebster|Bester|Lieber)\b/i.test(t)&&/\b(du|dir|dein\w*|dich)\b/i.test(t),'Vertraute Anrede und Du'],
- [/(ach|o |wohl|allein|doch|freilich|wahrlich|gar |möcht|wär|mich dünkt|herz|seele|gleichwie|als ob|könnt|indes|vermöcht|laß|lass |eh ich|gleichwohl|wehe|muß|hätt)/i.test(t),'Eine Wendung wie „mich dünkt“, „allein“ oder „ach“'],
+ [zeitton.test(t),'Eine Wendung wie „mich dünkt“, „allein“ oder „ach“'],
  [/[!?–—]|;|\.\.\./.test(t),'Frage, Ausruf oder Gedankenstrich'],
  [/wilhelm[.!\s]*$/i.test(t),'Unterschrift Wilhelm'],
- [!/(smartphone|whatsapp|internet|okay|cool|handy|lol\b|e-mail)/i.test(t),'Moderne Wörter ersetzen'],
+ [!modern.test(t),'Moderne Wörter ersetzen'],
  [new Set(words.map(w=>w.toLowerCase())).size>=21,'Mehr eigene Formulierungen']]
- return {hits,missing:checks.filter(c=>!c[0]).map(c=>c[1]),length:words.length}
+ if(words.length>=35)checks.push(...gedanken(t,row))
+ return {missing:checks.filter(c=>!c[0]).map(c=>c[1]),length:words.length}
 }
 function check(strict=false){
- const {hits,missing,length}=test(d.text||'',r)
- $('#themes').innerHTML=hits.map((x,i)=>`<span class="chip ${x?'ok':''}">${x?'✓ ':''}${r[i+4]}</span>`).join('')
+ const {missing,length}=test(d.text||'',r)
+ $('#themes').innerHTML=r.slice(4,6).map(x=>'<span class="chip">'+x+'</span>').join('')+'<div class="mini">Wie hängen die beiden Motive zusammen? Du kannst sie umschreiben.</div>'
  $('#words').textContent=length+' Wörter · '+(d.sent?'versiegelt':'Entwurf')
  $('#count').textContent='Briefarchiv · '+done()+' / '+total
- if(hits.includes(false))missing.unshift('Beide markierten Themen aufgreifen')
- $('#feedback').textContent=missing.length?(strict?missing.join(' · '):length?'Noch offen · '+missing[0]:'35–100 Wörter · Anrede, Zeitstil und Unterschrift'):'Die sprachlichen Merkmale sind erfüllt. Trägt dein Einwand?'
+ if(d.mark==null&&!d.sent)missing.push('Markiere im Original einen Absatz als Beleg')
+ $('#feedback').textContent=missing.length?(strict?missing.join(' · '):length?'Noch offen · '+missing[0]:'35–100 Wörter · Anrede, Zeitstil und Unterschrift'):'Welche Stelle trägt deine Deutung? Prüfe sie vor dem Siegel.'
  $('#send').textContent=d.sent?(n===total-1?'Ausgabe setzen':'Nächster Brief →'):'Brief versiegeln'
  $('#send').onclick=()=>{
  if(d.sent)return n===total-1?edition():render(n+1)
- if(missing.length)return check(true)
- modal(`<b>Vor dem Siegel</b><h2>${r[6]}</h2><blockquote style="white-space:pre-wrap">${escapeHTML(d.text)}</blockquote><p>Wo lässt du Werther Raum, dir zu widersprechen?</p><button onclick="$('dialog').close()">Noch feilen</button> <button class="primary" onclick="d.sent=true;save();$('dialog').close();check()">So soll er gehen</button>`)
+ if(missing.length){check(true);return eckermann()}
+ pruefLesart()
+
  }
- $('#after').innerHTML=d.sent?'<button onclick="edition()">Für den Druck prüfen →</button>':''
+ $('#after').innerHTML=d.sent?(d.grund?'<details><summary>Meine Lesart</summary><blockquote>'+escapeHTML(d.haltung)+'</blockquote><p>'+escapeHTML(d.grund)+'</p></details>':'')+'<button onclick="edition()">Für den Druck prüfen →</button>':''
 }
 function rolle(){
  modal(`<b>Ein Briefroman zum Mitspielen</b><h2>Wer war Wilhelm?</h2><p>Du öffnest Werthers Post. Von deinen Antworten hat der Herausgeber wenig übrig gelassen. Was, wenn sie noch in einer Schublade liegen?</p>
  <p>Du prüfst ein Manuskript mit dem Auge eines Verlegers. Du liebst einen guten Satz und misstraust ihm, sobald er zu schön gerät. Manchmal streichst du deine schärfste Bemerkung wieder aus.</p>
  <p>Öffne ein Bild, wähle einen Absatz und antworte mit beiden Themen. Im Archiv kannst du frei blättern. Jede versiegelte Antwort lässt sich neu bearbeiten. In der Herausgabe bestimmst du, was davon überliefert wird.</p>
- <small>Die Wortprüfung sucht sprachliche Merkmale. Sie kann Sinn und Stil nur annähern. Deine Texte bleiben in diesem Browser. Der Roman behandelt Suizid und Gewalt. Du kannst jederzeit ein Blatt überspringen.</small>
+ <small>Eckermann prüft sprachliche Muster im Browser. Ob deine Deutung überzeugt, besprecht ihr gemeinsam. Deine Texte bleiben in diesem Browser. Unter «Briefarchiv» kannst du ein Blatt oder alles zurücksetzen. Der Roman behandelt Suizid und Gewalt. Du kannst jederzeit ein Blatt überspringen.</small>
  <details><summary>Zur Textgrundlage</summary>Goethe, Die Leiden des jungen Werther, beide Bücher der bereitgestellten EPUB. Daten im Kopf sind vereinheitlicht. Die Bilder, Fragen und Wilhelms Schreibanstösse sind freie Ergänzungen. Seine Rolle spielt mit Zügen des Kritikers und Verlegers <a href="https://www.goethe-gesellschaft.de/aktuelles/goethe-und-merck-martin-demmlers-geschichte-einer-freundschaft/" target="_blank" rel="noopener">Johann Heinrich Merck</a>. Wer Wilhelm ist, bleibt offen.</details>
  <button class="primary" onclick="edition()">Die gefundene Mappe öffnen</button>`)
 }
 function archiv(){
- modal(`<b>Briefarchiv · ${done()} versiegelt</b><h2>Die Korrespondenz</h2><input type="search" placeholder="Datum, Motiv oder Textstelle" aria-label="Briefe durchsuchen" oninput="filter()"><label class="mini"><input type="checkbox" onchange="filter()"> Nur unbeantwortete Blätter</label><div id="list"></div>`)
+ modal(`<b>Briefarchiv · ${done()} versiegelt</b><button class="loeschen" onclick="resetDialog()">Zurücksetzen</button><h2>Die Korrespondenz</h2><input type="search" placeholder="Datum, Motiv oder Textstelle" aria-label="Briefe durchsuchen" oninput="filter()"><label class="mini"><input type="checkbox" onchange="filter()"> Nur unbeantwortete Blätter</label><div id="list"></div>`)
  filter()
 }
 function filter(){
@@ -124,32 +127,6 @@ function filter(){
  $('#list').innerHTML=briefe.map((x,i)=>($('input[type=checkbox]').checked&&data(i).sent)||!(date(i)+' '+x.flat().join(' ')).toLowerCase().includes(query)?'':`<button class="entry" onclick="render(${i})">${i+1} · ${date(i)} · ${x[4]} &amp; ${x[5]} ${data(i).sent?'✓':data(i).text?'✎':''}</button>`).join('')||'Kein Blatt gefunden.'
 }
 const sent=()=>briefe.map((_,i)=>i).filter(i=>data(i).sent)
-function edition(){
- modal(`<b>Rollenwechsel · Du gibst die Briefe heraus</b><h2>Der Fund im doppelten Boden</h2>
- <p>Beim Binden löst sich der Rücken der Mappe. Ein Bündel fällt heraus. Wilhelms Hand! Der Drucker wartet. Was soll er erfahren?</p>
- <details open><summary>Goethes fiktiver Herausgeber</summary><blockquote>${escapeHTML(vorrede.join(' '))}</blockquote></details>
- <p>Er verspricht Sorgfalt und bittet schon um Tränen. Welche Reaktion legst du deinem Publikum nahe?</p>
- <label><b>Deine Vorrede</b><textarea placeholder="Was ich in diesen Blättern fand …" oninput="state.preface=this.value;save();preview()">${escapeHTML(state.preface)}</textarea></label>
- <h3>Wilhelms Blätter</h3>${sent().map(i=>`<label>${date(i)} · ${briefe[i][4]}<select onchange="data(${i}).cut=this.selectedIndex;save();preview()">${['Vollständig drucken','Nur den ersten Satz zeigen','Zurückhalten'].map((x,j)=>`<option ${data(i).cut===j?'selected':''}>${x}</option>`).join('')}</select></label>`).join('')||'<p>Versiegle deine erste Antwort, um sie hier zu setzen.</p>'}
- <hr><b>Die gesetzte Ausgabe</b><div id="preview" style="white-space:pre-wrap"></div>
- <div class="actions"><button onclick="render(83)">Zum Herausgeberbericht</button><button class="primary" onclick="window.print()">Drucken / PDF</button></div>`)
- preview()
-}
-function preview(){
- let text='Wilhelms Briefe an Werther\n\n'+(state.preface||'[…]')+'\n'
- let full=0,short=0
- for(const i of sent()){
- const a=data(i)
- if(a.cut===2)continue
- a.cut?short++:full++
- text+='\n'+date(i)+' · Blatt '+(i+1)+'\n'
- if(a.mark!=null)text+='«'+briefe[i][2][a.mark]+'» '+(a.voice?'— zugeschrieben an '+a.voice:'')+'\n'
- text+=(a.cut?a.text.split(/(?<=[.!?])\s/)[0]+' […]':a.text)+'\n'
- }
- $('#print').textContent=text
- $('#preview').textContent=full+' vollständig · '+short+' gekürzt · '+(done()-full-short)+' verschwiegen\n\n'+text
-}
-
 const programme=[
  ['LwS_rKMKi-o','Sturm und Drang','Joseph Haydn','Sinfonie Nr. 49 in f-Moll «La Passione»','Il Giardino Armonico · Giovanni Antonini','Wo würdest du beim Vorlesen länger innehalten? Probiere die Pause in Wilhelms Antwort aus.'],
  ['Oqli8TTLmQg','Der Roman als Oper','Jules Massenet','Werther','Mit Jonas Kaufmann','Welches Wort würdest du singen lassen? Schreibe einen Satz, in dem Wilhelm darauf leiser oder entschiedener reagiert.']

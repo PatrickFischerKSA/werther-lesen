@@ -1,6 +1,6 @@
 const tour=ui('tour'), probeFilm=ui('beispiel')
-const tourKey='werther-anleitung-1'
-const titel=['Ein Brief für dich','Musik und Filmszenen','Deine Antwort an Werther']
+const tourKey='werther-anleitung-2'
+const titel=['Ein Brief für dich','Musik und Filmszenen','Wilhelm schreibt','Wer erzählt die Geschichte?','Dein Buch als PDF']
 let schritt=0,blatt=9,probenZiel
 function anleitung(){
  if(!film.paused)film.pause()
@@ -9,6 +9,11 @@ function anleitung(){
  ui('probe').textContent=''
  tour.querySelectorAll('[data-tone]').forEach(b=>b.setAttribute('aria-pressed','false'))
  tour.querySelector('input[value="-1"]').checked=true
+ ui('ratText').hidden=true
+ ui('rat').setAttribute('aria-expanded','false')
+ ui('probeWahl').selectedIndex=0
+ ui('probeStatus').textContent=''
+ probeSetzen()
  tour.showModal()
  tourSeite(0)
 }
@@ -16,10 +21,10 @@ function tourSeite(i){
  probeFilm.pause()
  schritt=i
  tour.querySelectorAll('section').forEach((el,j)=>el.hidden=j!==i)
- ui('tourStep').textContent='Anleitung · '+(i+1)+' / 3'
+ ui('tourStep').textContent='Anleitung · '+(i+1)+' / '+titel.length
  ui('tourTitle').textContent=titel[i]
  ui('zurueck').hidden=i===0
- ui('weiter').textContent=i===2?'Zum Brief →':'Weiter →'
+ ui('weiter').textContent=i===titel.length-1?'Zum Brief →':'Weiter →'
  if(i===1)beispielText()
  ui('tourTitle').focus({preventScroll:true})
  tour.scrollTop=0
@@ -73,7 +78,7 @@ ui('skip').onclick=beenden
 tour.oncancel=e=>{e.preventDefault();beenden()}
 ui('zurueck').onclick=()=>tourSeite(schritt-1)
 ui('weiter').onclick=()=>{
- if(schritt<2)return tourSeite(schritt+1)
+ if(schritt<titel.length-1)return tourSeite(schritt+1)
  const musikIndex=Number(tour.querySelector('input[name=beginn]:checked').value)
  beenden()
  if(musikIndex>=0){
@@ -83,4 +88,16 @@ ui('weiter').onclick=()=>{
   else klein(true)
  }
 }
+ui('rat').onclick=()=>{
+ ui('ratText').hidden=!ui('ratText').hidden
+ ui('rat').setAttribute('aria-expanded',String(!ui('ratText').hidden))
+}
+const muster='Mein lieber Werther, wie gern gönne ich dir die Freiheit! Doch wer liest der armen Leonore deinen Jubel vor? Dein Wilhelm'
+function probeSetzen(){
+ const w=ui('probeWahl').selectedIndex
+ ui('probeDruck').textContent=auszug(muster,w)||'Dieses Blatt fehlt in der Ausgabe.'
+ ui('wirkung').textContent=['Wilhelm freut sich mit Werther und widerspricht ihm zugleich.','Nun scheint Wilhelm vorbehaltlos einverstanden. Wer spricht noch für Leonore?','Wilhelm schweigt für deine Leser. Hat er wirklich nie geantwortet?'][w]
+}
+ui('probeWahl').onchange=probeSetzen
+ui('musterPdf').onclick=()=>pdfSpeichern({titel:'Wilhelms Briefe · Probeausgabe',vorwort:'Ich lege euch hier vor, was ich aus der Mappe auswählte. Ob Wilhelm seinem Freunde stets beipflichtete, mögt ihr selbst entscheiden.',briefe:ui('probeWahl').selectedIndex===2?[]:[{kopf:'4. Mai 1771',text:ui('probeDruck').textContent}]},'probeStatus','Probeausgabe.pdf')
 if(!localStorage.getItem(tourKey))anleitung()

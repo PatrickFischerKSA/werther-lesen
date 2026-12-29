@@ -130,3 +130,19 @@ html{scroll-padding-bottom:76px}
 #beispiel[hidden],#demoStart[hidden]{display:none}
 #demoStart{display:block;width:100%;height:clamp(80px,17dvh,150px);background:linear-gradient(#1116,#1119),url(bilder/9a.jpg) 0 6%/409% auto;color:white;font-size:17px;text-shadow:0 1px 4px black}
 #tour .actions{position:sticky;bottom:0;background:#fff9e9;padding:6px 0;box-shadow:0 14px #fff9e9}
+.lektor,.pdfLink,.loeschen,.korrektur button{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.lektor{display:block;border-bottom:1px solid var(--rule);padding:10px 0;width:100%;text-align:left}
+.korrektur{padding:12px 0;border-top:1px solid var(--rule)}
+.korrektur p{margin:6px 0 0}
+#tour .schritte{padding-left:24px}
+.schritte li,#inside label,#inside h3{margin:10px 0}
+#tour #ratText{margin:8px 0;font-size:16px}
+#inside label,#pdfStatus,#inside small{display:block}
+#buchtitel{background:#fffdf3;width:100%;border:1px solid var(--rule);padding:10px;font:18px Georgia;cursor:text}
+#preview,#print,#inside blockquote,#inside p{overflow-wrap:anywhere}
+#preview p,#print p{white-space:pre-wrap}
+#inside select{max-width:100%;text-overflow:ellipsis}
+#urteil{color:var(--red);font:15px/1.5 var(--sans)}
+#themes .mini{margin-bottom:12px}
+#pdfStatus{margin:10px 0}
+@media print{#print{white-space:normal!important}#print h3{break-after:avoid}#print p{orphans:3;widows:3}}
