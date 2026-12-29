@@ -65,6 +65,7 @@ function neueBriefmappe(){
  function zeige(titel,text,aktionen,fokus=true){
   blatt.innerHTML=`<strong>${titel}</strong><div>${text}</div>`
   wahl.replaceChildren()
+  wahl.classList.toggle('mappenEnde',aktionen.some(([,weiter])=>weiter===insSpiel))
   for(const [name,weiter,hinweis] of aktionen){
    const knopf=document.createElement('button')
    knopf.type='button'
@@ -129,10 +130,10 @@ function neueBriefmappe(){
    [['Lokalen Stand ersetzen',()=>{
     mappe={...abschrift}
     const {vorhanden,name}=spielZiel()
-    const rat=vorhanden?'Dein neuester Spielstand liegt auf diesem Gerät? Schreib hier weiter.':'Du spielst zum ersten Mal? Lies Werthers ersten Brief.'
-    zeige('Blatt '+mappe.blatt+' · '+mappe.siegel+' Siegel wieder da',`<em>${mappe.entwurf}</em>Die Probe ist vollendet. Der Übungscode gilt nur hier.`,
+    const rat=vorhanden?'Zuletzt hier weitergeschrieben?':'Du spielst zum ersten Mal?'
+    zeige('Blatt '+mappe.blatt+' · '+mappe.siegel+' Siegel wieder da',`<em>${mappe.entwurf}</em>Der Übungscode gilt nur hier.`,
      [[name,insSpiel,rat],
-      ['Mit persönlichem Code laden',mitCodeLaden,'Gerät gewechselt oder Spielstand getilgt? Lade deine zuletzt gesicherte Abschrift.'],
+      ['Mit persönlichem Code laden',mitCodeLaden,'Gerät gewechselt oder Stand getilgt? Lade deine letzte Abschrift.'],
       ['Noch einmal üben',()=>{neueBriefmappe();blatt.focus()}]])
    }],['Zurück zur Notiz',laden]])
  }
