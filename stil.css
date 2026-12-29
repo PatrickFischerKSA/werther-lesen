@@ -386,7 +386,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
  #tour .mappenEnde small:first-child{grid-area:2/1}
  #tour .mappenEnde button:last-child{grid-area:1/2}
  #tour #mappenBlatt:has(+.mappenEnde){margin:0;font-size:14px;padding:3px}
- #tour #mappenBlatt:has(+.mappenEnde) strong{font-size:15px}
+ #tour #mappenBlatt:has(+.mappenEnde) strong{font:700 15px/1.25 var(--sans)}
 }
 
 /* Briefmappe zwischen dem ersten Blatt und der Rückkehr ins Spiel */
