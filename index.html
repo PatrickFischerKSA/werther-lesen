@@ -112,8 +112,10 @@
     <div data-bogen hidden id="probeFertig">
      <div class="umschlag"><span class="siegel" aria-hidden="true">W</span></div>
      <p><strong>Dein Probebrief ist versiegelt.</strong></p>
-     <button class="primary" id="probeSpiel">Spiel beginnen →</button>
-     <button id="probeLaden">Mit persönlichem Code laden</button>
+     <small id="probeSpielHilfe"><strong>Spiel beginnen</strong> wählst du, wenn du zum ersten Mal spielst. <strong>Spiel fortsetzen</strong> erscheint, wenn hier schon ein Spielstand liegt. Wähle es, wenn dein neuester Stand in diesem Browser liegt.</small>
+     <button class="primary" id="probeSpiel" aria-describedby="probeSpielHilfe">Spiel beginnen →</button>
+     <small id="probeCodeHilfe">Nach einem Gerätewechsel oder Reset wählst du <strong>Mit persönlichem Code laden</strong>. So holst du mit demselben Code deinen zuletzt online gespeicherten Stand zurück.</small>
+     <button id="probeLaden" aria-describedby="probeCodeHilfe">Mit persönlichem Code laden</button>
      <button id="probeNeu">Übung neu beginnen ↺</button>
     </div>
    </div>
