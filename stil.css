@@ -105,3 +105,28 @@ html{scroll-padding-bottom:76px}
 #klang.klein b{font-size:10px;letter-spacing:1px}
 #klang.klein #film{display:block}
 #mehr button{font-size:12px;border-bottom:1px solid #ffffff33}
+#tour{width:min(94vw,570px);padding:20px 26px;max-height:94dvh;overscroll-behavior:contain}
+#tour .line{margin-bottom:12px;padding-bottom:0}
+#tour h2{outline:none}
+#tour .actions{border-top:1px solid var(--rule);padding-top:10px}
+#weiter{margin-left:auto}
+.tourArt{height:clamp(80px,16vh,150px);background:url(bilder/de.jpg) 33.5% 5%/410% auto;border:2px solid var(--ink)}
+#tour blockquote,#probe{margin:12px 0;font-style:italic}
+#probe:empty{display:none}
+#tour small{display:block;margin-top:10px}
+.choices{display:flex;gap:8px}
+.choices button{flex:1;border:1px solid var(--rule);min-height:44px}
+.choices button[aria-pressed=true]{background:var(--ink);color:white}
+.demo{background:#183734;color:#fff9e9;padding:12px;text-align:center}
+.demo button:hover{color:var(--gold)}
+#beispiel{display:block;width:100%;aspect-ratio:16/9;max-height:26dvh;background:black}
+#stelle{font:14px/1.5 var(--sans);padding:8px 0;color:var(--gold)}
+#tour label{display:block;font:15px var(--sans);padding:9px 0;cursor:pointer}
+#tour input{accent-color:var(--red);vertical-align:middle;width:18px;height:18px}
+#tour fieldset{border:1px solid var(--rule);margin:0;min-width:0}
+#tour legend{font-weight:bold}
+#tour .demo small{margin:0}
+@media(max-width:540px){#tour{font-size:16px;padding:13px}#tour h2{font-size:26px}#tour .choices button{font-size:13px}#tour .demo{padding:8px}}
+#beispiel[hidden],#demoStart[hidden]{display:none}
+#demoStart{display:block;width:100%;height:clamp(80px,17dvh,150px);background:linear-gradient(#1116,#1119),url(bilder/9a.jpg) 0 6%/409% auto;color:white;font-size:17px;text-shadow:0 1px 4px black}
+#tour .actions{position:sticky;bottom:0;background:#fff9e9;padding:6px 0;box-shadow:0 14px #fff9e9}

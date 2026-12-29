@@ -1,6 +1,6 @@
 <!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Werthers Briefe · Wilhelms Spiel</title>
-<link rel="stylesheet" href="stil.css">
-<header><nav><button class="brand" onclick="rolle()"><svg width="35" height="38" viewBox="0 0 40 40" fill="#efbc70"><path d="M2 39Q17 16 31 8L12 28Q20 27 25 21L19 22L29 17Q35 10 37 1Q13 5 10 24Z"/></svg> Werthers Briefe</button><button onclick="rolle()">Deine Rolle</button><button onclick="archiv()" id="count"></button><button onclick="edition()">Herausgabe</button><button class="music" onclick="musik()">♫ Musik</button></nav></header>
+<link rel="stylesheet" href="stil.css?v=2">
+<header><nav><button class="brand" onclick="rolle()"><svg width="35" height="38" viewBox="0 0 40 40" fill="#efbc70"><path d="M2 39Q17 16 31 8L12 28Q20 27 25 21L19 22L29 17Q35 10 37 1Q13 5 10 24Z"/></svg> Werthers Briefe</button><button onclick="anleitung()">Anleitung</button><button onclick="archiv()" id="count"></button><button onclick="edition()">Herausgabe</button><button class="music" onclick="musik()">♫ Musik</button></nav></header>
 <main>
 <section id="head"></section><section id="panels"></section>
 <div class="columns"><article><div class="line"><b id="from"></b><button onclick="document.body.classList.toggle('big')">A− / A+</button></div><div id="letter"></div><button class="primary" onclick="$('#reply').focus()">Antwort verfassen ↓</button></article>
@@ -23,4 +23,40 @@
 </div>
 <div class="leiste"><button id="start">▶ Musik</button><button id="ton">Stumm</button><button id="auf" aria-controls="studio" aria-expanded="false">Film &amp; Ton ↑</button></div>
 </section>
-<script src="briefe.js"></script><script src="klang.js"></script><script src="spiel.js"></script></html>
+<script src="briefe.js"></script><script src="klang.js"></script><script src="spiel.js"></script><dialog id="tour" aria-labelledby="tourTitle">
+ <div class="line"><b id="tourStep"></b><button id="skip">Überspringen ×</button></div>
+ <h2 id="tourTitle" tabindex="-1"></h2>
+ <section>
+  <div class="tourArt" aria-hidden="true"></div>
+  <blockquote>«Wie froh bin ich, daß ich weg bin!»</blockquote>
+  <p>So beginnt Werthers erster Brief an dich. Du bist Wilhelm, sein Freund. Wie würdest du antworten?</p>
+  <div class="choices"><button data-tone="2">Ihn ermutigen</button><button data-tone="1">Ihm widersprechen</button></div>
+  <p id="probe" aria-live="polite"></p>
+  <small>Tippe beim Lesen auf ein Bild zum Vergrössern oder auf einen Absatz, um ihn für deine Antwort zu markieren.</small>
+ </section>
+ <section hidden>
+  <p><strong>Haydn</strong> läuft beim Blättern weiter. Bei <strong>Massenets Oper</strong> springt der Film zur passenden Szene, sobald ein Brief zu einer anderen Szene gehört.</p>
+  <div class="demo">
+   <button id="demoStart">▶ Filmprobe starten</button>
+   <video hidden id="beispiel" aria-label="Filmprobe aus Werther" controls playsinline preload="none"></video>
+   <div id="stelle" aria-live="polite"></div>
+   <div class="choices"><button hidden id="vorfuehren">↺ Zur Szene</button><button id="blaettern">Nächster Brief →</button></div>
+   <label><input type="checkbox" id="mitgehen" checked> Handlung folgen</label>
+   <small id="ergebnis" role="status"></small>
+  </div>
+  <small>Probier beide Einstellungen aus. Ohne Häkchen läuft die Oper fortlaufend. Die Probe ändert deinen Spielstand nicht.</small>
+ </section>
+ <section hidden>
+  <p>Schreibe <strong>35–100 Wörter</strong> zu beiden vorgegebenen Motiven. Sprich Werther mit «du» an und versuche den Ton seiner Zeit. Unterschreibe mit «Wilhelm».</p>
+  <p>Tippe auf <strong>Brief versiegeln</strong>. In der <strong>Herausgabe</strong> bestimmst du später, welche Antworten gedruckt werden.</p>
+  <fieldset><legend>Wie möchtest du weiterlesen?</legend>
+   <label><input type="radio" name="beginn" value="-1" checked> Ohne Musik</label>
+   <label><input type="radio" name="beginn" value="0"> Haydn · Lesemusik</label>
+   <label><input type="radio" name="beginn" value="1"> Massenet · Oper mit Szenenwechsel</label>
+  </fieldset>
+  <small>Unter <strong>Film &amp; Ton</strong> unten rechts wechselst du die Aufnahme oder öffnest das Kleinbild. Beim Einklappen läuft die Musik weiter. Mit «Pause» hältst du sie an.</small>
+ </section>
+ <div class="actions"><button id="zurueck">← Zurück</button><button class="primary" id="weiter">Weiter →</button></div>
+</dialog>
+<script src="anleitung.js"></script>
+</html>
