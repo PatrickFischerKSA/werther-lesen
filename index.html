@@ -1,0 +1,26 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Werthers Briefe · Wilhelms Spiel</title>
+<link rel="stylesheet" href="stil.css">
+<header><nav><button class="brand" onclick="rolle()"><svg width="35" height="38" viewBox="0 0 40 40" fill="#efbc70"><path d="M2 39Q17 16 31 8L12 28Q20 27 25 21L19 22L29 17Q35 10 37 1Q13 5 10 24Z"/></svg> Werthers Briefe</button><button onclick="rolle()">Deine Rolle</button><button onclick="archiv()" id="count"></button><button onclick="edition()">Herausgabe</button><button class="music" onclick="musik()">♫ Musik</button></nav></header>
+<main>
+<section id="head"></section><section id="panels"></section>
+<div class="columns"><article><div class="line"><b id="from"></b><button onclick="document.body.classList.toggle('big')">A− / A+</button></div><div id="letter"></div><button class="primary" onclick="$('#reply').focus()">Antwort verfassen ↓</button></article>
+<aside id="desk"></aside></div>
+<footer>Johann Wolfgang Goethe · Die Leiden des jungen Werther <button onclick="rolle()">Spielhinweise &amp; Textgrundlage</button></footer>
+</main>
+<dialog><button id="close" aria-label="Schliessen" onclick="this.parentElement.close()">×</button><div id="inside"></div></dialog><div id="print"></div>
+<section id="klang" aria-label="Lesemusik">
+<div id="studio" hidden>
+<div class="line"><b id="akt"></b><button id="mini">Kleinbild</button></div>
+<select id="werk" aria-label="Musikauswahl"><option>Haydn · La Passione</option><option>Massenet · Werther</option></select>
+<video aria-label="Konzert und Oper" id="film" preload="none" playsinline controls></video>
+<p id="szene"></p>
+<div id="sprung" hidden><button id="springen"></button><label><input id="folge" type="checkbox" checked> Handlung folgen</label></div>
+<div id="mehr"></div><label>Lautstärke <input id="pegel" type="range" min="0" max="100" value="30"></label>
+<label><input type="checkbox" id="repeat" checked> Wiederholen</label>
+<button onclick="musik()">Hörvergleich &amp; Notizen</button>
+<details><summary>Quelle und lokale Wiedergabe</summary><a id="quelle" target="_blank" rel="noopener noreferrer">Aufnahme in Dropbox ↗</a><label>Dieselbe Aufnahme vom Gerät laden <input type="file" id="datei" accept="video/mp4"></label><button id="online">Zurück zu Dropbox</button></details>
+<div id="hinweis" role="status"></div>
+</div>
+<div class="leiste"><button id="start">▶ Musik</button><button id="ton">Stumm</button><button id="auf" aria-controls="studio" aria-expanded="false">Film &amp; Ton ↑</button></div>
+</section>
+<script src="briefe.js"></script><script src="klang.js"></script><script src="spiel.js"></script></html>
