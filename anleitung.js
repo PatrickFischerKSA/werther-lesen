@@ -77,6 +77,7 @@ function anleitung(start=0){
 function tourSeite(i){
  probeFilm.pause()
  schritt=i
+ tour.classList.toggle('probeEnde',i===2&&!ui('probeFertig').hidden)
  tour.querySelectorAll('section').forEach((el,j)=>el.hidden=j!==i)
  ui('tourStep').selectedIndex=i
  ui('tourTitle').textContent=titel[i]
@@ -172,6 +173,7 @@ function spielEinstieg(){
  const stand=JSON.parse(localStorage.getItem(key)||'null')
  const vorhanden=stand&&(stand.index>0||stand.titel||stand.preface||
   Object.values(stand.letters).some(brief=>Object.keys(brief).length))
+ ui('probeSpielHilfe').textContent=vorhanden?'Hier zuletzt gespielt? Mach in diesem Browser weiter.':'Zum ersten Mal hier? Beginne mit Werthers erstem Brief.'
  ui('probeSpiel').textContent=vorhanden?'Spiel fortsetzen · Blatt '+(stand.index+1)+' →':'Spiel beginnen · Blatt 1 →'
 }
 ui('probeSpiel').onclick=()=>{
@@ -191,9 +193,10 @@ function zeigeBogen(i,fokus=true){
  ui('probePhase').textContent=bogenTitel[i]
  ui('probeQuelle').hidden=![1,2,4].includes(i)
  ui('probeFertig').classList.toggle('frisch',i===5)
+ tour.classList.toggle('probeEnde',i===5)
  if(fokus){
   ui('probePhase').focus({preventScroll:true})
-  if(i>=2&&tour.clientHeight<800)ui('probePhase').scrollIntoView({block:'start'})
+  if(i>=2&&i<5&&tour.clientHeight<800)ui('probePhase').scrollIntoView({block:'start'})
   else tour.scrollTop=0
  }
 }

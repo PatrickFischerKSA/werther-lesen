@@ -294,3 +294,41 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 .umschlag:before{content:"";position:absolute;inset:0;background:linear-gradient(#f6e6c7,#dbb77f);clip-path:polygon(0 0,100% 0,50% 63%)}
 .umschlag .siegel{position:absolute;left:calc(50% - 27px);top:calc(56% - 27px);margin:0}
 #probeFertig{text-align:center}
+
+/* Abschluss der Schreibprobe */
+#tour.probeEnde{padding:10px 14px;max-height:96dvh}
+.probeEnde #tourTitle,.probeEnde #probePhase{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+.probeEnde #schreibProbe .schreibszene,.probeEnde #schreibProbe+small{display:none}
+#tour.probeEnde .line,#tour.probeEnde #schreibProbe{margin:0}
+.probeEnde .bogen{padding:clamp(8px,2dvh,18px) 4%}
+#probeFertig:not([hidden]){display:grid;gap:clamp(8px,1.8dvh,16px);align-items:end}
+#probeFertig .umschlag{width:min(170px,23dvh);margin:6px auto 12px}
+#schreibProbe .probePost p{margin:0;font-size:21px;line-height:1.2}
+#tour .probeWeg small{margin:0 auto 6px;line-height:1.35;text-wrap:balance}
+#schreibProbe #probeFertig button{min-height:44px;margin:0;padding:7px 4px}
+#schreibProbe #probeFertig #probeNeu{color:var(--red);border:none}
+#tour.probeEnde .actions{position:static;margin:0;padding:5px 0 0;box-shadow:none}
+@media(max-height:570px){
+ #tour.probeEnde{padding:5px 9px}
+ .probeEnde .bogen{padding:8px}
+ #probeFertig .probePost{display:flex;align-items:center;justify-content:center;gap:14px}
+ #probeFertig .umschlag{width:86px;margin:4px 0}
+ #probeFertig .siegel{scale:.72}
+ #schreibProbe .probePost p{font-size:18px}
+ #probeFertig:not([hidden]){gap:6px}
+}
+@media(orientation:landscape) and (max-height:570px){
+ #tour.probeEnde{width:min(96vw,810px)}
+ #probeFertig:not([hidden]){grid-template-columns:1fr 1fr;column-gap:14px}
+ #probeFertig .probePost,#probeNeu{grid-column:1/-1}
+}
+@media(orientation:landscape) and (max-height:370px){
+ #tour.probeEnde{padding:3px 7px;max-height:99dvh}
+ .probeEnde .bogen{padding:4px 8px}
+ #probeFertig .probePost{grid-column:1;gap:8px}
+ #probeFertig #probeNeu{grid-column:2;grid-row:1;align-self:center}
+ #probeFertig .umschlag{width:72px;margin:4px 0}
+ #probeFertig .probePost p{font-size:16px}
+ #tour .probeWeg small{margin-bottom:3px}
+ #tour.probeEnde .actions{padding:0}
+}
