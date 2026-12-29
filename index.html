@@ -72,6 +72,7 @@
   <div class="choices" id="geraete">
    <button data-geraet="0">1 · Speichern</button>
    <button data-geraet="1">2 · Laden</button>
+   <button data-geraet="2">Beispiel</button>
   </div>
   <div id="sichernLernen">
    <ol class="schritte">
@@ -87,7 +88,33 @@
     <li>Füge <strong>denselben persönlichen Code</strong> bei <strong>«Mit vorhandenem Code laden»</strong> ein. Tippe auf <strong>«Spielstand abrufen»</strong>.</li>
     <li>Prüfe das Blatt und die Anzahl der Antworten. Tippe dann auf <strong>«Lokalen Stand ersetzen»</strong>. Sichere vorher eigene Änderungen auf diesem Gerät, sonst gehen sie verloren.</li>
    </ol>
-   <small><strong>Zurück aufs iPad?</strong> Wenn du auf dem Handy weitergeschrieben hast, tippe dort auf «Änderungen speichern». Lade dann auf dem iPad mit demselben Code den neuesten Stand.</small>
+   <button id="wechselStart" class="primary">Ausprobieren · Windows → iPad → Handy → PC</button>
+  </div>
+  <div id="wechselProbe" class="uebung" hidden>
+   <small>Windows → iPad → Handy → Windows. Diese Übung verändert deinen Spielstand nicht.</small>
+   <div aria-live="polite" aria-atomic="true">
+    <div data-station>
+     <b>1 von 4 · Am Windows-PC in der Schule</b>
+     <p>Du hast zwei Briefe versiegelt. Öffne «Spielstand» und wähle einmal «In der Cloud sichern und Code erhalten». Tippe auf «Code kopieren» und bewahre ihn privat auf, etwa in deinem Passwortmanager.</p>
+     <p>Du beginnst Brief 3 mit «Mein lieber Werther, die Bücher lasse ich in der Kiste.» Wähle jetzt «Änderungen speichern» und warte auf «Gespeichert».</p>
+    </div>
+    <div data-station hidden>
+     <b>2 von 4 · Auf dem iPad zu Hause</b>
+     <p>Öffne den Spiellink und dann «Spielstand». Füge bei «Mit vorhandenem Code laden» den Code vom PC ein. Wähle «Spielstand abrufen». Stimmen Blatt 3 und die zwei versiegelten Antworten? Wähle «Lokalen Stand ersetzen».</p>
+     <p>Dein Satz über die Bücher ist wieder da. Du schreibst den Brief zu Ende und versiegelst ihn. Wähle «Änderungen speichern» und warte auf «Gespeichert».</p>
+    </div>
+    <div data-station hidden>
+     <b>3 von 4 · Auf dem Handy unterwegs</b>
+     <p>Öffne «Spielstand», füge denselben Code ein und tippe auf «Spielstand abrufen». Jetzt siehst du drei versiegelte Antworten. Wähle «Lokalen Stand ersetzen».</p>
+     <p>Wähle «Nächster Brief». Du beginnst Brief 4 mit «Wer trägt den Krug, mein Freund?» Auch einen Entwurf kannst du mit «Änderungen speichern» sichern. Warte auf «Gespeichert».</p>
+    </div>
+    <div data-station hidden>
+     <b>4 von 4 · Zurück am Windows-PC</b>
+     <p>Am PC siehst du vielleicht noch den alten Entwurf zu Brief 3. Lade zuerst über «Spielstand» mit demselben Code die neueste Fassung. Wähle «Spielstand abrufen» und bei Blatt 4 mit drei versiegelten Antworten «Lokalen Stand ersetzen».</p>
+     <p>Du kannst direkt nach «Wer trägt den Krug, mein Freund?» weiterschreiben. Sichere vor dem nächsten Wechsel wieder mit «Änderungen speichern».</p>
+    </div>
+   </div>
+   <button id="wechselWeiter" class="primary"></button>
   </div>
   <small><strong>Halte den Code geheim.</strong> Wer ihn kennt, kann deine Kopie lesen, ändern oder löschen. Ein verlorener Code lässt sich nicht wiederherstellen.</small>
   <details><summary>«Änderungen speichern» fehlt?</summary><small>Nach dem Schliessen des Tabs kennt das Spiel deinen Code eventuell nicht mehr. Wenn du lokal weitergeschrieben hast, sichere diesen Stand mit einem neuen Code. Sonst kannst du den bisherigen Stand mit deinem alten Code laden.</small></details>
@@ -141,5 +168,5 @@
  </section>
  <div class="actions"><button id="zurueck">← Zurück</button><button class="primary" id="weiter">Weiter →</button></div>
 </dialog>
-<script src="speicher.js?v=2"></script><script src="lektuere.js"></script><script src="anleitung.js?v=6"></script>
+<script src="speicher.js?v=2"></script><script src="lektuere.js"></script><script src="anleitung.js?v=7"></script>
 </html>

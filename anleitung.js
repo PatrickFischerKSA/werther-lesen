@@ -14,15 +14,33 @@ function leseProbe(wahl){
 }
 lesarten.forEach((el,i)=>el.onclick=()=>leseProbe(i))
 const geraete=tour.querySelectorAll('[data-geraet]')
+const stationen=tour.querySelectorAll('[data-station]')
+const wechselZiele=['Weiter zum iPad →','Weiter zum Handy →','Zurück zum Windows-PC →','Beispiel wiederholen ↺']
+function zeigeStation(nr){
+ stationen.forEach((el,i)=>el.hidden=i!==nr)
+ ui('wechselWeiter').textContent=wechselZiele[nr]
+ ui('wechselWeiter').onclick=()=>{
+  const ziel=(nr+1)%stationen.length
+  zeigeStation(ziel)
+  stationen[ziel].scrollIntoView({block:'start'})
+ }
+}
 function geraet(wahl){
  geraete.forEach((el,i)=>el.setAttribute('aria-pressed',String(wahl===i)))
  ui('sichernLernen').hidden=wahl!==0
  ui('ladenLernen').hidden=wahl!==1
+ ui('wechselProbe').hidden=wahl!==2
+ if(wahl===2)zeigeStation(0)
 }
 geraete.forEach((el,i)=>el.onclick=()=>geraet(i))
 ui('geraeteWechsel').onclick=()=>{
  geraet(1)
  geraete[1].focus({preventScroll:true})
+ tour.scrollTop=0
+}
+ui('wechselStart').onclick=()=>{
+ geraet(2)
+ geraete[2].focus({preventScroll:true})
  tour.scrollTop=0
 }
 const resetProbe=tour.querySelectorAll('[data-resetprobe]')
