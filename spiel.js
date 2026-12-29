@@ -37,6 +37,7 @@ function scene(j,large=false){
 function bild(j){
  modal(`<b>Bild ${j+1} von 3 · Freie Deutung</b>${scene(j,true)}<p>Was liest du in diesem Bild, das Werther selbst nicht sagt?</p><div class="actions"><button onclick="bild(${(j+1)%3})">Weiter →</button><button class="primary" onclick="d.pic=${j};save();render(n,false)">Als Leitbild wählen</button></div>`)
 }
+let randLeeren
 function render(i,top=true){
  $('dialog').close()
  n=state.index=i;r=briefe[n];d=data(n);save()
@@ -61,7 +62,7 @@ function render(i,top=true){
  <button class="listen" onclick="musik()">♫ Musik</button></div>
  <div id="federhilfe" hidden>
  <small>Verbinde ${r[4]} und ${r[5]}. Nimm ein weiteres Wort aus dem markierten Absatz in deinen Brief auf. Was bezweifelst du, worüber staunst du? Sprich Werther mit «du» an und unterschreibe mit «Wilhelm».</small>
- <label>Wie klingt deine Stimme?<select aria-label="Haltung" onchange="d.tone=this.selectedIndex;save();hint()"><option>Der genaue Beobachter</option><option>Der spitze Kritiker</option><option>Der besorgte Freund</option></select></label><blockquote id="hint"></blockquote>
+ <label>Wie klingt deine Stimme?<select aria-label="Haltung" onchange="d.tone=this.selectedIndex;randLeeren();save();hint()"><option>Der genaue Beobachter</option><option>Der spitze Kritiker</option><option>Der besorgte Freund</option></select></label><blockquote id="hint"></blockquote>
  </div>
  <div class="mini" id="echo"></div>
  <textarea id="reply" aria-label="Dein Brief an Werther" placeholder="Mein lieber Werther, …" rows="5"></textarea>
@@ -72,6 +73,7 @@ function render(i,top=true){
  $('#desk select').selectedIndex=d.tone||0;hint();source();echoNotiz();zuBrief(n)
  $('#reply').value=d.text||''
  briefHoehe()
+ randLeeren=federRat(ui('reply'),()=>briefTipps(r,r[2][d.mark],ui('reply').value,d.tone))
  $('#reply').onfocus=()=>{
   if(!ui('studio').hidden&&matchMedia('(max-width: 900px), (max-height: 560px)').matches)klein(true)
  }
@@ -83,6 +85,7 @@ function hint(){
  $('#hint').textContent=['Ich hielt die Feder an, da ich von dir las – wie sah denn …','Du malst mir da ein schönes Bild, Freund. Allein, wo blieb …','Ach, könnt’ ich nur an deiner Türe stehen! Sag mir …'][d.tone||0]
 }
 function mark(j){
+ randLeeren()
  d.voice=null;delete d.beleg;delete d.grund;d.mark=d.mark===j?null:j;save()
  document.querySelectorAll('#letter p').forEach((p,i)=>p.classList.toggle('marked',i===d.mark));source();check()
 }

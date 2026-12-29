@@ -332,3 +332,10 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
  #tour .probeWeg small{margin-bottom:3px}
  #tour.probeEnde .actions{padding:0}
 }
+
+.federRat{margin:4px 0 10px;color:var(--ink);text-align:left}
+.federRat button{min-height:44px;color:var(--red)}
+.federRat>div{border-left:3px solid var(--red);background:#f4e7ca;padding:12px 14px 6px;font:italic 17px/1.45 Georgia,serif;overflow-wrap:anywhere}
+.federRat strong{display:block;color:var(--red);font:700 14px/1.6 var(--sans)}
+#schreibProbe .federRat button:not(#probeWachs){width:auto;min-height:44px;border:0;padding:6px;margin:0}
+#desk.versiegelt .federRat{display:none}

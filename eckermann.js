@@ -222,7 +222,9 @@ function pruefLesart(){
  b.selectedIndex=eigene.includes(d.haltung)?eigene.indexOf(d.haltung):paar.b
  g.value=d.grund||lesartEntwurf.get(d)||''
  g.oninput=()=>lesartEntwurf.set(d,g.value)
+ const leeren=federRat(g,()=>deutungsTipps(stellen[a.selectedIndex],eigene[b.selectedIndex],g.value,original,d.text,r))
  function zeigen(){
+  leeren()
   $('#zitat').textContent=stellen[a.selectedIndex]
   $('#bezug').textContent=eigene[b.selectedIndex]
   const {rat,spur}=satzRat(stellen[a.selectedIndex],eigene[b.selectedIndex],r)
@@ -254,4 +256,71 @@ function pruefLesart(){
   ui('desk').classList.add('frisch')
   ui('send').scrollIntoView({block:'nearest'})
  }
+}
+
+// Lokale Randnotizen. Der Entwurf bleibt allein in der Hand der Schreibenden.
+function federRat(feld,ideen){
+ const rand=document.createElement('div'),id=feld.id+'Rat'
+ rand.className='federRat'
+ rand.innerHTML=`<button type="button" aria-controls="${id}" aria-expanded="false">✎ Ich komme nicht weiter</button>
+ <div id="${id}" hidden><strong>Eckermanns Rat</strong><div role="status"></div>
+ <button type="button">Noch ein Tipp</button> <button type="button">Weiterschreiben</button></div>`
+ ;(feld.closest('label')||feld).after(rand)
+ const [frage,mehr,weiter]=rand.querySelectorAll('button'),box=rand.lastElementChild
+ let timer,index=0,angeboten=false
+ function schliessen(){
+  clearTimeout(timer)
+  box.hidden=true
+  frage.setAttribute('aria-expanded','false')
+  index=0
+ }
+ function zeigen(){
+  clearTimeout(timer)
+  angeboten=true
+  const tipps=ideen()
+  box.hidden=false
+  frage.setAttribute('aria-expanded','true')
+  box.querySelector('[role=status]').textContent=tipps[index++%tipps.length]
+ }
+ function warten(){
+  clearTimeout(timer)
+  if(!angeboten)timer=setTimeout(()=>{
+   if(document.activeElement===feld&&!document.hidden&&feld.getClientRects().length)zeigen()
+  },30000)
+ }
+ frage.onclick=()=>box.hidden?zeigen():schliessen()
+ mehr.onclick=zeigen
+ weiter.onclick=()=>{schliessen();feld.focus()}
+ feld.addEventListener('focus',warten)
+ feld.addEventListener('blur',()=>clearTimeout(timer))
+ feld.addEventListener('input',()=>{schliessen();warten()})
+ return ()=>{schliessen();angeboten=false}
+}
+
+function wortlaut(text,rat){
+ const original=new Map((text.match(/\p{L}+/gu)||[]).map(w=>[w.toLowerCase(),w]))
+ return rat.replace(/«(\p{L}+)»/gu,(ganz,w)=>original.has(w)?'«'+original.get(w)+'»':ganz)
+}
+function briefTipps(row,absatz,text,ton){
+ const verbindung='Stell dir vor, Werther sässe dir gegenüber. '+row[6]+' Wie hängt «'+row[4]+'» für dich mit «'+row[5]+'» zusammen?'
+ const stimme=['Lies den Satz laut. An welchem Wort stockst du? Beginne mit «Ich stutzte, lieber Freund, als du …».',
+ 'Wo macht es sich dein Freund zu leicht? Versuch einen kurzen Einwand. «Du sagst … Allein, mein Freund, …»',
+ 'Was verschweigt er dir vielleicht aus Sorge? Frag ihn behutsam. «Sag mir, lieber Werther, …»'][ton||0]
+ if(!absatz)return ['Tippe oben auf «Eine Stelle aus dem Brief wählen». Wo möchtest du Werther beim Lesen unterbrechen? Wähle diesen Absatz.',verbindung,stimme]
+ const stellen=saetze(absatz),eigene=saetze(text).filter(s=>woerter(s).length>=5)
+ const {a,b}=satzPaar(stellen,eigene,row)
+ const {rat,wort}=satzRat(stellen[a]||absatz,eigene[b]||'',row)
+ const detail=wort?'Lies «'+wort+'» noch einmal. Was würde fehlen, wenn Werther das Wort gestrichen hätte?':stimme
+ const umfang=woerter(text).length
+ const feinschliff=umfang>100?'Streiche zuerst, was Werther selbst schon erzählt hat. Welcher Einwand soll ihm im Gedächtnis bleiben?':
+ umfang<35?'Was wünschst du dir als Antwort von ihm? Stell ihm diese Frage vor deinem Gruss.':'Lies deinen Brief laut. Lass auf einen langen Gedanken einen kurzen Ausruf oder eine Frage folgen. Wie klingt das?'
+ return [wortlaut(absatz,rat||detail),stimme,verbindung,feinschliff]
+}
+
+function deutungsTipps(z,s,grund,absatz,brief,row){
+ const {rat,spur}=satzRat(z,s,row)
+ const fehler=lesartFehler(z,s,grund.trim(),absatz,brief,row)
+ return [wortlaut(z,rat||'Was hörst du in «'+spur[0]+'»? Versuch es so. «Ich greife das Wort auf, weil ich darin … höre.»'),
+ 'Lies deinen Satz neben Werthers Absatz. Welches zweite Detail stützt deine Vermutung? Erkläre, wie die beiden zusammenpassen.',
+ wortlaut(absatz,fehler[0]||'')||'Was könnte jemand anders in derselben Stelle lesen? Prüfe, welches Wort für deine Deutung spricht.']
 }

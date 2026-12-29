@@ -161,7 +161,15 @@ const probeIdeen=[
  'Ich frage, woran er es bemerkt hat, weil wir Leonores Empfindungen nur aus seiner Erzählung kennen.']
 ]
 ui('probeQuelle').textContent='«'+probeZitat+'»'
+const satzLeeren=federRat(ui('probeSatz'),()=>[
+ ['Was wächst, wenn man es nährt? Finde ein Bild für Leonores Empfindungen und sprich Werther mit «du» an.',
+ 'Halte ihm seine beiden Aussagen vor. «Du nennst dich unschuldig – wer aber …?» Wo passt «genährt» hinein?',
+ 'Was hat Leonore getan oder gesagt? Frage Werther, woran er ihre Empfindungen erkannt hat.'][ui('probeArt').selectedIndex],
+ wortlaut(probeZitat,satzRat(probeZitat,ui('probeSatz').value,probeBrief).rat)||'Lies deinen Satz laut. Hört Werther darin, was du selbst denkst?',
+ 'Was würdest du Leonore erzählen, wenn sie dich nach Werthers Anteil an ihrer Hoffnung fragte?'])
+const grundLeeren=federRat(ui('probeGrund'),()=>deutungsTipps(probeZitat,ui('probeBezug').textContent,ui('probeGrund').value,probeAbsatz,ui('probeBriefText').textContent,probeBrief))
 function probeHinweis(){
+ satzLeeren()
  const [tipp,satz,grund]=probeIdeen[ui('probeArt').selectedIndex]
  ui('probeTipp').textContent=tipp
  ui('probeMuster').textContent='«'+satz+'»'
@@ -188,6 +196,7 @@ ui('probeLaden').onclick=()=>{
  ui('eingabe')?.focus()
 }
 function zeigeBogen(i,fokus=true){
+ satzLeeren();grundLeeren()
  if(i===5)spielEinstieg()
  bogenSeiten.forEach((el,j)=>el.hidden=i!==j)
  ui('probePhase').textContent=bogenTitel[i]
@@ -235,6 +244,7 @@ ui('rat').onclick=()=>zeigeBogen(2)
 ui('probeArt').onchange=probeHinweis
 ui('probeVorbild').onclick=()=>probeAusklappen('probeVorbild','probeBeispiel',ui('probeBeispiel').hidden)
 ui('probeEinsetzen').onclick=()=>{
+ satzLeeren()
  ui('probeSatz').value=probeIdeen[ui('probeArt').selectedIndex][1]
  ui('probeBefund').textContent=''
  probeAusklappen('probeVorbild','probeBeispiel',false)
@@ -264,6 +274,7 @@ ui('probeFeilen').onclick=ui('probeNochRat').onclick=()=>zeigeBogen(2)
 ui('probeWachs').onclick=()=>zeigeBogen(4)
 ui('probeGrund').oninput=()=>ui('probeErgebnis').textContent=''
 ui('probeGrundSetzen').onclick=()=>{
+ grundLeeren()
  ui('probeGrund').value=ui('probeGrundHilfe').textContent
  ui('probeErgebnis').textContent=''
  ui('probeDeutung').querySelector('details').open=false
