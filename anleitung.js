@@ -1,6 +1,6 @@
 const tour=ui('tour'), probeFilm=ui('beispiel')
 const tourKey='werther-anleitung-3'
-const titel=['Ein Brief für dich','Musik und Filmszenen','Wilhelm schreibt','Eckermanns KI','Gerät wechseln','Reset und Spielstand laden','Wer erzählt die Geschichte?','Dein Buch als PDF']
+const titel=['Ein Brief für dich','Musik und Filmszenen','Wilhelm schreibt','Eckermanns KI','Gerät wechseln','Spielstand tilgen und wieder laden','Wer erzählt die Geschichte?','Dein Buch als PDF']
 let schritt=0,blatt=9,probenZiel
 titel.forEach((text,i)=>ui('tourStep').add(new Option((i+1)+' / '+titel.length+' · '+text,i)))
 ui('tourStep').onchange=e=>tourSeite(e.target.selectedIndex)

@@ -169,12 +169,12 @@ function rolle(){
  modal(`<b>Ein Briefroman zum Mitspielen</b><h2>Wer war Wilhelm?</h2><p>Du öffnest Werthers Post. Von deinen Antworten hat der Herausgeber wenig übrig gelassen. Was, wenn sie noch in einer Schublade liegen?</p>
  <p>Du prüfst ein Manuskript mit dem Auge eines Verlegers. Du liebst einen guten Satz und misstraust ihm, sobald er zu schön gerät. Manchmal streichst du deine schärfste Bemerkung wieder aus.</p>
  <p>Öffne ein Bild, wähle einen Absatz und antworte mit beiden Themen. Im Archiv kannst du frei blättern. Jede versiegelte Antwort lässt sich neu bearbeiten. In der Herausgabe bestimmst du, was davon überliefert wird.</p>
- <small>Eckermanns KI vergleicht deinen Entwurf auf diesem Gerät mit den Briefen. Ob deine Deutung überzeugt, besprecht ihr gemeinsam. Die KI erhält keine Texte über das Netz. Unter «Spielstand» kannst du eine verschlüsselte Cloud-Kopie anlegen. Unter «Briefarchiv» kannst du ein Blatt oder alles zurücksetzen. Der Roman behandelt Suizid und Gewalt. Du kannst jederzeit ein Blatt überspringen.</small>
+ <small>Eckermanns KI vergleicht deinen Entwurf auf diesem Gerät mit den Briefen. Ob deine Deutung überzeugt, besprecht ihr gemeinsam. Die KI erhält keine Texte über das Netz. Unter «Spielstand» kannst du eine verschlüsselte Abschrift anlegen. Unter «Briefarchiv» kannst du ein Blatt oder alles tilgen. Der Roman behandelt Suizid und Gewalt. Du kannst jederzeit ein Blatt überspringen.</small>
  <details><summary>Zur Textgrundlage</summary>Goethe, Die Leiden des jungen Werther, beide Bücher der bereitgestellten EPUB. Daten im Kopf sind vereinheitlicht. Die Bilder, Fragen und Wilhelms Schreibanstösse sind freie Ergänzungen. Seine Rolle spielt mit Zügen des Kritikers und Verlegers <a href="https://www.goethe-gesellschaft.de/aktuelles/goethe-und-merck-martin-demmlers-geschichte-einer-freundschaft/" target="_blank" rel="noopener">Johann Heinrich Merck</a>. Wer Wilhelm ist, bleibt offen.</details>
  <button class="primary" onclick="edition()">Die gefundene Mappe öffnen</button>`)
 }
 function archiv(){
- modal(`<b>Briefarchiv · ${done()} versiegelt</b><button class="loeschen" onclick="resetDialog()">Zurücksetzen</button><h2>Die Korrespondenz</h2><input type="search" placeholder="Datum, Motiv oder Textstelle" aria-label="Briefe durchsuchen" oninput="filter()"><label class="mini"><input type="checkbox" onchange="filter()"> Nur unbeantwortete Blätter</label><div id="list"></div>`)
+ modal(`<b>Briefarchiv · ${done()} versiegelt</b><button class="loeschen" onclick="resetDialog()">Tilgen</button><h2>Die Korrespondenz</h2><input type="search" placeholder="Datum, Motiv oder Textstelle" aria-label="Briefe durchsuchen" oninput="filter()"><label class="mini"><input type="checkbox" onchange="filter()"> Nur unbeantwortete Blätter</label><div id="list"></div>`)
  filter()
 }
 function filter(){

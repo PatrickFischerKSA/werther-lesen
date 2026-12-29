@@ -1,11 +1,11 @@
 <!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Werthers Briefe · Wilhelms Spiel</title>
 <link rel="stylesheet" href="stil.css?v=12">
-<div id="seiten"><header><nav><button class="brand" onclick="rolle()"><svg width="35" height="38" viewBox="0 0 40 40" fill="#efbc70"><path d="M2 39Q17 16 31 8L12 28Q20 27 25 21L19 22L29 17Q35 10 37 1Q13 5 10 24Z"/></svg> Werthers Briefe</button><button onclick="anleitung()">Anleitung</button><button onclick="archiv()" id="count"></button><button onclick="edition()">Herausgabe</button><button id="cloudStand" onclick="Speicher.oeffnen()">Spielstand</button><button class="music" onclick="musik()">♫ Musik</button><button id="reset" onclick="resetDialog()" aria-haspopup="dialog">↺ Reset</button></nav></header>
+<div id="seiten"><header><nav><button class="brand" onclick="rolle()"><svg width="35" height="38" viewBox="0 0 40 40" fill="#efbc70"><path d="M2 39Q17 16 31 8L12 28Q20 27 25 21L19 22L29 17Q35 10 37 1Q13 5 10 24Z"/></svg> Werthers Briefe</button><button onclick="anleitung()">Anleitung</button><button onclick="archiv()" id="count"></button><button onclick="edition()">Herausgabe</button><button id="cloudStand" onclick="Speicher.oeffnen()">Spielstand</button><button class="music" onclick="musik()">♫ Musik</button><button id="reset" onclick="resetDialog()" aria-haspopup="dialog">Tilgen</button></nav></header>
 <main>
 <section id="head"></section><section id="panels"></section>
 <div class="columns"><article><div class="line"><b id="from"></b><button onclick="document.body.classList.toggle('big')">A− / A+</button></div><div id="letter"></div><button class="primary" onclick="$('#reply').focus()">Antwort verfassen ↓</button></article>
 <aside id="desk"></aside></div>
-<footer>Johann Wolfgang Goethe · Die Leiden des jungen Werther <button onclick="rolle()">Spielhinweise &amp; Textgrundlage</button><button class="loeschen" onclick="resetDialog()">Spielstand zurücksetzen</button></footer>
+<footer>Johann Wolfgang Goethe · Die Leiden des jungen Werther <button onclick="rolle()">Spielhinweise &amp; Textgrundlage</button><button class="loeschen" onclick="resetDialog()">Spielstand tilgen</button></footer>
 </main></div>
 <dialog><button id="close" aria-label="Schliessen" onclick="this.parentElement.close()">×</button><div id="inside"></div></dialog><div id="print"></div>
 <section id="klang" aria-label="Lesemusik">
@@ -32,7 +32,7 @@
 <div id="hinweis" role="status"></div>
 </div>
 </section>
-<script src="briefe.js"></script><script src="klang.js?v=2"></script><script src="lib/pdf-lib.min.js"></script><script src="ausgabe.js?v=6"></script><script src="eckermann.js?v=9"></script><script src="spiel.js?v=8"></script><dialog id="tour" aria-labelledby="tourTitle">
+<script src="briefe.js"></script><script src="klang.js?v=2"></script><script src="lib/pdf-lib.min.js"></script><script src="ausgabe.js?v=7"></script><script src="eckermann.js?v=9"></script><script src="spiel.js?v=9"></script><dialog id="tour" aria-labelledby="tourTitle">
  <div class="line"><select id="tourStep" aria-label="Schritt der Anleitung wählen"></select><button id="skip">Überspringen ×</button></div>
  <h2 id="tourTitle" tabindex="-1"></h2>
  <section>
@@ -150,7 +150,7 @@
   </div>
   <div id="sichernLernen">
    <ol class="schritte">
-    <li><strong>Noch kein Code?</strong> Öffne «Spielstand» und tippe einmal auf «In der Cloud sichern und Code erhalten». Wenn du deinen Code schon hast, gehe zu Punkt 3.</li>
+    <li><strong>Noch kein Code?</strong> Öffne «Spielstand» und tippe einmal auf «Abschrift sichern und Code erhalten». Wenn du deinen Code schon hast, gehe zu Punkt 3.</li>
     <li>Warte auf «Gespeichert». Tippe auf <strong>«Code kopieren»</strong> und bewahre den vollständigen Code privat auf, etwa im Passwortmanager.</li>
     <li>Öffne vor jedem Wechsel <strong>«Spielstand»</strong> und tippe auf <strong>«Änderungen speichern»</strong>. Warte auf «Gespeichert». Dein Code bleibt gleich.</li>
    </ol>
@@ -169,7 +169,7 @@
    <div aria-live="polite" aria-atomic="true">
     <div data-station>
      <b>1 von 4 · Am Windows-PC in der Schule</b>
-     <p>Du hast zwei Briefe versiegelt. Öffne «Spielstand» und wähle einmal «In der Cloud sichern und Code erhalten». Tippe auf «Code kopieren» und bewahre ihn privat auf, etwa in deinem Passwortmanager.</p>
+     <p>Du hast zwei Briefe versiegelt. Öffne «Spielstand» und wähle einmal «Abschrift sichern und Code erhalten». Tippe auf «Code kopieren» und bewahre ihn privat auf, etwa in deinem Passwortmanager.</p>
      <p>Du beginnst Brief 3 mit «Mein lieber Werther, die Bücher lasse ich in der Kiste.» Wähle jetzt «Änderungen speichern» und warte auf «Gespeichert».</p>
     </div>
     <div data-station hidden>
@@ -195,27 +195,27 @@
   <details><summary>Du teilst das Gerät mit anderen?</summary><small>Wie du deinen Stand sicherst und anschliessend auf diesem Gerät löschst, zeigt dir der nächste Schritt.</small></details>
  </section>
  <section hidden>
-  <p>Ein vollständiger Reset löscht deine Arbeit und vergisst deinen Code in diesem Browser. <strong>Deine Online-Kopie bleibt erhalten.</strong></p>
+  <p>Wenn du den ganzen Spielstand tilgst, gehen deine Arbeit und dein Code in diesem Browser verloren. <strong>Deine gesicherte Abschrift bleibt erhalten.</strong></p>
   <div class="choices">
-   <button data-resetprobe="0">Vor dem Reset</button>
+   <button data-resetprobe="0">Vor dem Tilgen</button>
    <button data-resetprobe="1">Danach laden</button>
   </div>
   <div id="vorResetLernen">
    <ol class="schritte">
-    <li>Tippe oben auf <strong>«Reset»</strong> und dann auf «Gesamtes Spiel neu beginnen».</li>
-    <li>Wähle <strong>«Jetzt online speichern»</strong>. Warte auf «Spielstand online gesichert». Falls das Speichern fehlschlägt, brich den Reset ab.</li>
+    <li>Tippe oben auf <strong>«Tilgen»</strong> und dann auf «Gesamtes Spiel neu beginnen».</li>
+    <li>Wähle <strong>«Jetzt online speichern»</strong>. Warte auf «Spielstand online gesichert». Falls das Speichern fehlschlägt, brich den Vorgang ab.</li>
     <li>Tippe auf <strong>«Code kopieren»</strong>. Füge den ganzen Code in eine private Notiz ausserhalb des Spiels ein. Prüfe, ob die Notiz gespeichert ist. Die Zwischenablage allein reicht nicht.</li>
-    <li>Setze erst jetzt das Häkchen bei «Ich habe meinen Code sicher aufbewahrt». Tippe auf «Weiter zum Reset» und bestätige mit «Ja, lokal alles löschen».</li>
+    <li>Setze erst jetzt das Häkchen bei «Ich habe meinen Code sicher aufbewahrt». Tippe auf «Weiter zum Tilgen» und bestätige mit «Ja, hier alles tilgen».</li>
    </ol>
    <button class="primary" id="nachResetZeigen">Wie lade ich meinen Stand wieder? →</button>
   </div>
   <div id="nachResetLernen" hidden>
    <ol class="schritte">
-    <li>Nach dem Reset erscheint die Anleitung erneut. Schliesse sie mit <strong>«Überspringen»</strong> und öffne oben <strong>«Spielstand»</strong>.</li>
+    <li>Nach dem Tilgen erscheint die Anleitung erneut. Schliesse sie mit <strong>«Überspringen»</strong> und öffne oben <strong>«Spielstand»</strong>.</li>
     <li>Kopiere deinen persönlichen Code aus der privaten Notiz. Füge ihn bei «Mit vorhandenem Code laden» ein und tippe auf <strong>«Spielstand abrufen»</strong>.</li>
     <li>Prüfe das Blatt und die Anzahl der versiegelten Antworten. Stimmt beides? Dann tippe auf <strong>«Lokalen Stand ersetzen»</strong>. So holst du auch deine Entwürfe, Vorrede und Briefauswahl zurück.</li>
    </ol>
-   <small>Falls du seit dem Reset schon wieder geschrieben hast, sichere diese Arbeit zuerst separat. Beim Laden überschreibst du den lokalen Stand.</small>
+   <small>Falls du seit dem Tilgen schon wieder geschrieben hast, sichere diese Arbeit zuerst separat. Beim Laden überschreibst du den lokalen Stand.</small>
   </div>
  </section>
  <section hidden>
@@ -242,5 +242,5 @@
  </section>
  <div class="actions"><button id="zurueck">← Zurück</button><button class="primary" id="weiter">Weiter →</button></div>
 </dialog>
-<script src="speicher.js?v=2"></script><script src="lektuere.js?v=3"></script><script src="anleitung.js?v=13"></script>
+<script src="speicher.js?v=3"></script><script src="lektuere.js?v=3"></script><script src="anleitung.js?v=14"></script>
 </html>

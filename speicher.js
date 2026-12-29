@@ -68,7 +68,7 @@ const Speicher=(()=>{
  async function entfernen(){
   const {id}=await schluessel(aktiv.code)
   await api({id,action:'loeschen',version:aktiv.version})
-  verbinden(null);oeffnen('Die Cloud-Kopie wurde gelöscht. Dein lokaler Stand bleibt erhalten.')
+  verbinden(null);oeffnen('Die gesicherte Abschrift wurde gelöscht. Dein lokaler Stand bleibt erhalten.')
  }
  function codeAnzeigen(){
   const feld=ui('meinCode'),knopf=ui('kopie')
@@ -87,19 +87,19 @@ const Speicher=(()=>{
  }
  function vorReset(gesichert=false){
   const lokal=location.protocol==='file:'
-  modal(`<b>Vollständiger Reset</b><h2>${gesichert?'Spielstand online gesichert':'Achtung, ungesicherte Änderungen gehen verloren!'}</h2>
-  <p>Der Reset löscht deine Briefe, Entwürfe, Notizen und deine Ausgabe in diesem Browser. Auch dein persönlicher Code wird hier vergessen. Deine Online-Kopie bleibt erhalten.</p>
+  modal(`<b>Ganzen Spielstand hier tilgen</b><h2>${gesichert?'Spielstand online gesichert':'Achtung, ungesicherte Änderungen gehen verloren!'}</h2>
+  <p>Du tilgst deine Briefe, Entwürfe, Notizen und deine Ausgabe in diesem Browser. Auch dein persönlicher Code wird hier vergessen. Deine gesicherte Abschrift bleibt erhalten.</p>
   ${lokal?'<p>In dieser lokalen Datei ist keine Online-Sicherung möglich.</p>':gesichert?`
    <label>Dein persönlicher Spielcode<input id="meinCode" readonly></label>
    <button class="primary" id="kopie">Code kopieren</button>
-   <p>Füge den Code in eine private Notiz ausserhalb des Spiels ein. Teile ihn mit niemandem. Nach dem Reset kannst du unter «Spielstand» deine Sicherung mit diesem Code laden.</p>
+   <p>Füge den Code in eine private Notiz ausserhalb des Spiels ein. Teile ihn mit niemandem. Nach dem Tilgen kannst du unter «Spielstand» deine Sicherung mit diesem Code laden.</p>
    <label class="mini"><input type="checkbox" id="aufbewahrt"> Ich habe meinen Code sicher aufbewahrt.</label>`:`
-   <p>${aktiv?'Aktualisiere die Online-Kopie mit deinem bisherigen Code.':'Sichere jetzt deinen aktuellen Spielstand online. Du erhältst einen persönlichen Code zum Wiederladen.'}</p>
+   <p>${aktiv?'Aktualisiere die gesicherte Abschrift mit deinem bisherigen Code.':'Sichere jetzt deinen aktuellen Spielstand online. Du erhältst einen persönlichen Code zum Wiederladen.'}</p>
    <button class="primary" id="resetSichern">Jetzt online speichern</button>
    ${aktiv?'<button class="entry" id="resetNeu">Mit neuem Code separat sichern</button>':''}
    <p id="syncFehler" role="alert"></p>`}
   <div class="actions"><button onclick="$('dialog').close()">Abbrechen</button>
-  <button class="loeschen" id="weiterReset">${gesichert?'Weiter zum Reset':'Ohne Speichern weiter'}</button></div>`)
+  <button class="loeschen" id="weiterReset">${gesichert?'Weiter zum Tilgen':'Ohne Speichern weiter'}</button></div>`)
   const weiter=ui('weiterReset')
   weiter.onclick=()=>bestaetigen(true)
   if(gesichert){
@@ -116,22 +116,22 @@ const Speicher=(()=>{
   if(location.protocol==='file:')return modal('<h2>Lokale Ausgabe</h2><p>Diese Datei speichert in deinem Browser. Die verschlüsselte Sicherung ist in der <a href="https://patrickfischerksa.github.io/werther-lesen/">Online-Version</a> verfügbar.</p>')
   modal(`<b>Briefarchiv · Spielstand</b><h2>Auf einem anderen Gerät weiterlesen</h2>
   <p>Dein Browser speichert beim Schreiben lokal. Hier kannst du Entwürfe, Antworten, Notizen und Ausgabe verschlüsselt bei Cloudflare sichern. Nach Änderungen erneut speichern.</p>
-  <small>Wer den Spielcode hat, kann deine Kopie lesen, ändern oder löschen. Verlorene Codes können wir nicht wiederherstellen. Auf einem geteilten Gerät nach dem Sichern den Code vergessen und das Spiel lokal zurücksetzen.</small>
+  <small>Wer den Spielcode hat, kann deine Kopie lesen, ändern oder löschen. Verlorene Codes können wir nicht wiederherstellen. Auf einem geteilten Gerät nach dem Sichern den Code vergessen und den Spielstand hier tilgen.</small>
   <p id="syncInfo" role="status"></p>
   ${aktiv?`<label>Dein Spielcode<input id="meinCode" readonly></label>
   <div class="actions"><button id="kopie">Code kopieren</button><button class="primary" id="aktuell">Änderungen speichern</button></div>
-  <div class="actions"><button id="trennen">Code in diesem Tab vergessen</button><button id="delCloud" class="loeschen">Cloud-Kopie löschen</button></div>`:''}
-  <button class="${aktiv?'entry':'primary'}" id="anlegen">${aktiv?'Als neue Kopie mit eigenem Code sichern':'In der Cloud sichern und Code erhalten'}</button>
+  <div class="actions"><button id="trennen">Code in diesem Tab vergessen</button><button id="delCloud" class="loeschen">Gesicherte Abschrift tilgen</button></div>`:''}
+  <button class="${aktiv?'entry':'primary'}" id="anlegen">${aktiv?'Als neue Kopie mit eigenem Code sichern':'Abschrift sichern und Code erhalten'}</button>
   <hr><label>Mit vorhandenem Code laden<input type="password" id="eingabe" placeholder="W1-…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
   <button class="primary" id="holen">Spielstand abrufen</button><p id="syncFehler" role="alert"></p>
-  <button class="loeschen" onclick="resetDialog()">Lokalen Spielstand zurücksetzen</button>`)
+  <button class="loeschen" onclick="resetDialog()">Spielstand auf diesem Gerät tilgen</button>`)
   ui('syncInfo').textContent=info
   if(aktiv){
    codeAnzeigen()
-   ui('trennen').onclick=()=>{verbinden(null);oeffnen('Code vergessen. Die Cloud-Kopie bleibt erhalten.')}
+   ui('trennen').onclick=()=>{verbinden(null);oeffnen('Code vergessen. Die gesicherte Abschrift bleibt erhalten.')}
    bind('aktuell',()=>sichern(false))
    ui('delCloud').onclick=()=>{
-    modal('<h2>Cloud-Kopie löschen?</h2><p>Dein Spielcode verliert seine Gültigkeit. Die lokale Fassung bleibt erhalten.</p><button onclick="Speicher.oeffnen()">Abbrechen</button><button class="loeschen" id="weg">Ja, Cloud-Kopie löschen</button><p role="alert" id="syncFehler"></p>')
+    modal('<h2>Gesicherte Abschrift tilgen?</h2><p>Dein Spielcode verliert seine Gültigkeit. Die lokale Fassung bleibt erhalten.</p><button onclick="Speicher.oeffnen()">Abbrechen</button><button class="loeschen" id="weg">Ja, gesicherte Abschrift tilgen</button><p role="alert" id="syncFehler"></p>')
     bind('weg',entfernen)
    }
   }
