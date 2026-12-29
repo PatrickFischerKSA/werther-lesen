@@ -48,14 +48,27 @@ function render(i,top=true){
  $('#letter').innerHTML=(fremd?'<small>Gedankenexperiment · Du liest mit und antwortest als Wilhelm.</small>':'')+
  (n>=83&&![86,92].includes(n)?'<details><summary>Die Hand des Herausgebers</summary><small>Hier wechseln Bericht und überlieferte Blätter. Markiere einen Absatz und prüfe, wer spricht. Die Anordnung folgt der EPUB.</small></details><select aria-label="Stimmen trennen" onchange="schicht(this.selectedIndex)"><option>Alle Stimmen lesen</option><option>Nur Werthers Aufzeichnungen</option><option>Nur den Rahmenbericht</option>'+(n===90?'<option>Nur Ossian</option>':'')+'</select>':'')+
  r[2].map((x,j)=>`<p class="${d.mark===j?'marked':''}" onclick="mark(${j})">${escapeHTML(x)}</p>`).join('')
- $('#desk').innerHTML=`<b>Du bist Wilhelm</b><h2>Deine Antwort</h2><p>${r[6]}</p><div id="themes"></div>
- <div id="source" class="mini"></div><button class="listen" onclick="musik()">♫ Mit Musik lesen</button><div class="mini" id="echo"></div>
- <details><summary>Wilhelms Schreibstube</summary><small>Schreibe 35–100 Wörter mit beiden Motiven. Rede Werther vertraut an. Setze ein Bild neben einen Einwand oder unterbrich dich mit einer Frage. Schliesse mit Wilhelm.</small>
- <select aria-label="Haltung" onchange="d.tone=this.selectedIndex;save();hint()"><option>Der genaue Beobachter</option><option>Der spitze Kritiker</option><option>Der besorgte Freund</option></select><blockquote id="hint"></blockquote></details>
- <textarea id="reply" aria-label="Dein Brief" placeholder="Mein lieber Werther, …" rows="6"></textarea>
- <button class="lektor" onclick="eckermann()">✎ Eckermann liest mit</button>
- <div id="feedback" class="mini" aria-live="polite"></div><div class="actions"><small id="words"></small><button id="send" class="primary"></button></div>
- <div id="after"></div>`
+ $('#desk').innerHTML=`<div class="schreibszene">
+ <b>Blatt ${String(n+1).padStart(2,'0')}</b>
+ <h2>Wilhelm<br><i>an Werther</i></h2>
+ </div>
+ <div class="bogen">
+ <div id="themes" aria-label="Die beiden Motive">${r[4]} <span aria-hidden="true">✦</span> ${r[5]}</div>
+ <p class="gedanke">${r[6]}</p>
+ <div id="source"></div>
+ <div class="werkzeug">
+ <button aria-expanded="false" aria-controls="federhilfe" id="hilfeKnopf" onclick="federhilfeAuf()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 17 7M6 18l2-8 7-7a4 4 0 0 1 6 6l-3 3h-5l2 2-3 3Z"/></svg>Schreibhilfe</button>
+ <button class="listen" onclick="musik()">♫ Musik</button></div>
+ <div id="federhilfe" hidden>
+ <small>Verbinde ${r[4]} und ${r[5]}. Nimm ein weiteres Wort aus dem markierten Absatz in deinen Brief auf. Was bezweifelst du, worüber staunst du? Sprich Werther mit «du» an und unterschreibe mit «Wilhelm».</small>
+ <label>Wie klingt deine Stimme?<select aria-label="Haltung" onchange="d.tone=this.selectedIndex;save();hint()"><option>Der genaue Beobachter</option><option>Der spitze Kritiker</option><option>Der besorgte Freund</option></select></label><blockquote id="hint"></blockquote>
+ </div>
+ <div class="mini" id="echo"></div>
+ <textarea id="reply" aria-label="Dein Brief an Werther" placeholder="Mein lieber Werther, …" rows="5"></textarea>
+ <div class="schreibrand"><button class="lektor" onclick="eckermann()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h5q4 0 4 3 0-3 4-3h5v15h-5q-4 0-4 2 0-2-4-2H3ZM12 7v14"/></svg>Eckermann liest mit</button><small id="words"></small></div>
+ <div id="feedback" class="mini" aria-live="polite"></div>
+ <button id="send" class="primary"><span class="siegel" aria-hidden="true">W</span><span id="versand"></span></button>
+ <div id="after"></div></div>`
  $('#desk select').selectedIndex=d.tone||0;hint();source();echoNotiz();zuBrief(n)
  $('#reply').value=d.text||''
  briefHoehe()
@@ -73,8 +86,22 @@ function mark(j){
  d.voice=null;delete d.beleg;delete d.grund;d.mark=d.mark===j?null:j;save()
  document.querySelectorAll('#letter p').forEach((p,i)=>p.classList.toggle('marked',i===d.mark));source();check()
 }
+function federhilfeAuf(){
+ const el=ui('federhilfe')
+ el.hidden=!el.hidden
+ ui('hilfeKnopf').setAttribute('aria-expanded',String(!el.hidden))
+}
+function stelleWaehlen(){
+ modal(`<b>Werthers Brief · ${date(n)}</b><h2>Wo hältst du inne?</h2>
+ <p>Wähle einen Absatz. Greife ein Wort daraus auf und antworte mit einem eigenen Gedanken.</p>
+ ${r[2].map((x,i)=>`<button class="fundstelle" aria-pressed="${i===d.mark}" onclick="if(d.mark!==${i})mark(${i});$('dialog').close();ui('reply').focus()"><b>Absatz ${i+1}</b>${escapeHTML(x)}</button>`).join('')}`)
+}
 function source(){
- $('#source').innerHTML=(d.pic!=null?'Leitbild '+(d.pic+1)+' · ':'')+(d.mark==null?'Markiere im Original den Absatz, auf den du antwortest.':`<blockquote>${escapeHTML(r[2][d.mark].slice(0,155))}…</blockquote><button onclick="stimme()">Wer spricht hier?</button>`)
+ const z=r[2][d.mark]
+ $('#source').innerHTML=(d.pic!=null?`<button onclick="bild(${d.pic})">Leitbild ${d.pic+1} ↗</button>`:'')+
+ (d.mark==null?`<button class="auszug" onclick="stelleWaehlen()"><span aria-hidden="true">“</span>Eine Stelle aus dem Brief wählen</button>`:
+ `<div class="zitatblatt"><button class="auszug" onclick="stelleWaehlen()"><span aria-hidden="true">“</span>${escapeHTML(z.slice(0,120))}${z.length>120?'…':''}</button>
+ <button onclick="stelleWaehlen()">Absatz ${d.mark+1} ändern</button><button onclick="stimme()">Wer spricht hier?</button></div>`)
 }
 function stimme(){
  const j=d.mark
@@ -113,12 +140,15 @@ function test(t,row){
 }
 function check(strict=false){
  const {missing,length}=test(d.text||'',r)
- $('#themes').innerHTML=r.slice(4,6).map(x=>'<span class="chip">'+x+'</span>').join('')+'<div class="mini">Verbinde beide Motive. Greife in einem eigenen Satz ein weiteres konkretes Wort aus der markierten Stelle auf und antworte darauf als Wilhelm.</div>'
- $('#words').textContent=length+' Wörter · '+(d.sent?'versiegelt':'Entwurf')
+ $('#words').textContent=d.sent?length+' Wörter · versiegelt':length?length+' Wörter':'35–100 Wörter'
+ $('#desk').classList.toggle('versiegelt',!!d.sent)
+ if(!d.sent)$('#desk').classList.remove('frisch')
  $('#count').textContent='Briefarchiv · '+done()+' / '+total
  if(d.mark==null&&!d.sent)missing.push('Markiere im Original einen Absatz als Beleg')
- $('#feedback').textContent=missing.length?(strict?missing.join(' · '):length?'Noch offen · '+missing[0]:'35–100 Wörter · Anrede, Zeitstil und Unterschrift'):'Welche Stelle trägt deine Deutung? Prüfe sie vor dem Siegel.'
- $('#send').textContent=d.sent?(n===total-1?'Ausgabe setzen':'Nächster Brief →'):'Brief versiegeln'
+ const hinweis=missing.length?missing[0]:'Welcher Satz trägt deine Deutung?'
+ const nurMarkierung=d.mark==null&&missing.length===1
+ $('#feedback').textContent=strict?missing.join(' · '):d.sent||!length||nurMarkierung?'':hinweis
+ $('#versand').textContent=d.sent?(n===total-1?'Ausgabe setzen':'Nächster Brief →'):'Brief versiegeln'
  $('#send').onclick=()=>{
  if(d.sent)return n===total-1?edition():render(n+1)
  if(missing.length){check(true);return eckermann()}

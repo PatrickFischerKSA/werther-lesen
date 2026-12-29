@@ -251,5 +251,7 @@ function pruefLesart(){
   lesartEntwurf.delete(d)
   Object.assign(d,{beleg:z,haltung:satz,grund,hinweise,sent:true})
   save();$('dialog').close();check()
+  ui('desk').classList.add('frisch')
+  ui('send').scrollIntoView({block:'nearest'})
  }
 }

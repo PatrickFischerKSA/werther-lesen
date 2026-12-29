@@ -224,3 +224,60 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 #schreibProbe [role=status]:not(:empty){background:#f0e4c8;padding:12px;font:15px/1.5 var(--sans)}
 #schreibProbe .primary{text-align:center}
 #probeDeutung{border-top:1px solid var(--rule);padding-top:12px}
+
+/* Wilhelms Schreibplatz */
+#desk{container-type:inline-size;padding:0;border:0;background:#fff8e6;box-shadow:0 1px 2px #563b2147,0 12px 30px #42230920,0 5px 0 -2px #ecdbb9,0 8px 0 -3px #bda57c}
+.schreibszene{display:flex;align-items:flex-start;justify-content:center;flex-direction:column;aspect-ratio:3/1;background:linear-gradient(90deg,#081f1be8,transparent 47%),#162d29 url(bilder/schreibstube.jpg) center/cover;color:#fff5da;padding:3% 5.5%;border-bottom:3px double #d2a568}
+.schreibszene b{color:#efc588;font-size:clamp(10px,2.6cqw,13px);letter-spacing:.21em}
+.schreibszene h2{font-size:clamp(21px,7.3cqw,42px);line-height:1.02;letter-spacing:-.035em;margin:2% 0 0;text-shadow:0 1px 4px #111}
+.schreibszene i{font-weight:400;font-size:.91em}
+.bogen{padding:5% 6% 6%;background:linear-gradient(90deg,#c6964921,transparent 7% 92%,#c6964917),linear-gradient(#efd8aa55,transparent 22%);box-shadow:inset 0 0 0 1px #baa06d88}
+#themes{display:flex;align-items:center;justify-content:center;gap:10px;color:#923221;font:italic 18px/1.25 Georgia,serif}
+#themes span{color:#aa7933;font-size:13px}
+#themes:before,#themes:after{content:"";height:1px;background:#c5a474;flex:1}
+.gedanke{font:clamp(18px,4.8cqw,23px)/1.37 Georgia,serif;text-align:center;text-wrap:balance;margin:10px 0 14px}
+#desk svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+#desk .auszug{display:flex;align-items:center;text-align:left;gap:10px;padding:9px 12px;background:#ede3c9aa;width:100%;color:#21473e;font:600 13px/1.5 var(--sans);border-left:2px solid #b89357}
+.auszug span{font:36px/.5 Georgia;color:#9c712e;align-self:start;transform:translateY(7px)}
+#desk .zitatblatt .auszug{font:italic 16px/1.42 Georgia,serif}
+.zitatblatt button{font-size:12px;color:var(--red)}
+.fundstelle{display:block;text-align:left;border-top:1px solid var(--rule);padding:14px;width:100%;font:17px/1.55 Georgia,serif}
+.fundstelle b{display:block;margin-bottom:5px}
+.fundstelle:hover,.fundstelle[aria-pressed=true]{background:#eddfbf;text-decoration:none}
+.werkzeug,.schreibrand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 6px}
+.werkzeug button,.schreibrand .lektor{display:inline-flex;align-items:center;gap:6px;width:auto;font:600 13px/1.3 var(--sans);color:#2c5048;border:0;padding:12px 0;text-decoration:none}
+.werkzeug button:hover,.schreibrand .lektor:hover{color:var(--red);text-decoration:underline}
+#hilfeKnopf:after{content:'⌄'}
+#hilfeKnopf[aria-expanded=true]:after{content:'⌃'}
+#federhilfe{background:#f1e5c9;padding:14px;margin:0 0 12px}
+#federhilfe label{display:block;margin-top:12px;font:600 13px var(--sans)}
+#federhilfe select{margin:6px 0}
+#hint{font-size:16px;margin:6px 0}
+#desk #reply{margin:0;padding:4px 0 0;min-height:150px;border:none;border-top:1px solid #c1a87c;border-radius:0;color:#183e42;font:italic 19px/30px Georgia,serif;caret-color:#922b1c;background:repeating-linear-gradient(transparent 0 29px,#b49b7266 29px 30px);box-shadow:none}
+#desk #reply:focus{outline:none;border-top-color:#9d4424;box-shadow:0 -1px #9d4424}
+#reply::placeholder{color:#746648}
+.schreibrand .lektor{color:#923221}
+#words{font-size:12px;color:#62513b}
+#feedback{font:italic 15px/1.4 Georgia,serif;margin:0;color:#684331}
+#send{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 4px;width:100%;min-height:48px;padding:0 8px;background:#203f39;border:1px solid #17322e;box-shadow:inset 0 0 0 3px #203f39,inset 0 0 0 4px #cfb07577;font:18px Georgia,serif}
+#send:hover{text-decoration:none;background:#142f2a}
+.siegel{position:relative;display:grid;place-items:center;flex:none;width:55px;height:54px;margin:-7px 0;border-radius:49% 51% 44% 56% / 48% 43% 57% 52%;font:italic bold 26px Georgia;color:#7b1a13;text-shadow:0 1px 1px #ff9e66,0 -1px #470e09;background:radial-gradient(ellipse at 42% 36%,#d35837 0%,#a92b1d 50%,#65150f 56%,#db6141 62%,#822116 73%);box-shadow:0 3px 5px #1d100d87,inset 1px 2px 2px #ffb07e88,inset -2px -3px 2px #671508;transform:rotate(-10deg);transition:transform .22s}
+.siegel:before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid #ef9669;box-shadow:0 1px 2px #661910,inset 0 1px 2px #761107}
+#send:hover .siegel{transform:rotate(0) scale(1.06)}
+#send:active .siegel{transform:scale(.91)}
+.versiegelt #words{color:#275849}
+@media(prefers-reduced-motion:reduce){.siegel{transition:none}}
+@container (max-width:345px){
+.bogen{padding:5%}
+.schreibrand .lektor,.werkzeug button{font-size:12px}
+#desk #reply{font-size:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+.frisch .siegel{animation:siegeln .58s ease-out}
+@keyframes siegeln{
+ 0%{opacity:0;transform:translateY(-24px) scale(1.55) rotate(-24deg)}
+ 55%{opacity:1;transform:scale(.88) rotate(-10deg)}
+ 75%{transform:scale(1.06) rotate(-10deg)}
+ 100%{transform:scale(1) rotate(-10deg)}
+}
+}
