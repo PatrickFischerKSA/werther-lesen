@@ -127,7 +127,7 @@ function neueBriefmappe(){
  }
  beginn(false)
 }
-const probeLink='#probeschreibstube'
+const uebungen=new Map([['#probeschreibstube',2],['#briefmappe',5]])
 function anleitung(start=0){
  if(!film.paused)film.pause()
  blatt=9
@@ -203,7 +203,7 @@ function beenden(){
  probeFilm.removeAttribute('src')
  probeFilm.load()
  localStorage.setItem(tourKey,'gelesen')
- if(location.hash===probeLink)history.replaceState(history.state,'',location.pathname+location.search)
+ if(uebungen.has(location.hash))history.replaceState(history.state,'',location.pathname+location.search)
  tour.close()
 }
 ui('skip').onclick=beenden
@@ -367,11 +367,15 @@ function probeSetzen(){
 }
 ui('probeWahl').onchange=probeSetzen
 ui('musterPdf').onclick=()=>pdfSpeichern({titel:'Wilhelms Briefe · Probeausgabe',vorwort:'Ich lege euch hier vor, was ich aus der Mappe auswählte. Ob Wilhelm seinem Freunde stets beipflichtete, mögt ihr selbst entscheiden.',briefe:ui('probeWahl').selectedIndex===2?[]:[{kopf:'4. Mai 1771',text:ui('probeDruck').textContent}]},'probeStatus','Probeausgabe.pdf')
-function oeffneSchreibprobe(){
- if(location.hash!==probeLink)return false
- if(!tour.open)anleitung(2)
- else tourSeite(2)
+function oeffneUebung(){
+ const ziel=uebungen.get(location.hash)
+ if(ziel===undefined)return false
+ if(!tour.open)anleitung(ziel)
+ else{
+  if(ziel===5){neueBriefmappe();resetHilfe(2)}
+  tourSeite(ziel)
+ }
  return true
 }
-window.addEventListener('hashchange',oeffneSchreibprobe)
-if(!oeffneSchreibprobe()&&!localStorage.getItem(tourKey))anleitung()
+window.addEventListener('hashchange',oeffneUebung)
+if(!oeffneUebung()&&!localStorage.getItem(tourKey))anleitung()
