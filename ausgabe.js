@@ -100,14 +100,14 @@ function resetDialog(){
  modal(`<b>Spielstand in diesem Browser</b><h2>Was möchtest du zurücksetzen?</h2>
  <p>Du hast ${done()} Antworten versiegelt. Eine Cloud-Kopie bleibt beim lokalen Zurücksetzen erhalten. Sichere vorher deinen Spielcode.</p>
  <button class="entry" onclick="bestaetigen(false)">Dieses Blatt · ${date(n)} zurücksetzen</button>
- <button class="entry" onclick="bestaetigen(true)">Gesamtes Spiel neu beginnen</button>
+ <button class="entry" onclick="Speicher.vorReset()">Gesamtes Spiel neu beginnen</button>
  <button onclick="$('dialog').close()">Abbrechen</button>`)
 }
 function bestaetigen(alles){
  modal(`<b>Letzte Rückfrage</b><h2>${alles?'Spielstand löschen?':'Blatt '+(n+1)+' zurücksetzen?'}</h2>
- <p>${alles?'Alle Entwürfe, Antworten, Markierungen, Hörnotizen und deine Ausgabe samt Vorrede gehen verloren. Dein Spielcode wird in diesem Tab vergessen. Die Anleitung startet erneut.':'Auf diesem Blatt gehen Entwurf, Antwort, Siegel, Markierung, Druckauswahl und Hörnotizen verloren. Alle anderen Blätter bleiben erhalten.'} Das lässt sich nicht rückgängig machen.</p>
+ <p>${alles?'Du löschst alle Entwürfe, Antworten, Markierungen, Hörnotizen und deine Ausgabe samt Vorrede in diesem Browser. Online gesicherte Spielstände bleiben erhalten. Dein Spielcode wird in diesem Tab vergessen. Die Anleitung startet erneut.':'Auf diesem Blatt gehen Entwurf, Antwort, Siegel, Markierung, Druckauswahl und Hörnotizen verloren. Alle anderen Blätter bleiben erhalten.'} Das lässt sich nicht rückgängig machen.</p>
  ${ausgabe().briefe.length||state.preface?'<button class="pdfLink" onclick="pdfSpeichern(ausgabe())">Vorher aktuelle Ausgabe als PDF sichern ↓</button><small id="pdfStatus" role="status"></small><p class="mini">Die PDF enthält nur die gesetzte Ausgabe. Entwürfe und zurückgehaltene Briefe fehlen darin.</p>':''}
- <div class="actions"><button class="primary" onclick="$('dialog').close()">Abbrechen</button><button class="loeschen" id="entfernen">${alles?'Ja, alles löschen':'Ja, dieses Blatt löschen'}</button></div>`)
+ <div class="actions"><button class="primary" onclick="$('dialog').close()">Abbrechen</button><button class="loeschen" id="entfernen">${alles?'Ja, lokal alles löschen':'Ja, dieses Blatt löschen'}</button></div>`)
  ui('entfernen').onclick=()=>{
   if(alles){
    Speicher.trennen();localStorage.removeItem(key);localStorage.removeItem(tourKey);location.reload()

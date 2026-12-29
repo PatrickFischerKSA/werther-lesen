@@ -37,7 +37,7 @@ const Speicher=(()=>{
    if(l.hoeren&&!Array.isArray(l.hoeren))throw Error()
   }
  }
- async function sichern(neu){
+ async function sichern(neu,danach=oeffnen){
   const {code,version}=neu?{code:'W1-'+kodieren(zufall(32)),version:''}:aktiv
   const {id,sk}=await schluessel(code)
   const iv=zufall(12)
@@ -47,7 +47,7 @@ const Speicher=(()=>{
   const stand=kodieren(new Uint8Array([...iv,...new Uint8Array(geheim)]))
   const res=await api({id,action:'speichern',version,stand})
   verbinden({code,version:res.version})
-  oeffnen('Gespeichert. Kopiere jetzt den Code und bewahre ihn privat auf.')
+  danach('Gespeichert. Kopiere jetzt den Code und bewahre ihn privat auf.')
  }
  async function laden(){
   const code=ui('eingabe').value.trim()
@@ -70,6 +70,48 @@ const Speicher=(()=>{
   await api({id,action:'loeschen',version:aktiv.version})
   verbinden(null);oeffnen('Die Cloud-Kopie wurde gelöscht. Dein lokaler Stand bleibt erhalten.')
  }
+ function codeAnzeigen(){
+  const feld=ui('meinCode'),knopf=ui('kopie')
+  feld.value=aktiv.code
+  knopf.onclick=async()=>{
+   feld.focus()
+   feld.select()
+   feld.setSelectionRange(0,feld.value.length)
+   try{
+    await navigator.clipboard.writeText(feld.value)
+    knopf.textContent='Kopiert ✓'
+   }catch{
+    knopf.textContent='Bitte markierten Code manuell kopieren'
+   }
+  }
+ }
+ function vorReset(gesichert=false){
+  const lokal=location.protocol==='file:'
+  modal(`<b>Vollständiger Reset</b><h2>${gesichert?'Spielstand online gesichert':'Achtung, ungesicherte Änderungen gehen verloren!'}</h2>
+  <p>Der Reset löscht deine Briefe, Entwürfe, Notizen und deine Ausgabe in diesem Browser. Auch dein persönlicher Code wird hier vergessen. Deine Online-Kopie bleibt erhalten.</p>
+  ${lokal?'<p>In dieser lokalen Datei ist keine Online-Sicherung möglich.</p>':gesichert?`
+   <label>Dein persönlicher Spielcode<input id="meinCode" readonly></label>
+   <button class="primary" id="kopie">Code kopieren</button>
+   <p>Füge den Code in eine private Notiz ausserhalb des Spiels ein. Teile ihn mit niemandem. Nach dem Reset kannst du unter «Spielstand» deine Sicherung mit diesem Code laden.</p>
+   <label class="mini"><input type="checkbox" id="aufbewahrt"> Ich habe meinen Code sicher aufbewahrt.</label>`:`
+   <p>${aktiv?'Aktualisiere die Online-Kopie mit deinem bisherigen Code.':'Sichere jetzt deinen aktuellen Spielstand online. Du erhältst einen persönlichen Code zum Wiederladen.'}</p>
+   <button class="primary" id="resetSichern">Jetzt online speichern</button>
+   ${aktiv?'<button class="entry" id="resetNeu">Mit neuem Code separat sichern</button>':''}
+   <p id="syncFehler" role="alert"></p>`}
+  <div class="actions"><button onclick="$('dialog').close()">Abbrechen</button>
+  <button class="loeschen" id="weiterReset">${gesichert?'Weiter zum Reset':'Ohne Speichern weiter'}</button></div>`)
+  const weiter=ui('weiterReset')
+  weiter.onclick=()=>bestaetigen(true)
+  if(gesichert){
+   codeAnzeigen()
+   weiter.disabled=true
+   ui('aufbewahrt').onchange=e=>weiter.disabled=!e.target.checked
+  }else if(!lokal){
+   const speichern=neu=>sichern(neu,()=>vorReset(true))
+   bind('resetSichern',()=>speichern(!aktiv))
+   if(aktiv)bind('resetNeu',()=>speichern(true))
+  }
+ }
  function oeffnen(info=''){
   if(location.protocol==='file:')return modal('<h2>Lokale Ausgabe</h2><p>Diese Datei speichert in deinem Browser. Die verschlüsselte Sicherung ist in der <a href="https://patrickfischerksa.github.io/werther-lesen/">Online-Version</a> verfügbar.</p>')
   modal(`<b>Briefarchiv · Spielstand</b><h2>Auf einem anderen Gerät weiterlesen</h2>
@@ -85,11 +127,7 @@ const Speicher=(()=>{
   <button class="loeschen" onclick="resetDialog()">Lokalen Spielstand zurücksetzen</button>`)
   ui('syncInfo').textContent=info
   if(aktiv){
-   ui('meinCode').value=aktiv.code
-   ui('kopie').onclick=async()=>{
-    ui('meinCode').select()
-    try{await navigator.clipboard.writeText(aktiv.code);ui('kopie').textContent='Kopiert ✓'}catch{ui('kopie').textContent='Markierten Code kopieren'}
-   }
+   codeAnzeigen()
    ui('trennen').onclick=()=>{verbinden(null);oeffnen('Code vergessen. Die Cloud-Kopie bleibt erhalten.')}
    bind('aktuell',()=>sichern(false))
    ui('delCloud').onclick=()=>{
@@ -112,5 +150,5 @@ const Speicher=(()=>{
    finally{buttons.forEach(el=>el.disabled=false);popup.removeEventListener('cancel',halt)}
   }
  }
- return {oeffnen,trennen:()=>verbinden(null)}
+ return {oeffnen,vorReset,trennen:()=>verbinden(null)}
 })()
