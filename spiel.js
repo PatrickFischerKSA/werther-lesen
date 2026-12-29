@@ -113,7 +113,7 @@ function test(t,row){
 }
 function check(strict=false){
  const {missing,length}=test(d.text||'',r)
- $('#themes').innerHTML=r.slice(4,6).map(x=>'<span class="chip">'+x+'</span>').join('')+'<div class="mini">Wie hängen die beiden Motive zusammen? Du kannst sie umschreiben.</div>'
+ $('#themes').innerHTML=r.slice(4,6).map(x=>'<span class="chip">'+x+'</span>').join('')+'<div class="mini">Verbinde beide Motive. Greife in einem eigenen Satz ein weiteres konkretes Wort aus der markierten Stelle auf und antworte darauf als Wilhelm.</div>'
  $('#words').textContent=length+' Wörter · '+(d.sent?'versiegelt':'Entwurf')
  $('#count').textContent='Briefarchiv · '+done()+' / '+total
  if(d.mark==null&&!d.sent)missing.push('Markiere im Original einen Absatz als Beleg')
@@ -122,6 +122,11 @@ function check(strict=false){
  $('#send').onclick=()=>{
  if(d.sent)return n===total-1?edition():render(n+1)
  if(missing.length){check(true);return eckermann()}
+ if(!satzPaar(saetze(r[2][d.mark]),saetze(d.text).filter(x=>woerter(x).length>=5),r).passend){
+  eckermann()
+  ui('beratung').scrollIntoView({block:'center'})
+  return
+ }
  pruefLesart()
 
  }

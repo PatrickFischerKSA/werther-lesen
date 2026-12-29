@@ -32,7 +32,7 @@
 <div id="hinweis" role="status"></div>
 </div>
 </section>
-<script src="briefe.js"></script><script src="klang.js?v=2"></script><script src="lib/pdf-lib.min.js"></script><script src="ausgabe.js?v=5"></script><script src="eckermann.js?v=4"></script><script src="spiel.js?v=5"></script><dialog id="tour" aria-labelledby="tourTitle">
+<script src="briefe.js"></script><script src="klang.js?v=2"></script><script src="lib/pdf-lib.min.js"></script><script src="ausgabe.js?v=5"></script><script src="eckermann.js?v=5"></script><script src="spiel.js?v=6"></script><dialog id="tour" aria-labelledby="tourTitle">
  <div class="line"><select id="tourStep" aria-label="Schritt der Anleitung wählen"></select><button id="skip">Überspringen ×</button></div>
  <h2 id="tourTitle" tabindex="-1"></h2>
  <section>
@@ -56,10 +56,10 @@
   <small>Probier beide Einstellungen aus. Ohne Häkchen läuft die Oper fortlaufend. Die Probe ändert deinen Spielstand nicht.</small>
  </section>
  <section hidden>
-  <p>Markiere einen Absatz. Antworte als Wilhelm in <strong>35–100 Wörtern</strong>. Was übersieht dein Freund? Verbinde die beiden Motive in einem eigenen Gedanken.</p>
+  <p>Markiere einen Absatz. Antworte als Wilhelm in <strong>35–100 Wörtern</strong>. Was übersieht dein Freund? Verbinde die beiden Motive. Greife ausserdem ein konkretes Wort aus dem markierten Satz auf. Was verrät es dir?</p>
   <blockquote>«Leonore und die Schuld beschäftigen mich.»</blockquote>
   <button id="rat" class="primary" aria-expanded="false">Eckermann um Rat fragen</button>
-  <div id="ratText" hidden><p>Was tat Werther denn? Lass ihn noch einmal vor dir stehen.</p><blockquote>«Du fragst, ob du schuldlos seist – wer aber nährte Leonores Hoffnung, wenn du bei ihrer Schwester sassest?»</blockquote></div>
+  <div id="ratText" hidden><p>Was tat Werther denn? Lass ihn noch einmal vor dir stehen.</p><blockquote>«Du fragst, ob du schuldlos seist – wer aber hat Leonores Hoffnung genährt?»</blockquote><p>Werther fragt «Hab’ ich nicht ihre Empfindungen genährt?» Wilhelm greift «genährt» auf und fragt nach Werthers Verantwortung.</p><blockquote>Eine mögliche Begründung · «Mit ‹genährt› deutet Werther an, dass seine Aufmerksamkeit Leonores Hoffnung wachsen liess.»</blockquote></div>
   <p>Sprich Werther mit «du» an, unterschreibe mit «Wilhelm». <strong>Vor dem Siegel</strong> zeigst du an einem Satz, wie du den Brief liest.</p>
   <small>Eckermann ist eine erfundene Lektorfigur. Seine Vorschläge sind Schreibübungen, keine historischen Zitate.</small>
  </section>
@@ -74,7 +74,7 @@
    <button data-lesart="1">«Du fragst nach deiner Schuld – wer nährte denn Leonores Hoffnung?»</button>
    <small id="leseRat" role="status"></small>
   </div>
-  <p>Vergleiche deinen Satz mit der Originalstelle, die Eckermann zeigt. Lies unter <strong>«Duktus»</strong>, wie Wortwahl und Rhythmus wirken. Die KI kann sich irren. Entscheide selbst, was du unter <strong>«Weiterfeilen»</strong> änderst, und prüfe den Entwurf erneut.</p>
+  <p>Unter «Am Wortlaut entlang» kannst du Original und Antwortsatz wählen. Probiere «Widersprechen» oder «Als Freund nachfragen» aus. Vor dem Siegel verbindest du das aufgegriffene Wort mit einem zweiten Detail und erklärst in mindestens zehn eigenen Wörtern, was du daraus schliesst. Lies unter <strong>«Duktus»</strong>, wie Wortwahl und Rhythmus wirken. Die KI kann sich irren. Entscheide selbst, was du unter <strong>«Weiterfeilen»</strong> änderst, und prüfe den Entwurf erneut.</p>
  </section>
  <section hidden>
   <p>Dein Browser speichert automatisch nur auf diesem Gerät. <strong>Wähle vor jedem Gerätewechsel «Änderungen speichern». Lade auf dem anderen Gerät mit demselben Code den neuesten Spielstand, bevor du weiterschreibst.</strong></p>
@@ -177,5 +177,5 @@
  </section>
  <div class="actions"><button id="zurueck">← Zurück</button><button class="primary" id="weiter">Weiter →</button></div>
 </dialog>
-<script src="speicher.js?v=2"></script><script src="lektuere.js"></script><script src="anleitung.js?v=7"></script>
+<script src="speicher.js?v=2"></script><script src="lektuere.js?v=2"></script><script src="anleitung.js?v=7"></script>
 </html>

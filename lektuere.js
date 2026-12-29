@@ -61,9 +61,14 @@ const Lektuere=(()=>{
   const quelle=texte[hit.id]
   const weiterer=samples.find((s,j)=>j!==hit.j&&woerter(s).length>7&&Math.max(...liste[k].refs.map(x=>dot(emb[j],vec[x])))<.20)
   const sprung=weiterer&&nah?'<p>Und dieser Gedanke?</p><blockquote>'+escapeHTML(weiterer)+'</blockquote><p>Hier ist der Bezug schwächer. Was verbindet diesen Satz mit dem vorherigen Bild?</p>':''
+  let markierung=''
+  if(mark!=null&&hit.abs!==mark){
+   const kandidat=liste[k].abs.filter(([abs])=>abs===mark).map(([,id])=>({id,wert:dot(emb[hit.j],vec[id])})).sort((a,b)=>b.wert-a.wert)[0]
+   if(kandidat)markierung='<h4>Deine Markierung · Absatz '+(mark+1)+'</h4><blockquote>'+escapeHTML(texte[kandidat.id])+'</blockquote><p>Mein stärkster Vergleich führt zu einem anderen Absatz. Was verbindet diese beiden Stellen? Zeige den Zusammenhang oder prüfe deine Markierung.</p>'
+  }
   const html=`<h3>${status}</h3><small>Deine Formulierung</small><blockquote>${escapeHTML(satz)}</blockquote>
    <small>Nächste Vergleichsstelle · Absatz ${hit.abs+1}${hit.abs===mark?' · von dir markiert':''}</small>
-   <blockquote>${escapeHTML(quelle)}</blockquote><p>${urteil}</p>${sprung}
+   <blockquote>${escapeHTML(quelle)}</blockquote><p>${urteil}</p>${markierung}${sprung}
    <details><summary>Zurück zur Leitfrage</summary><p>${briefe[k][6]}</p><p class="beleg">Eine mögliche Lesart · ${escapeHTML(thema)}</p><p>${themaText}</p></details>
    ${stil(entwurf,samples,k,hit,texte,liste)}
    <small>MiniLM vergleicht Bedeutungen mit allen 95 Blättern. Der Stilvergleich arbeitet mit Satzmustern aus den Briefen. Beides sind Lesehilfen, keine Benotung.</small>`

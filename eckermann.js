@@ -15,6 +15,99 @@ function gemeinsam(a,b){
  const w=stoff(a)
  return [...stoff(b)].some(x=>w.has(x))
 }
+// Wortbelege sind überprüfbar. Über die Deutung entscheidet der Schreibende.
+const floskeln=new Set(woerter('aber ach alle allein allen aller alles allzu andere anderen anders auch beim besser beste besten bester bin bisschen bißchen bloss bloß brief briefe dabei dafür dann daran darauf darf darfst darin darum darüber dass davon dazu dein deine deinem deinen deines denke denkst denn deren dessen dich dies diese diesem diesen dieser dieses dinge doch dort durch eher eine einem einer eines einfach einmal etwas euch eure euren frage freilich freund freunde freundin freundschaft ganz gefühl gefühle gegen geht gemacht genug gerade gern gesagt geschieht geschrieben getan gewesen gewiss gleich guter habe haben hast hatte herz herzen heute hier hätte ihnen ihre ihrem ihren ihrer ihres immer irgend jeder jetzt kann kein keine kenne kommen konnt konnte können könnt könnte lange lass lassen leben liebe lieben lieber liebsten liebster machen macht mehr mein meine meinen mensch menschen mich muss musst mögen nach nicht nichts noch nun oder ohne recht sagen sagst sagt schon schreiben schreibst schöne schönen schönes sehe sehen sehr sein seine seiner selbst sich sind solche solchen solcher soll sollst sollte sollten sowohl tun unser unsre unter viel vielleicht vielmehr vorne wahr wann waren warum weil weiss weit weiß wenig wenn werther weshalb wie wieder wieso wilhelm will willst wird wirklich wirst wissen wohl wollen wollte wort worte wurde wurden während wäre wären würde zuerst zurück zwischen über überall').map(x=>x.replaceAll('ß','ss')))
+function kernwort(w){
+ return w.replaceAll('ß','ss').replace(/^ge(?=.{4,}t$)/,'').replace(/(?<=.{4})(?:est|en|em|er|es|te|st|e|s|t)$/,'')
+}
+function detailsatz(text,row){
+ const fund=new Map()
+ for(const w of woerter(text)){
+  if(w.length<4||floskeln.has(w.replaceAll('ß','ss'))||row.slice(4,6).some(m=>motiv(w,m)))continue
+  fund.set(kernwort(w),w)
+ }
+ return fund
+}
+function wortspur(z,s,row){
+ const fund=detailsatz(z,row),antwort=detailsatz(s,row)
+ return [...fund].filter(([k])=>antwort.has(k)).map(([,w])=>w)
+}
+const rein=t=>woerter(t).join(' ').replaceAll('ß','ss')
+function satzRat(z,s,row){
+ const spur=wortspur(z,s,row)
+ const beispiele=[...detailsatz(z,row).values()].sort((a,b)=>b.length-a.length).slice(0,3)
+ const wahl=beispiele.map(x=>'«'+x+'»').join(', ')
+ const aussage=s.replace(/^(?:mein )?(?:lieber |bester )?(?:werther|freund)[,! ]+/i,'')
+ const originalWoerter=new Set(woerter(z))
+ const eigeneWoerter=woerter(aussage).filter(w=>!originalWoerter.has(w))
+ let rat=''
+ if(!beispiele.length)rat='Wähle einen Satz mit einer Handlung, einem Gegenstand oder einem auffälligen Ausdruck. Die beiden Motive allein genügen nicht.'
+ else if(!spur.length)rat='Greife ein genaueres Wort aus diesem Satz auf, etwa '+wahl+'. Was verrät es dir über Werther?'
+ else if(rein(z).includes(rein(aussage))||eigeneWoerter.length<3||!stoff(eigeneWoerter.join(' ')).size)rat='Du wiederholst fast nur den Wortlaut. Was bezweifelst du, was überrascht dich an dieser Stelle?'
+ else if(!/[?]|\b(?:ich|mir|mich|wir|uns|mein|doch|allein|aber|denn|weil|wenn|obwohl|warum|wie|bedenk|sieh|sag|lass|möge|bitte|fürchte|glaube|dünkt|wohl|schreib)\b/iu.test(aussage))rat='Du greifst «'+spur[0]+'» auf. Zeige in diesem Satz auch deine Haltung, etwa durch eine Frage oder einen Einwand.'
+ return {spur,rat,wort:spur[0]||beispiele[0]}
+}
+function satzPaar(stellen,eigene,row){
+ let best={a:0,b:0,zahl:-1,passend:false}
+ const saetzeMitWort=eigene.map(x=>detailsatz(x,row))
+ stellen.forEach((z,a)=>{
+  const keys=[...detailsatz(z,row).keys()]
+  if(keys.length&&best.zahl<0)best={a,b:0,zahl:0,passend:false}
+  saetzeMitWort.forEach((map,b)=>{
+   const zahl=keys.filter(k=>map.has(k)).length
+   if(!zahl)return
+   const passend=!satzRat(z,eigene[b],row).rat
+   if(passend&&!best.passend||passend===best.passend&&zahl>best.zahl)best={a,b,zahl,passend}
+  })
+ })
+ return best
+}
+function beratung(t){
+ const box=ui('beratung')
+ if(d.mark==null){
+  box.innerHTML='<h3>Wo hältst du beim Lesen inne?</h3><p>Markiere zuerst einen Absatz. Wähle eine Stelle, an der Werther etwas tut, sich widerspricht oder ein auffälliges Bild gebraucht.</p>'
+  return
+ }
+ const stellen=saetze(r[2][d.mark]),eigene=saetze(t).filter(x=>woerter(x).length>=5)
+ const best=satzPaar(stellen,eigene,r)
+ box.innerHTML=`<h3>Am Wortlaut entlang</h3>
+ <label>Original · Absatz ${d.mark+1}<select id="ratQuelle"></select></label>
+ <blockquote id="ratOriginal"></blockquote>
+ <div id="ratAntwort"><label>Dein Satz<select id="ratWahl"></select></label><blockquote id="ratEigen"></blockquote></div>
+ <p id="ratBefund" role="status"></p>
+ <small>Für das Siegel brauche ich einen eigenen Satz mit mindestens fünf Wörtern. Nimm einen Ausdruck aus dem Original auf, der über die beiden Motive hinausgeht. Frage nach, widersprich oder sage, was dich daran berührt.</small>
+ <label>Wie willst du antworten?<select id="ratArt"><option>Genau beobachten</option><option>Widersprechen</option><option>Als Freund nachfragen</option></select></label>
+ <p id="ratImpuls" aria-live="polite"></p>
+ <button id="ratZurueck" class="primary">Am Brief weiterarbeiten</button>`
+ const a=ui('ratQuelle'),b=ui('ratWahl'),art=ui('ratArt')
+ stellen.forEach((s,i)=>a.add(new Option((i+1)+' · '+s.slice(0,86),i)))
+ eigene.forEach((s,i)=>b.add(new Option((i+1)+' · '+s.slice(0,86),i)))
+ a.selectedIndex=best.a
+ b.selectedIndex=best.b
+ art.selectedIndex=d.tone||0
+ ui('ratAntwort').hidden=!eigene.length
+ function zeigen(){
+  const z=stellen[a.selectedIndex],s=eigene[b.selectedIndex]||''
+  const {rat,wort,spur}=satzRat(z,s,r)
+  ui('ratOriginal').textContent=z
+  ui('ratEigen').textContent=s
+  ui('ratBefund').textContent=rat||'Ich erkenne «'+spur.join('», «')+'» wieder. Was folgerst du daraus, das Werther selbst nicht ausspricht?'
+  ui('ratImpuls').textContent=wort?[
+   'Bleib bei «'+wort+'». Was könnte ein anderer Zeuge sehen oder hören? Was fügt Werther in seiner Erzählung hinzu?',
+   'Lies «'+wort+'» gegen den Strich. Welche andere Erklärung wäre denkbar? Frag ihn, worauf er seine Gewissheit gründet.',
+   'Was macht dir an «'+wort+'» Sorge? Bitte ihn um eine Einzelheit, die er dir bisher verschweigt.'
+  ][art.selectedIndex]:r[6]
+ }
+ a.onchange=b.onchange=art.onchange=zeigen
+ zeigen()
+ ui('ratZurueck').onclick=()=>{
+  const s=eigene[b.selectedIndex]
+  $('dialog').close()
+  const feld=ui('reply')
+  feld.focus()
+  if(s){const pos=t.indexOf(s)+s.length;feld.setSelectionRange(pos,pos)}
+ }
+}
 function gedanken(t,row){
  const s=saetze(t).filter(x=>woerter(x).length>=5)
  const norm=x=>woerter(x).join(' ')
@@ -74,6 +167,7 @@ function eckermann(){
  <section id="lektuere"><button class="primary" id="kiStart">KI · Inhalt und Duktus prüfen</button>
  <small>Der erste Start lädt rund 145 MB. Nutze möglichst WLAN. Die KI liest deinen Entwurf auf diesem Gerät. Sie kann Ähnlichkeiten erkennen, aber auch Ironie oder Widersprüche übersehen.</small>
  <div role="status" id="kiMeldung"></div></section>
+ <section id="beratung"></section>
  <details id="lokal" open><summary>Schreibhilfe ohne KI</summary>
  <h3>Dein Gedanke</h3><p>${r[6]}</p>
  <p>${d.mark!=null&&gemeinsam(r[2][d.mark],t)?'Du greifst Wörter aus der markierten Stelle auf. Was folgerst du daraus?':'An welchem Detail des Originals kann ich deinen Gedanken prüfen?'}</p>
@@ -81,6 +175,7 @@ function eckermann(){
  ${stellen.map(([pos,alt,neu,warum],j)=>`<div class="korrektur"><del>${escapeHTML(alt)}</del> → <strong>${neu}</strong><p>${warum}</p><button data-fix="${j}">Änderung übernehmen</button></div>`).join('')}
  ${missing.length?'<h3>Vor dem Siegel</h3><ul>'+missing.map(m=>'<li>'+m+'</li>').join('')+'</ul>':''}
  </details><div class="actions"><button onclick="$('dialog').close();$('#letter').scrollIntoView()">Zum Original</button><button class="primary" onclick="$('dialog').close();$('#reply').focus()">Weiterfeilen</button></div>`)
+ beratung(t)
  ui('kiStart').onclick=()=>Lektuere.start(n,t,d.mark)
  document.querySelectorAll('[data-fix]').forEach(btn=>btn.onclick=()=>{
   const [pos,alt,neu]=stellen[btn.dataset.fix]
@@ -92,6 +187,7 @@ function eckermann(){
   $('#undo').onclick=()=>{el.value=t;el.oninput();el.focus()}
  })
 }
+const lesartEntwurf=new WeakMap()
 function pruefLesart(){
  const original=r[2][d.mark]
  const stellen=saetze(original)
@@ -102,21 +198,34 @@ function pruefLesart(){
  <label>Welche Stelle beantwortest du?<select id="beleg">${optionen(stellen)}</select></label><blockquote id="zitat"></blockquote>
  <label>Welcher Satz zeigt deine Haltung?<select id="antwortSatz">${optionen(eigene)}</select></label><blockquote id="bezug"></blockquote>
  ${indirekt.map((x,j)=>`<label>Wo klingt «${x}» an? Wähle die passende Umschreibung.<select class="indirekt"><option value="">Eine Stelle wählen …</option>${optionen(eigene)}</select></label>`).join('')}
- <label>Wie verbindest du «${r[4]}» und «${r[5]}»? Erkläre deine Lesart an einem konkreten Detail der gewählten Stelle.
+ <p id="paarRat" class="mini" role="status"></p>
+ <label>Wie verbindest du «${r[4]}» und «${r[5]}»? Begründe in mindestens zehn eigenen Wörtern, wie du das aufgegriffene Detail deutest. Verknüpfe es mit einem zweiten Detail aus deinem Satz oder dem markierten Absatz. Was schliesst du daraus?
  <textarea id="grund" placeholder="Ich greife … auf, weil …"></textarea></label>
  <small>Nur für dich · Deine Begründung bleibt ausserhalb der Ausgabe. Du darfst in deiner heutigen Sprache schreiben.</small>
- <p id="urteil" role="status"></p><div class="actions"><button onclick="$('dialog').close();$('#reply').focus()">Noch feilen</button><button class="primary" id="siegel">So soll er gehen</button></div>`)
+ <p id="urteil" role="status"></p><div class="actions"><button onclick="$('dialog').close();$('#reply').focus()">Noch feilen</button><button id="ratHolen">Eckermann fragen</button><button class="primary" id="siegel">So soll er gehen</button></div>`)
  const a=$('#beleg'),b=$('#antwortSatz'),g=$('#grund')
- a.selectedIndex=Math.max(0,stellen.findIndex(x=>x===d.beleg))
- b.selectedIndex=Math.max(0,eigene.indexOf(d.haltung))
- g.value=d.grund||''
+ const paar=satzPaar(stellen,eigene,r)
+ a.selectedIndex=stellen.includes(d.beleg)?stellen.indexOf(d.beleg):paar.a
+ b.selectedIndex=eigene.includes(d.haltung)?eigene.indexOf(d.haltung):paar.b
+ g.value=d.grund||lesartEntwurf.get(d)||''
+ g.oninput=()=>lesartEntwurf.set(d,g.value)
  function zeigen(){
   $('#zitat').textContent=stellen[a.selectedIndex]
   $('#bezug').textContent=eigene[b.selectedIndex]
+  const {rat,spur}=satzRat(stellen[a.selectedIndex],eigene[b.selectedIndex],r)
+  ui('paarRat').textContent=rat||'Dein Textbeleg · «'+spur.join('», «')+'»'
   $('#urteil').textContent=''
  }
  a.onchange=b.onchange=zeigen
  zeigen()
+ ui('ratHolen').onclick=()=>{
+  const auswahl=[a.selectedIndex,b.selectedIndex]
+  eckermann()
+  ui('ratQuelle').selectedIndex=auswahl[0]
+  ui('ratWahl').selectedIndex=auswahl[1]
+  ui('ratQuelle').onchange()
+  ui('beratung').scrollIntoView({block:'center'})
+ }
  $('#siegel').onclick=()=>{
   const z=stellen[a.selectedIndex],satz=eigene[b.selectedIndex],grund=g.value.trim()
   const fehler=[]
@@ -125,11 +234,16 @@ function pruefLesart(){
   if(hinweise.some(x=>x&&stoff(x).size&&!gemeinsam(x,grund)))fehler.push('Greife für jede Umschreibung ein wichtiges Wort aus dem zugehörigen Satz auf.')
 
   if(woerter(grund).length<10||stoff(grund).size<4)fehler.push('Erkläre den Zusammenhang in mindestens zehn Wörtern mit eigenen Gedanken.')
-  if(!gemeinsam(z,grund+' '+satz)&&stoff(z).size)fehler.push('Nenne ein konkretes Wort aus dem gewählten Originalsatz in deiner Begründung oder Antwort.')
-  if(!gemeinsam(satz,grund)&&stoff(satz).size)fehler.push('Greife in deiner Begründung einen Ausdruck deines Antwortsatzes auf.')
+  const {rat,spur}=satzRat(z,satz,r)
+  if(rat)fehler.push(rat)
+  else if(!wortspur(spur.join(' '),grund,r).length)fehler.push('Erkläre den Bezug zu «'+spur[0]+'» ausdrücklich in deiner Begründung.')
+  else if(wortspur(original+' '+satz,grund,r).length<2&&detailsatz(original+' '+satz,r).size>1)fehler.push('Verknüpfe «'+spur[0]+'» mit einem weiteren Detail aus deinem Satz oder dem markierten Absatz.')
+  const bekannt=stoff(z+' '+satz)
+  if([...stoff(grund)].filter(w=>!bekannt.has(w)).length<2)fehler.push('Was liest du zwischen den Zeilen? Füge eine eigene Folgerung hinzu.')
   if(!/\b(weil|da|daher|deshalb|darum|denn|obwohl|wenn|aber|während|damit|doch|zeigt|deute|vermut\p{L}*|fürchte|widerspreche|meine|könnte|wirkt|bedeutet|verbind\p{L}*|erinnert|dass|daran|dadurch|so|indem|als)\b/iu.test(grund))fehler.push('Begründe, was du aus der Stelle schliesst, etwa mit «weil» oder «obwohl».')
   if([d.text,original].some(x=>x.toLowerCase().includes(grund.toLowerCase())))fehler.push('Erkläre deine Auswahl in eigenen Worten.')
   if(fehler.length){$('#urteil').textContent=fehler.join(' ');return}
+  lesartEntwurf.delete(d)
   Object.assign(d,{beleg:z,haltung:satz,grund,hinweise,sent:true})
   save();$('dialog').close();check()
  }
