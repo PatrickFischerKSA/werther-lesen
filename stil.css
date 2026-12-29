@@ -77,34 +77,84 @@ dialog .scene{height:min(72vw,540px);width:min(72vw,540px);margin:auto}
 @media(max-width:930px){nav{gap:3px}.brand{font-size:21px}}
 @media(max-width:420px){nav button,#count{font-size:11px;padding:5px 2px}}
 @media screen{
-body{padding-bottom:76px;scroll-padding-bottom:75px}
-html{scroll-padding-bottom:76px}
-#klang{position:fixed;bottom:12px;right:12px;z-index:6;background:#183734;color:#fff9e9;box-shadow:0 3px 18px #14242346;border-radius:6px;max-width:calc(100% - 24px);font:14px/1.5 var(--sans)}
-#klang button:hover,#klang b,#start{color:var(--gold)}
-#klang button{font-size:13px;padding:9px}
-.leiste{display:flex;justify-content:space-between;gap:4px;padding:3px}
-#studio{width:min(370px,calc(100vw - 24px));padding:12px 16px;max-height:65dvh;overflow:auto;border-bottom:1px solid #ffffff50}
-#studio .line{margin-bottom:8px}
-#studio p{margin-bottom:8px}
-#studio select{color:var(--ink);font:14px var(--sans);margin:6px 0}
-#studio input{color:inherit;max-width:100%;vertical-align:middle}
-#studio label{display:block;margin:5px 0}
-#film{width:100%;max-height:27vh;background:#111}
-#hinweis{color:#ffdfad;font-size:13px}
-}
-#klang a{color:var(--gold)}
-.track a{font:14px var(--sans);color:var(--red);padding:0}
-#sprung{display:flex;align-items:center;justify-content:space-between;gap:4px}
-#sprung[hidden]{display:none}
-#sprung button{border:1px solid #ffffff55}
-#film{aspect-ratio:16/9}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#seiten{flex:1;min-height:0;overflow:auto;scroll-padding-block:16px}
+#desk,article{min-width:0;overflow-wrap:anywhere}
+#reply{display:block;resize:none;line-height:1.62;padding:15px;margin:8px 0;border-color:#bca584;background:#fffdf6}
+#reply:focus{outline:2px solid #46726a;outline-offset:2px}
+#klang{flex:none;background:#143330;color:#fff9e9;border-top:2px solid #ce9f60;font:14px/1.45 var(--sans);padding-bottom:env(safe-area-inset-bottom);accent-color:var(--gold)}
+#klang button:hover,#klang b,#klang a,.leiste svg{color:var(--gold)}
+#klang button{font-size:13px;min-height:38px;padding:7px 12px;border-radius:4px}
+.leiste,#studio{width:min(1190px,94%);margin:auto}
+.leiste{display:flex;align-items:center;gap:10px;min-height:56px}
+#titelTon{font:19px Georgia,serif;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#klang #start{background:var(--gold);color:#162f2c;min-width:94px}
+#auf,#mini{border:1px solid #fff5de55}
+#studio:not([hidden]){display:grid;grid-template-columns:clamp(218px,25vw,310px) minmax(0,1fr) minmax(230px,26%);align-items:start;gap:0 clamp(16px,2.4vw,40px);border-top:1px solid #ffffff35;padding:15px 0 17px;max-height:35dvh;overflow:auto;overscroll-behavior:contain}
+#film{display:block;width:100%;aspect-ratio:16/9;background:#081e1d;border-radius:3px}
+#studio p{font:17px/1.42 Georgia,serif;margin:6px 0 10px}
+#studio input{max-width:100%;vertical-align:middle}
+#studio input[type=checkbox]{width:16px;height:16px;margin:0 4px 2px 0}
+#studio label{font-size:13px}
+#tonwahl{min-width:0;border-left:1px solid #ffffff35;padding-left:18px}
+#werk{font:600 15px Georgia,serif;background:#224744;color:#fff9e9;border-color:#ffffff55;border-radius:3px;padding:8px}
+#tonwahl label:first-of-type{display:flex;align-items:center;gap:8px;margin:6px 0}
+#pegel{min-width:0;flex:1}
+#tonwahl details{margin:2px 0}
+#klang #tonwahl button{display:block;padding:5px 0;color:var(--gold);min-height:30px}
 #studio summary{font-size:13px}
-#klang.klein #studio{width:min(300px,calc(100vw - 24px));padding:4px}
-#klang.klein #studio>:not(.line,video,#hinweis){display:none}
-#klang.klein .line{border:0;margin:0;padding:0 5px}
-#klang.klein b{font-size:10px;letter-spacing:1px}
-#klang.klein #film{display:block}
+#hinweis{grid-column:1/-1;color:#ffdfad;font-size:13px}
+#sprung:not([hidden]){display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+#springen{border:1px solid #ffffff55}
 #mehr button{font-size:12px;border-bottom:1px solid #ffffff33}
+#klang.klein{display:flex;align-items:center;justify-content:center;gap:16px;padding:6px 3% calc(6px + env(safe-area-inset-bottom))}
+#klang.klein #studio{display:block;order:-1;width:min(150px,22vw,26dvh);margin:0;padding:0;border:none}
+#klang.klein #studio>:not(video,#hinweis){display:none}
+#klang.klein #hinweis{font-size:11px;overflow-wrap:anywhere}
+#klang.klein .leiste{margin:0;flex:1;max-width:1000px;min-width:0}
+@media(max-width:900px){
+#studio:not([hidden]){grid-template-columns:40% minmax(0,1fr);row-gap:12px}
+#tonwahl{grid-column:1/-1;border:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 16px}
+#werk{width:auto;max-width:100%}
+#studio p{font-size:16px}
+.leiste{gap:5px}
+#klang.klein #titelTon,#klang.klein svg{display:none}
+#klang.klein .leiste{justify-content:space-evenly}
+}
+@media(max-width:680px){
+#desk{position:static}
+.leiste{min-height:50px;justify-content:space-between;gap:2px}
+.leiste svg,#titelTon{display:none}
+#klang button{font-size:12px;padding:6px 7px;min-height:40px}
+#klang #start{min-width:0}
+#studio:not([hidden]){padding:10px 0;max-height:34dvh;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px}
+#film{grid-row:1/4}
+#partiturText,#tonwahl{display:contents}
+#werk{grid-column:2;grid-row:1}
+#tonwahl>label{grid-column:2;grid-row:2}
+#tonwahl>label:nth-of-type(2){grid-row:3}
+#sprung{grid-column:1/-1;grid-row:4}
+#studio #akt,#studio p,#mehr,#hinweis,#tonwahl>details,#tonwahl>button{grid-column:1/-1}
+#studio #akt{margin-top:4px}
+#studio p{margin:0}
+#hinweis:empty,#mehr:empty{display:none}
+#werk{width:100%;font-size:14px;padding:6px 2px}
+#studio b{font-size:11px}
+#studio label,#studio summary{font-size:12px}
+#tonwahl label:first-of-type{display:block;margin:0}
+#pegel{display:block;width:100%;margin:0}
+#klang.klein{gap:6px}
+#klang.klein #studio{width:30vw}
+#klang.klein .leiste{display:grid;grid-template-columns:1fr 1fr}
+#klang.klein button{min-height:35px;padding:4px}
+}
+@media(max-height:510px){
+.leiste{min-height:44px}
+#klang.klein #studio{width:26dvh}
+#klang.klein .leiste{display:flex;flex-wrap:wrap}
+}
+}
+.track a{font:14px var(--sans);color:var(--red);padding:0}
 #tour{width:min(94vw,570px);padding:20px 26px;max-height:94dvh;overscroll-behavior:contain}
 #tour .line{margin-bottom:12px;padding-bottom:0}
 #tour h2{outline:none}

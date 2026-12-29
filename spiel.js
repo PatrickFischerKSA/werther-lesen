@@ -7,6 +7,19 @@ const date=i=>{
  const [id,h]=briefe[i]
  return h.replace(/^(Am |Den |Zur Nachricht Am )/,'').replace(/ 177[12]/,'').replace('Junius','Juni').replace('Julius','Juli')+(id<45?' 1771':id<88?' 1772':'')
 }
+function briefHoehe(){
+ const feld=$('#reply')
+ if(!feld)return
+ feld.style.height='auto'
+ feld.style.height=(feld.scrollHeight+2)+'px'
+}
+const tischGroesse=new ResizeObserver(()=>{
+ const tisch=$('#desk')
+ tisch.style.top=Math.min(12,$('#seiten').clientHeight-tisch.offsetHeight-16)+'px'
+})
+tischGroesse.observe($('#desk'))
+tischGroesse.observe($('#seiten'))
+window.addEventListener('resize',briefHoehe)
 function modal(html){
  $('#inside').innerHTML=html
  const el=$('dialog')
@@ -45,9 +58,13 @@ function render(i,top=true){
  <div id="after"></div>`
  $('#desk select').selectedIndex=d.tone||0;hint();source();echoNotiz();zuBrief(n)
  $('#reply').value=d.text||''
- $('#reply').oninput=()=>{d.text=$('#reply').value;d.sent=false;delete d.grund;save();check()}
+ briefHoehe()
+ $('#reply').onfocus=()=>{
+  if(!ui('studio').hidden&&matchMedia('(max-width: 900px), (max-height: 560px)').matches)klein(true)
+ }
+ $('#reply').oninput=()=>{briefHoehe();d.text=$('#reply').value;d.sent=false;delete d.grund;save();check()}
  check()
- if(top)window.scrollTo(0,0)
+ if(top)$('#seiten').scrollTop=0
 }
 function hint(){
  $('#hint').textContent=['Ich hielt die Feder an, da ich von dir las – wie sah denn …','Du malst mir da ein schönes Bild, Freund. Allein, wo blieb …','Ach, könnt’ ich nur an deiner Türe stehen! Sag mir …'][d.tone||0]

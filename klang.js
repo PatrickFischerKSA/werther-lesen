@@ -8,6 +8,8 @@ let szene,werk=0,position=[0,0],ziel=0
 function studioAuf(offen){
  klein(false)
  ui('studio').hidden=!offen
+ ui('mini').hidden=!offen
+ ui('studio').scrollTop=0
  ui('auf').setAttribute('aria-expanded',offen)
  ui('auf').textContent=offen?'Einklappen ↓':'Film & Ton ↑'
 }
@@ -16,6 +18,7 @@ function zeit(sek){
 }
 function zeige(){
  ui('akt').textContent=werk?'Werther · '+szene[1]:'Haydn · Sinfonie 49'
+ ui('titelTon').textContent=werk?'Massenet · Werther':'Haydn · La Passione'
  ui('szene').textContent=werk?szene[2]:'Il Giardino Armonico unter Giovanni Antonini. Die Sinfonie läuft beim Blättern weiter.'
  ui('sprung').hidden=!werk
  ui('mehr').replaceChildren()
@@ -146,6 +149,7 @@ const partitur=[
 ].join(' ').split(' ')
 function klein(an){
  ui('klang').classList.toggle('klein',an)
+ ui('studio').scrollTop=0
  ui('mini').textContent=an?'Optionen':'Kleinbild'
 }
 ui('mini').onclick=()=>klein(!ui('klang').classList.contains('klein'))
