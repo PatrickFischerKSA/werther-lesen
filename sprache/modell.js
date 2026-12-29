@@ -5,15 +5,30 @@ env.backends.onnx.wasm.wasmPaths=env.localModelPath
 env.backends.onnx.wasm.numThreads=1
 env.useBrowserCache=false
 const network=self.fetch.bind(self)
-async function localFile(url){
+async function localFile(url,part){
  let cache
  try{
   cache=await caches.open('werther-minilm-1')
   const hit=await cache.match(url)
   if(hit)return hit
  }catch{}
- const res=await network(url)
+ let res=await network(url)
  if(!res.ok)throw Error('Modelldatei fehlt')
+ if(part&&res.body){
+  const reader=res.body.getReader(),pieces=[]
+  let bytes=0,reported=0
+  for(;;){
+   const {done,value}=await reader.read()
+   if(done)break
+   pieces.push(value)
+   bytes+=value.byteLength
+   if(bytes-reported>=1048576){
+    postMessage({part,mb:Math.floor(bytes/1048576)})
+    reported=bytes
+   }
+  }
+  res=new Response(new Blob(pieces))
+ }
  if(cache)try{await cache.put(url,res.clone())}catch{}
  return res
 }
@@ -23,7 +38,7 @@ self.fetch=async (url,opts)=>{
  if(!path.endsWith('model_quantized.onnx'))return localFile(path)
  const chunks=[]
  for(const part of ['aa','ab','ac']){
-  const res=await localFile(new URL('teil-'+part,path).href)
+  const res=await localFile(new URL('teil-'+part,path).href,chunks.length+1)
   chunks.push(await res.blob())
   postMessage({progress:chunks.length})
  }

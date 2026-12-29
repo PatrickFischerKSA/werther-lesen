@@ -19,12 +19,21 @@ const Lektuere=(()=>{
   return s
  }
  function encode(texts,progress){
-  worker??=new Worker(pfad+'modell.js',{type:'module'})
+  worker??=new Worker(pfad+'modell.js?v=2',{type:'module'})
   return new Promise((resolve,reject)=>{
-   const alarm=setTimeout(()=>reject(Error()),180000)
+   let alarm
+   function warteAufFortschritt(){
+    clearTimeout(alarm)
+    alarm=setTimeout(()=>reject(Error()),180000)
+   }
+   warteAufFortschritt()
    worker.onerror=()=>{clearTimeout(alarm);reject(Error())}
    worker.onmessage=({data})=>{
-    if(data.progress){progress('Sprachmodell · Teil '+data.progress+' von 3 geladen.');return}
+    if(data.mb||data.progress){
+     warteAufFortschritt()
+     progress(data.mb?'Sprachmodell · Teil '+data.part+' von 3 · '+data.mb+' MB geladen':data.progress===3?'Sprachmodell geladen. Eckermann liest …':'Sprachmodell · Teil '+data.progress+' von 3 geladen.')
+     return
+    }
     clearTimeout(alarm)
     if(data.error)reject(Error())
     else resolve(data.vectors)
