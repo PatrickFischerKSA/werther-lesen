@@ -162,3 +162,8 @@ html{scroll-padding-bottom:76px}
 #leseRat:empty{display:none}
 #tour #geraete{margin:8px 0}
 #tour #geraete button{padding-inline:3px}
+#reset{border:1px solid var(--gold);border-radius:4px;padding:10px 14px;color:var(--gold);white-space:nowrap}
+#reset:hover,#reset:focus-visible{background:var(--gold);color:var(--ink)}
+@media(max-width:1080px){nav{gap:4px}#reset{padding:10px}.brand{font-size:21px}}
+@media(max-width:940px){nav{height:auto;flex-wrap:wrap;padding:6px 0}.brand{width:100%;justify-content:center}nav button,#count{font-size:13px;padding:8px 3px}}
+@media(max-width:670px){nav{display:grid;grid-template-columns:auto 1fr auto;justify-items:center}.brand{grid-column:1/-1}nav button,#count{font-size:12px;white-space:nowrap}#reset{width:100%;font-size:14px}}
