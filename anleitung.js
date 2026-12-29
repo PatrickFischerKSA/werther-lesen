@@ -133,7 +133,7 @@ function neueBriefmappe(){
     const rat=vorhanden?'Zuletzt hier weitergeschrieben?':'Du spielst zum ersten Mal?'
     zeige('Blatt '+mappe.blatt+' · '+mappe.siegel+' Siegel wieder da',`<em>${mappe.entwurf}</em>Der Übungscode gilt nur hier.`,
      [[name,insSpiel,rat],
-      ['Mit persönlichem Code laden',mitCodeLaden,'Wähle vor jedem Gerätewechsel «Änderungen speichern». Lade auf dem anderen Gerät mit demselben Code die neueste Abschrift.'],
+      ['Mit persönlichem Code laden',mitCodeLaden,'Wähle «Änderungen speichern». Wechsle das Gerät erst, wenn «Gespeichert» erscheint. Lade dort mit demselben Code die neueste Abschrift.'],
       ['Noch einmal üben',()=>{neueBriefmappe();blatt.focus()}]])
    }],['Zurück zur Notiz',laden]])
  }
