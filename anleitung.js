@@ -168,14 +168,32 @@ function probeHinweis(){
 }
 const bogenSeiten=tour.querySelectorAll('[data-bogen]')
 const bogenTitel=['1 · Eine Stelle finden','2 · Eckermann fragen','3 · Am Wortlaut entlang','4 · Dein Brief','5 · Vor dem Siegel','6 · Probe abgeschlossen']
+function spielEinstieg(){
+ const stand=JSON.parse(localStorage.getItem(key)||'null')
+ const vorhanden=stand&&(stand.index>0||stand.titel||stand.preface||
+  Object.values(stand.letters).some(brief=>Object.keys(brief).length))
+ ui('probeSpiel').textContent=vorhanden?'Spiel fortsetzen · Blatt '+(stand.index+1)+' →':'Spiel beginnen · Blatt 1 →'
+}
+ui('probeSpiel').onclick=()=>{
+ beenden()
+ // Inzwischen kann in einem anderen Tab weitergeschrieben worden sein.
+ if(localStorage.getItem(key)!==JSON.stringify(state))return location.reload()
+ ui('seiten').scrollTop=0
+}
+ui('probeLaden').onclick=()=>{
+ beenden()
+ Speicher.oeffnen()
+ ui('eingabe')?.focus()
+}
 function zeigeBogen(i,fokus=true){
+ if(i===5)spielEinstieg()
  bogenSeiten.forEach((el,j)=>el.hidden=i!==j)
  ui('probePhase').textContent=bogenTitel[i]
  ui('probeQuelle').hidden=![1,2,4].includes(i)
  ui('probeFertig').classList.toggle('frisch',i===5)
  if(fokus){
   ui('probePhase').focus({preventScroll:true})
-  if(i>=2&&i<=4&&tour.clientHeight<800)ui('probePhase').scrollIntoView({block:'start'})
+  if(i>=2&&tour.clientHeight<800)ui('probePhase').scrollIntoView({block:'start'})
   else tour.scrollTop=0
  }
 }
