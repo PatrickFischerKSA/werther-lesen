@@ -43,9 +43,10 @@ ui('wechselStart').onclick=()=>{
  geraete[2].focus({preventScroll:true})
  tour.scrollTop=0
 }
-const resetProbe=tour.querySelectorAll('[data-resetprobe]')
+const resetProbe=[0,1,2].map(i=>tour.querySelector('[data-resetprobe="'+i+'"]'))
 function resetHilfe(wahl){
  resetProbe.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===wahl)))
+ ui('abschriftProbe').hidden=wahl!==2
  ui('vorResetLernen').hidden=wahl!==0
  ui('nachResetLernen').hidden=wahl!==1
 }
@@ -54,6 +55,77 @@ ui('nachResetZeigen').onclick=()=>{
  resetHilfe(1)
  resetProbe[1].focus({preventScroll:true})
  tour.scrollTop=0
+}
+// Nur die erfundene Briefmappe lebt in diesem abgeschlossenen Beispiel.
+function neueBriefmappe(){
+ const blatt=ui('mappenBlatt'),wahl=ui('mappenWahl')
+ const entwurf='«Mein lieber Werther, die Bücher behalte ich vorerst bei mir …»'
+ const code='PROBE–Linde–1771'
+ let mappe={blatt:3,siegel:2,entwurf},abschrift,ablage='',notiz='',eingabe=''
+ function zeige(titel,text,aktionen,fokus=true){
+  blatt.innerHTML=`<strong>${titel}</strong><div>${text}</div>`
+  wahl.replaceChildren()
+  for(const [name,weiter] of aktionen){
+   const knopf=document.createElement('button')
+   knopf.type='button'
+   knopf.textContent=name
+   if(!wahl.childElementCount)knopf.className='primary'
+   knopf.onclick=weiter
+   wahl.append(knopf)
+  }
+  if(fokus){
+   blatt.focus({preventScroll:true})
+   ui('abschriftProbe').scrollIntoView({block:'nearest'})
+  }
+ }
+ function beginn(fokus){
+  zeige('Blatt 3 · Zwei Antworten versiegelt',`Dein dritter Brief ist noch ein Entwurf. Du möchtest die Mappe auf diesem Gerät leeren. Wie bewahrst du deine Arbeit? <em>${mappe.entwurf}</em>`,
+   [['Tilgen',()=>zeige('Was möchtest du tilgen?','Wähle den Neubeginn. Noch ist kein Blatt verloren.',[['Gesamtes Spiel neu beginnen',sichern]])]],fokus)
+ }
+ function sichern(){
+  zeige('Erst die Abschrift sichern','Du hast den dritten Brief noch nirgends sonst aufbewahrt. Misslingt das Sichern im Spiel, brich das Tilgen ab.',
+   [['Jetzt online speichern',()=>{abschrift={...mappe};kopieren()}],['Ohne Speichern weiter',()=>zeige('Halt, Wilhelm!','Ohne Abschrift verlörest du den Entwurf. Ein alter Code allein bewahrt keine neuen Zeilen.',[['Zurück zum Sichern',sichern]])]])
+ }
+ function kopieren(){
+  zeige('Spielstand online gesichert',`Dein persönlicher Code für diese Probe <em>${code}</em>`,[['Code kopieren',()=>{
+   ablage=code
+   zeige('Kopiert · Doch wo bewahrst du ihn auf?','Die Zwischenablage kann beim nächsten Kopieren überschrieben werden. Lege im Spiel eine private Notiz ausserhalb des Spiels an.',
+    [['In die private Notiz einfügen',()=>{notiz=ablage;aufbewahren()}]])
+  }]])
+ }
+ function aufbewahren(){
+  zeige('Private Notiz · gespeichert',`Prüfe, ob der ganze Code in der Notiz steht. <em>${notiz}</em><label><input type="checkbox"> Ich habe meinen Code sicher aufbewahrt.</label>`,
+   [['Weiter zum Tilgen',()=>zeige('Letzte Rückfrage','Nur die Mappe auf diesem Gerät wird geleert. Die gesicherte Abschrift bleibt erhalten.',
+    [['Ja, hier alles tilgen',tilgen],['Abbrechen',aufbewahren]])]])
+  const weiter=wahl.firstElementChild
+  weiter.disabled=true
+  blatt.querySelector('input').onchange=e=>weiter.disabled=!e.target.checked
+ }
+ function tilgen(){
+  mappe=null
+  ablage=''
+  zeige('Die Mappe ist leer · 0 Siegel','Die Anleitung erscheint erneut. Schliesse sie in dieser Probe und öffne dann den Spielstand.',
+   [['Überspringen',()=>zeige('Blatt 1 · Neubeginn','Dein Entwurf liegt in der gesicherten Abschrift. Wo holst du ihn zurück?', [['Spielstand',laden]])]])
+ }
+ function laden(){
+  zeige('Private Notiz',`Hier steht noch dein ursprünglicher Code. <em>${notiz}</em>`,[['Code kopieren',()=>{
+   ablage=notiz
+   zeige('Mit vorhandenem Code laden','Füge den vollständigen Code aus der Notiz ein.',[['Code einfügen',()=>{
+    eingabe=ablage
+    zeige('Mit vorhandenem Code laden',`<em>${eingabe}</em>`,[['Spielstand abrufen',abrufen]])
+   }]])
+  }]])
+ }
+ function abrufen(){
+  if(eingabe!==code)return laden()
+  zeige('Weiter bei Blatt '+abschrift.blatt+'?',`Die Abschrift enthält ${abschrift.siegel} versiegelte Antworten. Stimmt das mit deiner Erinnerung überein? Beim Laden gehen neuere Zeilen auf diesem Gerät verloren.`,
+   [['Lokalen Stand ersetzen',()=>{
+    mappe={...abschrift}
+    zeige('Blatt '+mappe.blatt+' · '+mappe.siegel+' Siegel wieder da',`Auch dein angefangener Brief ist wieder da. <em>${mappe.entwurf}</em>Im Spiel kannst du jetzt mit demselben Code weiterschreiben und deine Änderungen speichern.`,
+     [['Noch einmal üben',()=>{neueBriefmappe();blatt.focus()}]])
+   }],['Zurück zur Notiz',laden]])
+ }
+ beginn(false)
 }
 const probeLink='#probeschreibstube'
 function anleitung(start=0){
@@ -68,7 +140,8 @@ function anleitung(start=0){
  ui('probeStatus').textContent=''
  leseProbe(-1)
  geraet(0)
- resetHilfe(0)
+ neueBriefmappe()
+ resetHilfe(2)
  tour.querySelectorAll('details').forEach(el=>el.open=false)
  probeSetzen()
  tour.showModal()

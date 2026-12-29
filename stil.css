@@ -339,3 +339,12 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 .federRat strong{display:block;color:var(--red);font:700 14px/1.6 var(--sans)}
 #schreibProbe .federRat button:not(#probeWachs){width:auto;min-height:44px;border:0;padding:6px;margin:0}
 #desk.versiegelt .federRat{display:none}
+
+#abschriftProbe b{font:700 14px var(--sans);color:var(--red)}
+#mappenBlatt{margin:12px 0;padding:14px;border-left:3px solid var(--red);background:#f3e7ca;line-height:1.4;overflow-wrap:anywhere}
+#mappenBlatt strong,#mappenBlatt em{display:block;margin:4px 0 8px}
+#mappenBlatt em{background:#fffaf0;padding:10px}
+#tour #mappenWahl button{text-align:center;min-height:44px;font:600 15px var(--sans)}
+#mappenWahl .primary:hover{color:var(--gold)}
+#mappenWahl button:disabled{opacity:.55;cursor:default}
+#abschriftProbe{scroll-margin-bottom:70px}
