@@ -121,8 +121,9 @@ function neueBriefmappe(){
   zeige('Weiter bei Blatt '+abschrift.blatt+'?',`Die Abschrift enthält ${abschrift.siegel} versiegelte Antworten. Stimmt das mit deiner Erinnerung überein? Beim Laden gehen neuere Zeilen auf diesem Gerät verloren.`,
    [['Lokalen Stand ersetzen',()=>{
     mappe={...abschrift}
-    zeige('Blatt '+mappe.blatt+' · '+mappe.siegel+' Siegel wieder da',`Auch dein angefangener Brief ist wieder da. <em>${mappe.entwurf}</em>Im Spiel kannst du jetzt mit demselben Code weiterschreiben und deine Änderungen speichern.`,
-     [['Noch einmal üben',()=>{neueBriefmappe();blatt.focus()}]])
+    zeige('Blatt '+mappe.blatt+' · '+mappe.siegel+' Siegel wieder da',`Auch dein angefangener Brief ist wieder da. <em>${mappe.entwurf}</em>Die Probe ist vollendet. Für deine eigene Abschrift brauchst du deinen persönlichen Code. Der Übungscode gilt nur hier.`,
+     [[spielZiel().name,insSpiel],['Mit persönlichem Code laden',mitCodeLaden],
+      ['Noch einmal üben',()=>{neueBriefmappe();blatt.focus()}]])
    }],['Zurück zur Notiz',laden]])
  }
  beginn(false)
@@ -250,24 +251,30 @@ function probeHinweis(){
 }
 const bogenSeiten=tour.querySelectorAll('[data-bogen]')
 const bogenTitel=['1 · Eine Stelle finden','2 · Eckermann fragen','3 · Am Wortlaut entlang','4 · Dein Brief','5 · Vor dem Siegel','6 · Probe abgeschlossen']
-function spielEinstieg(){
+function spielZiel(){
  const stand=JSON.parse(localStorage.getItem(key)||'null')
  const vorhanden=stand&&(stand.index>0||stand.titel||stand.preface||
   Object.values(stand.letters).some(brief=>Object.keys(brief).length))
- ui('probeSpielHilfe').textContent=vorhanden?'Hier zuletzt gespielt? Mach in diesem Browser weiter.':'Zum ersten Mal hier? Beginne mit Werthers erstem Brief.'
- ui('probeSpiel').textContent=vorhanden?'Spiel fortsetzen · Blatt '+(stand.index+1)+' →':'Spiel beginnen · Blatt 1 →'
+ return {vorhanden,name:vorhanden?'Spiel fortsetzen · Blatt '+(stand.index+1)+' →':'Spiel beginnen · Blatt 1 →'}
 }
-ui('probeSpiel').onclick=()=>{
+function spielEinstieg(){
+ const {vorhanden,name}=spielZiel()
+ ui('probeSpielHilfe').textContent=vorhanden?'Hier zuletzt gespielt? Mach in diesem Browser weiter.':'Zum ersten Mal hier? Beginne mit Werthers erstem Brief.'
+ ui('probeSpiel').textContent=name
+}
+function insSpiel(){
  beenden()
  // Inzwischen kann in einem anderen Tab weitergeschrieben worden sein.
  if(localStorage.getItem(key)!==JSON.stringify(state))return location.reload()
  ui('seiten').scrollTop=0
 }
-ui('probeLaden').onclick=()=>{
+function mitCodeLaden(){
  beenden()
  Speicher.oeffnen()
  ui('eingabe')?.focus()
 }
+ui('probeSpiel').onclick=insSpiel
+ui('probeLaden').onclick=mitCodeLaden
 function zeigeBogen(i,fokus=true){
  satzLeeren();grundLeeren()
  if(i===5)spielEinstieg()
