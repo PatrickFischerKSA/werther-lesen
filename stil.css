@@ -377,8 +377,9 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
  #tour section:has(#abschriftProbe:not([hidden]) .mappenEnde)>.choices{display:none}
 }
 @media(max-height:440px) and (min-width:450px){
- #tour .mappenEnde small{align-self:end}
- #tour #abschriftProbe:has(.mappenEnde){display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+ #tour:has(section:not([hidden]) #abschriftProbe:not([hidden]) .mappenEnde){width:min(98vw,820px);padding:2px 8px}
+ #tour .mappenEnde small{align-self:end;font-size:14px;line-height:1.2;text-wrap:pretty}
+ #tour #abschriftProbe:has(.mappenEnde){display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;padding:3px 0}
  #tour #abschriftProbe[hidden]:has(.mappenEnde){display:none}
  #tour #mappenWahl.mappenEnde{display:contents}
  #tour .mappenEnde small:nth-of-type(2){grid-area:2/2;margin:0}
