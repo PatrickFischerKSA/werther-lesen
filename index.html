@@ -1,5 +1,5 @@
 <!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Werthers Briefe · Wilhelms Spiel</title>
-<link rel="stylesheet" href="stil.css?v=9">
+<link rel="stylesheet" href="stil.css?v=10">
 <div id="seiten"><header><nav><button class="brand" onclick="rolle()"><svg width="35" height="38" viewBox="0 0 40 40" fill="#efbc70"><path d="M2 39Q17 16 31 8L12 28Q20 27 25 21L19 22L29 17Q35 10 37 1Q13 5 10 24Z"/></svg> Werthers Briefe</button><button onclick="anleitung()">Anleitung</button><button onclick="archiv()" id="count"></button><button onclick="edition()">Herausgabe</button><button id="cloudStand" onclick="Speicher.oeffnen()">Spielstand</button><button class="music" onclick="musik()">♫ Musik</button><button id="reset" onclick="resetDialog()" aria-haspopup="dialog">↺ Reset</button></nav></header>
 <main>
 <section id="head"></section><section id="panels"></section>
@@ -56,39 +56,67 @@
   <small>Probier beide Einstellungen aus. Ohne Häkchen läuft die Oper fortlaufend. Die Probe ändert deinen Spielstand nicht.</small>
  </section>
  <section hidden>
-  <p>Im ersten Brief fragt sich Werther, ob er Leonore Hoffnungen gemacht hat. Markiere im Spiel den Absatz, auf den du antwortest. Hier übst du an einem Satz daraus.</p>
-  <div id="schreibProbe" class="uebung">
-   <b>4. Mai · Werther an Wilhelm</b>
-   <blockquote id="probeQuelle"></blockquote>
-   <div id="probeAnfang">
-    <small>Wilhelms erster Versuch</small>
-    <blockquote>«Leonore und die Schuld beschäftigen mich.»</blockquote>
-    <button id="rat" class="primary">✎ Eckermann liest mit</button>
-   </div>
-   <div id="probeArbeit" hidden>
-    <b>Am Wortlaut entlang</b>
-    <p>Du nennst beide Motive. Welches Wort verrät, dass Werther selbst etwas zu Leonores Hoffnung beigetragen haben könnte?</p>
-    <label>Wie willst du antworten?<select id="probeArt"><option>Genau beobachten</option><option>Widersprechen</option><option>Als Freund nachfragen</option></select></label>
-    <p id="probeTipp" aria-live="polite"></p>
-    <label for="probeSatz">Überarbeite Wilhelms Satz. Schreibe mindestens fünf Wörter.</label>
-    <textarea id="probeSatz" rows="3" maxlength="450"></textarea>
-    <button id="probeVorbild">Einen Beispielsatz ansehen</button>
-    <blockquote id="probeMuster" hidden></blockquote>
-    <button id="probePruefen" class="primary">Meinen Satz prüfen</button>
-    <p id="probeBefund" role="status"></p>
-    <div id="probeDeutung" hidden>
-     <b>Vor dem Siegel · Deine Lesart</b>
-     <p>Verbinde das aufgegriffene Wort mit einem zweiten Detail aus deinem Satz oder dem Absatz. Was schliesst du daraus?</p>
+  <div id="schreibProbe">
+   <div class="schreibszene"><b>Zur Probe</b><h2>Wilhelm<br><i>an Werther</i></h2></div>
+   <div class="bogen">
+    <b id="probePhase" tabindex="-1"></b>
+    <div data-bogen>
+     <p>Werther schreibt am 4. Mai über Leonore. Wo fragt er sich, ob er ihr selbst Hoffnung gemacht hat?</p>
+     <button class="primary" id="probeAuswahl" aria-controls="probeStellen" aria-expanded="false">Eine Stelle aus dem Brief wählen</button>
+     <div id="probeStellen" hidden>
+      <small>Tippe auf den passenden Auszug.</small>
+      <button class="fundstelle" data-absatz="2"></button>
+      <button class="fundstelle" data-absatz="0"></button>
+      <button class="fundstelle" data-absatz="1"></button>
+      <p id="probeSuche" role="status"></p>
+     </div>
+    </div>
+    <blockquote id="probeQuelle" hidden></blockquote>
+    <div data-bogen hidden>
+     <small>Dein erster Entwurf</small>
+     <p class="probepapier">Leonore und die Schuld beschäftigen mich.</p>
+     <p>Reichen die beiden Motive? Hol dir Rat bei Eckermann.</p>
+     <button id="rat" class="primary">✎ Eckermann liest mit</button>
+    </div>
+    <div data-bogen hidden>
+     <p>«Du nennst beide Motive. Bleib einen Augenblick bei ‹genährt›. Was hörst du darin?»</p>
+     <label>Wie willst du antworten?<select id="probeArt"><option>Genau beobachten</option><option>Widersprechen</option><option>Als Freund nachfragen</option></select></label>
+     <p id="probeTipp" aria-live="polite"></p>
+     <label for="probeSatz">Überarbeite Wilhelms Satz in mindestens fünf Wörtern.</label>
+     <textarea id="probeSatz" rows="3" maxlength="450"></textarea>
+     <button id="probeVorbild" aria-expanded="false" aria-controls="probeBeispiel">Einen Beispielsatz ansehen</button>
+     <div id="probeBeispiel" hidden>
+      <blockquote id="probeMuster"></blockquote>
+      <button id="probeEinsetzen">Beispielsatz zur Probe einsetzen</button>
+     </div>
+     <button id="probePruefen" class="primary">Am Brief weiterarbeiten →</button>
+     <p id="probeBefund" role="status"></p>
+    </div>
+    <div data-bogen hidden>
+     <p>Dein Satz steht jetzt im Probebrief. Lies ihn noch einmal und tippe auf das Wachssiegel.</p>
+     <p id="probeBriefText" class="probepapier"></p>
+     <button id="probeFeilen">Zurück zu Eckermann</button>
+     <button id="probeWachs" class="primary"><span class="siegel" aria-hidden="true">W</span>Brief versiegeln</button>
+    </div>
+    <div data-bogen hidden id="probeDeutung">
+     <small>Dein Antwortsatz</small>
+     <blockquote id="probeBezug"></blockquote>
+     <p>Verbinde das aufgegriffene Wort mit einem zweiten Detail. Was schliesst du daraus?</p>
      <label for="probeGrund">Deine Begründung in mindestens zehn eigenen Wörtern</label>
      <textarea id="probeGrund" rows="3" maxlength="650" placeholder="Ich greife … auf, weil …"></textarea>
-     <details><summary>Eine mögliche Begründung lesen</summary><p id="probeGrundHilfe"></p></details>
-     <button id="probeSiegel" class="primary">Begründung prüfen</button>
+     <details><summary>Eine mögliche Begründung lesen</summary><p id="probeGrundHilfe"></p><button id="probeGrundSetzen">Zur Probe einsetzen</button></details>
+     <button id="probeSiegel" class="primary">So soll er gehen</button>
      <p id="probeErgebnis" role="status"></p>
+     <button id="probeNochRat">Noch feilen</button>
     </div>
-    <button id="probeNeu">Übung neu beginnen ↺</button>
+    <div data-bogen hidden id="probeFertig">
+     <div class="umschlag"><span class="siegel" aria-hidden="true">W</span></div>
+     <p><strong>Dein Probebrief ist versiegelt.</strong> Im Spiel findest du deine versiegelten Antworten im Briefarchiv. Dort kannst du sie später wieder lesen.</p>
+     <button id="probeNeu">Übung neu beginnen ↺</button>
+    </div>
    </div>
   </div>
-  <small>Die Übung braucht keinen KI-Download und verändert deinen Spielstand nicht. Im Spiel schreibst du 35–100 Wörter, sprichst Werther mit «du» an und unterschreibst mit «Wilhelm». Eckermann ist eine erfundene Lektorfigur.</small>
+  <small>Die Probe bleibt ausserhalb deines Spielstands und braucht keinen KI-Download. Im Spiel schreibst du den ganzen Brief selbst, mit 35–100 Wörtern, vertrauter Anrede und der Unterschrift «Wilhelm».</small>
  </section>
  <section hidden>
   <p>Für eine zweite Einschätzung schreibe im Spiel mindestens zwölf Wörter. Tippe unter deinem Entwurf auf <strong>«Eckermann liest mit»</strong> und dann auf <strong>«KI · Inhalt und Duktus prüfen»</strong>.</p>
@@ -204,5 +232,5 @@
  </section>
  <div class="actions"><button id="zurueck">← Zurück</button><button class="primary" id="weiter">Weiter →</button></div>
 </dialog>
-<script src="speicher.js?v=2"></script><script src="lektuere.js?v=3"></script><script src="anleitung.js?v=8"></script>
+<script src="speicher.js?v=2"></script><script src="lektuere.js?v=3"></script><script src="anleitung.js?v=9"></script>
 </html>

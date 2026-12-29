@@ -80,7 +80,7 @@ function tourSeite(i){
  ui('tourStep').selectedIndex=i
  ui('tourTitle').textContent=titel[i]
  ui('zurueck').hidden=i===0
- ui('weiter').textContent=i===titel.length-1?'Zum Brief →':'Weiter →'
+ ui('weiter').textContent=i===titel.length-1?'Zum Brief →':i===2?'Weiter zur KI →':'Weiter →'
  if(i===1)beispielText()
  ui('tourTitle').focus({preventScroll:true})
  tour.scrollTop=0
@@ -164,54 +164,92 @@ function probeHinweis(){
  ui('probeMuster').textContent='«'+satz+'»'
  ui('probeGrundHilfe').textContent=grund
 }
-function probeLeeren(){
- ui('probeBefund').textContent=''
- ui('probeDeutung').hidden=true
- ui('probeErgebnis').textContent=''
+const bogenSeiten=tour.querySelectorAll('[data-bogen]')
+const bogenTitel=['1 · Eine Stelle finden','2 · Eckermann fragen','3 · Am Wortlaut entlang','4 · Dein Brief','5 · Vor dem Siegel','6 · Probe abgeschlossen']
+function zeigeBogen(i,fokus=true){
+ bogenSeiten.forEach((el,j)=>el.hidden=i!==j)
+ ui('probePhase').textContent=bogenTitel[i]
+ ui('probeQuelle').hidden=![1,2,4].includes(i)
+ ui('probeFertig').classList.toggle('frisch',i===5)
+ if(fokus){
+  ui('probePhase').focus({preventScroll:true})
+  if(i>=2&&i<=4&&tour.clientHeight<800)ui('probePhase').scrollIntoView({block:'start'})
+  else tour.scrollTop=0
+ }
+}
+function probeAusklappen(knopf,feld,offen){
+ ui(feld).hidden=!offen
+ ui(knopf).setAttribute('aria-expanded',String(offen))
 }
 function starteSchreibprobe(){
- ui('probeAnfang').hidden=false
- ui('probeArbeit').hidden=true
+ zeigeBogen(0,false)
+ probeAusklappen('probeAuswahl','probeStellen',false)
+ probeAusklappen('probeVorbild','probeBeispiel',false)
  ui('probeArt').selectedIndex=0
  ui('probeSatz').value='Leonore und die Schuld beschäftigen mich.'
  ui('probeGrund').value=''
- ui('probeMuster').hidden=true
- ui('probeVorbild').textContent='Einen Beispielsatz ansehen'
+ for(const id of ['probeSuche','probeBefund','probeErgebnis','probeBezug','probeBriefText'])ui(id).textContent=''
  ui('probeDeutung').querySelector('details').open=false
- probeLeeren()
  probeHinweis()
 }
-ui('probeNeu').onclick=()=>{
- starteSchreibprobe()
- ui('rat').focus()
- tour.scrollTop=0
+ui('probeAuswahl').onclick=()=>{
+ probeAusklappen('probeAuswahl','probeStellen',ui('probeStellen').hidden)
+ if(!ui('probeStellen').hidden)ui('probeAuswahl').scrollIntoView({block:'start'})
 }
-ui('rat').onclick=()=>{
- ui('probeAnfang').hidden=true
- ui('probeArbeit').hidden=false
- ui('probeArt').focus({preventScroll:true})
- ui('probeQuelle').scrollIntoView({block:'start'})
-}
+tour.querySelectorAll('[data-absatz]').forEach(btn=>{
+ const nr=Number(btn.dataset.absatz)
+ const s=saetze(probeBrief[2][nr])
+ const auszug=nr===0?probeZitat:nr===1?s[0]:s[1]
+ btn.textContent='Absatz '+(nr+1)+' · «'+auszug+'»'
+ btn.onclick=()=>{
+  if(!nr)return zeigeBogen(1)
+  ui('probeSuche').textContent=(nr===1?'Hier bittet er Wilhelm um einen Gefallen.':'Hier erzählt er von der Einsamkeit.')+' In welcher Frage zweifelt Werther an seiner Unschuld?'
+  ui('probeSuche').scrollIntoView({block:'nearest'})
+ }
+})
+ui('probeNeu').onclick=()=>{starteSchreibprobe();zeigeBogen(0)}
+ui('rat').onclick=()=>zeigeBogen(2)
 ui('probeArt').onchange=probeHinweis
-ui('probeVorbild').onclick=()=>{
- const el=ui('probeMuster')
- el.hidden=!el.hidden
- ui('probeVorbild').textContent=el.hidden?'Einen Beispielsatz ansehen':'Beispielsatz ausblenden'
+ui('probeVorbild').onclick=()=>probeAusklappen('probeVorbild','probeBeispiel',ui('probeBeispiel').hidden)
+ui('probeEinsetzen').onclick=()=>{
+ ui('probeSatz').value=probeIdeen[ui('probeArt').selectedIndex][1]
+ ui('probeBefund').textContent=''
+ probeAusklappen('probeVorbild','probeBeispiel',false)
+ ui('probeSatz').scrollIntoView({block:'center'})
 }
-ui('probeSatz').oninput=probeLeeren
-ui('probeGrund').oninput=()=>ui('probeErgebnis').textContent=''
+ui('probeSatz').oninput=()=>ui('probeBefund').textContent=''
 ui('probePruefen').onclick=()=>{
  const s=ui('probeSatz').value.trim()
- const {spur,rat}=satzRat(probeZitat,s,probeBrief)
+ const {rat}=satzRat(probeZitat,s,probeBrief)
  const fehler=saetze(s).length!==1||woerter(s).length<5?'Versuche es mit einem einzigen Satz von mindestens fünf Wörtern.':rat
- ui('probeBefund').textContent=fehler||'Du greifst «'+spur.join('», «')+'» auf und gibst Wilhelm eine eigene Stimme. Wie liest du diese Stelle?'
- ui('probeDeutung').hidden=!!fehler
- ui('probeBefund').scrollIntoView({block:'center'})
+ if(fehler){
+  ui('probeBefund').textContent=fehler
+  return ui('probeBefund').scrollIntoView({block:'center'})
+ }
+ const brief='Mein lieber Werther!\n'+s+' Ach, wie gern hörte ich auch Leonore selbst, ehe ich über deine Schuld urteile! Was mag sie wohl bei deinem plötzlichen Abschied empfunden haben?\nDein Wilhelm'
+ if(woerter(brief).length>100){
+  ui('probeBefund').textContent='Kürze deinen Satz. Der ganze Brief darf höchstens 100 Wörter haben.'
+  ui('probeBefund').scrollIntoView({block:'center'})
+  return
+ }
+ ui('probeBriefText').textContent=brief
+ ui('probeBezug').textContent=s
+ ui('probeErgebnis').textContent=''
+ zeigeBogen(3)
+}
+ui('probeFeilen').onclick=ui('probeNochRat').onclick=()=>zeigeBogen(2)
+ui('probeWachs').onclick=()=>zeigeBogen(4)
+ui('probeGrund').oninput=()=>ui('probeErgebnis').textContent=''
+ui('probeGrundSetzen').onclick=()=>{
+ ui('probeGrund').value=ui('probeGrundHilfe').textContent
+ ui('probeErgebnis').textContent=''
+ ui('probeDeutung').querySelector('details').open=false
+ ui('probeGrund').scrollIntoView({block:'center'})
 }
 ui('probeSiegel').onclick=()=>{
- const s=ui('probeSatz').value.trim(),grund=ui('probeGrund').value.trim()
- const fehler=lesartFehler(probeZitat,s,grund,probeAbsatz,s,probeBrief)
- ui('probeErgebnis').textContent=fehler[0]||'✓ Textbeleg und Begründung passen formal zusammen. Könnte Leonore dasselbe Wort anders verstehen? Im Spiel prüfst du so deinen eigenen Brief vor dem Siegel.'
+ const fehler=lesartFehler(probeZitat,ui('probeBezug').textContent,ui('probeGrund').value.trim(),probeAbsatz,ui('probeBriefText').textContent,probeBrief)
+ if(!fehler.length)return zeigeBogen(5)
+ ui('probeErgebnis').textContent=fehler[0]
  ui('probeErgebnis').scrollIntoView({block:'center'})
 }
 const muster='Mein lieber Werther, wie gern gönne ich dir die Freiheit! Doch wer liest der armen Leonore deinen Jubel vor? Dein Wilhelm'
