@@ -62,8 +62,7 @@ function anleitung(){
  ui('probe').textContent=''
  tour.querySelectorAll('[data-tone]').forEach(b=>b.setAttribute('aria-pressed','false'))
  tour.querySelector('input[value="-1"]').checked=true
- ui('ratText').hidden=true
- ui('rat').setAttribute('aria-expanded','false')
+ starteSchreibprobe()
  ui('probeWahl').selectedIndex=0
  ui('probeStatus').textContent=''
  leseProbe(-1)
@@ -145,9 +144,75 @@ ui('weiter').onclick=()=>{
   else klein(true)
  }
 }
+const probeBrief=briefe[0],probeAbsatz=probeBrief[2][0]
+const probeZitat=saetze(probeAbsatz).find(s=>s.includes('Empfindungen genährt'))
+const probeIdeen=[
+ ['Lies «genährt» einmal als Bild. Was braucht Nahrung, um zu wachsen? Welche Rolle gibt sich Werther damit?',
+ 'Wenn du ihre Empfindungen genährt hast, mein Freund, so muss doch zuvor ein Keim dagewesen sein.',
+ 'Ich spreche von einem Keim, weil Werther Leonores Empfindungen verstärkt haben könnte, ohne sie selbst zu wecken.'],
+ ['Erst erklärt sich Werther für unschuldig. Gleich darauf fragt er, was er selbst «genährt» hat. Wo würdest du einhaken?',
+ 'Du sprichst dich von aller Schuld frei – wer aber hat Leonores Hoffnung genährt?',
+ 'Mit «genährt» deutet Werther an, dass seine Aufmerksamkeit Leonores Hoffnung wachsen liess.'],
+ ['Werther verrät dir wenig über Leonores Sicht. Was würdest du ihn über ihre letzte Begegnung fragen?',
+ 'Woran, lieber Freund, hast du bemerkt, dass du ihre Empfindungen genährt hast?',
+ 'Ich frage, woran er es bemerkt hat, weil wir Leonores Empfindungen nur aus seiner Erzählung kennen.']
+]
+ui('probeQuelle').textContent='«'+probeZitat+'»'
+function probeHinweis(){
+ const [tipp,satz,grund]=probeIdeen[ui('probeArt').selectedIndex]
+ ui('probeTipp').textContent=tipp
+ ui('probeMuster').textContent='«'+satz+'»'
+ ui('probeGrundHilfe').textContent=grund
+}
+function probeLeeren(){
+ ui('probeBefund').textContent=''
+ ui('probeDeutung').hidden=true
+ ui('probeErgebnis').textContent=''
+}
+function starteSchreibprobe(){
+ ui('probeAnfang').hidden=false
+ ui('probeArbeit').hidden=true
+ ui('probeArt').selectedIndex=0
+ ui('probeSatz').value='Leonore und die Schuld beschäftigen mich.'
+ ui('probeGrund').value=''
+ ui('probeMuster').hidden=true
+ ui('probeVorbild').textContent='Einen Beispielsatz ansehen'
+ ui('probeDeutung').querySelector('details').open=false
+ probeLeeren()
+ probeHinweis()
+}
+ui('probeNeu').onclick=()=>{
+ starteSchreibprobe()
+ ui('rat').focus()
+ tour.scrollTop=0
+}
 ui('rat').onclick=()=>{
- ui('ratText').hidden=!ui('ratText').hidden
- ui('rat').setAttribute('aria-expanded',String(!ui('ratText').hidden))
+ ui('probeAnfang').hidden=true
+ ui('probeArbeit').hidden=false
+ ui('probeArt').focus({preventScroll:true})
+ ui('probeQuelle').scrollIntoView({block:'start'})
+}
+ui('probeArt').onchange=probeHinweis
+ui('probeVorbild').onclick=()=>{
+ const el=ui('probeMuster')
+ el.hidden=!el.hidden
+ ui('probeVorbild').textContent=el.hidden?'Einen Beispielsatz ansehen':'Beispielsatz ausblenden'
+}
+ui('probeSatz').oninput=probeLeeren
+ui('probeGrund').oninput=()=>ui('probeErgebnis').textContent=''
+ui('probePruefen').onclick=()=>{
+ const s=ui('probeSatz').value.trim()
+ const {spur,rat}=satzRat(probeZitat,s,probeBrief)
+ const fehler=saetze(s).length!==1||woerter(s).length<5?'Versuche es mit einem einzigen Satz von mindestens fünf Wörtern.':rat
+ ui('probeBefund').textContent=fehler||'Du greifst «'+spur.join('», «')+'» auf und gibst Wilhelm eine eigene Stimme. Wie liest du diese Stelle?'
+ ui('probeDeutung').hidden=!!fehler
+ ui('probeBefund').scrollIntoView({block:'center'})
+}
+ui('probeSiegel').onclick=()=>{
+ const s=ui('probeSatz').value.trim(),grund=ui('probeGrund').value.trim()
+ const fehler=lesartFehler(probeZitat,s,grund,probeAbsatz,s,probeBrief)
+ ui('probeErgebnis').textContent=fehler[0]||'✓ Textbeleg und Begründung passen formal zusammen. Könnte Leonore dasselbe Wort anders verstehen? Im Spiel prüfst du so deinen eigenen Brief vor dem Siegel.'
+ ui('probeErgebnis').scrollIntoView({block:'center'})
 }
 const muster='Mein lieber Werther, wie gern gönne ich dir die Freiheit! Doch wer liest der armen Leonore deinen Jubel vor? Dein Wilhelm'
 function probeSetzen(){

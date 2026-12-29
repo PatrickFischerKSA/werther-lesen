@@ -187,6 +187,19 @@ function eckermann(){
   $('#undo').onclick=()=>{el.value=t;el.oninput();el.focus()}
  })
 }
+function lesartFehler(z,satz,grund,original,brief,row){
+ const fehler=[]
+ if(woerter(grund).length<10||stoff(grund).size<4)fehler.push('Erkläre den Zusammenhang in mindestens zehn Wörtern mit eigenen Gedanken.')
+ const {rat,spur}=satzRat(z,satz,row)
+ if(rat)fehler.push(rat)
+ else if(!wortspur(spur.join(' '),grund,row).length)fehler.push('Erkläre den Bezug zu «'+spur[0]+'» ausdrücklich in deiner Begründung.')
+ else if(wortspur(original+' '+satz,grund,row).length<2&&detailsatz(original+' '+satz,row).size>1)fehler.push('Verknüpfe «'+spur[0]+'» mit einem weiteren Detail aus deinem Satz oder dem markierten Absatz.')
+ const bekannt=stoff(z+' '+satz)
+ if([...stoff(grund)].filter(w=>!bekannt.has(w)).length<2)fehler.push('Was liest du zwischen den Zeilen? Füge eine eigene Folgerung hinzu.')
+ if(!/\b(weil|da|daher|deshalb|darum|denn|obwohl|wenn|aber|während|damit|doch|zeigt|deute|vermut\p{L}*|fürchte|widerspreche|meine|könnte|wirkt|bedeutet|verbind\p{L}*|erinnert|dass|daran|dadurch|so|indem|als)\b/iu.test(grund))fehler.push('Begründe, was du aus der Stelle schliesst, etwa mit «weil» oder «obwohl».')
+ if([brief,original].some(x=>x.toLowerCase().includes(grund.toLowerCase())))fehler.push('Erkläre deine Auswahl in eigenen Worten.')
+ return fehler
+}
 const lesartEntwurf=new WeakMap()
 function pruefLesart(){
  const original=r[2][d.mark]
@@ -233,15 +246,7 @@ function pruefLesart(){
   if(hinweise.some(x=>!x))fehler.push('Zeige an deinem Text, wo die umschriebenen Motive anklingen.')
   if(hinweise.some(x=>x&&stoff(x).size&&!gemeinsam(x,grund)))fehler.push('Greife für jede Umschreibung ein wichtiges Wort aus dem zugehörigen Satz auf.')
 
-  if(woerter(grund).length<10||stoff(grund).size<4)fehler.push('Erkläre den Zusammenhang in mindestens zehn Wörtern mit eigenen Gedanken.')
-  const {rat,spur}=satzRat(z,satz,r)
-  if(rat)fehler.push(rat)
-  else if(!wortspur(spur.join(' '),grund,r).length)fehler.push('Erkläre den Bezug zu «'+spur[0]+'» ausdrücklich in deiner Begründung.')
-  else if(wortspur(original+' '+satz,grund,r).length<2&&detailsatz(original+' '+satz,r).size>1)fehler.push('Verknüpfe «'+spur[0]+'» mit einem weiteren Detail aus deinem Satz oder dem markierten Absatz.')
-  const bekannt=stoff(z+' '+satz)
-  if([...stoff(grund)].filter(w=>!bekannt.has(w)).length<2)fehler.push('Was liest du zwischen den Zeilen? Füge eine eigene Folgerung hinzu.')
-  if(!/\b(weil|da|daher|deshalb|darum|denn|obwohl|wenn|aber|während|damit|doch|zeigt|deute|vermut\p{L}*|fürchte|widerspreche|meine|könnte|wirkt|bedeutet|verbind\p{L}*|erinnert|dass|daran|dadurch|so|indem|als)\b/iu.test(grund))fehler.push('Begründe, was du aus der Stelle schliesst, etwa mit «weil» oder «obwohl».')
-  if([d.text,original].some(x=>x.toLowerCase().includes(grund.toLowerCase())))fehler.push('Erkläre deine Auswahl in eigenen Worten.')
+  fehler.push(...lesartFehler(z,satz,grund,original,d.text,r))
   if(fehler.length){$('#urteil').textContent=fehler.join(' ');return}
   lesartEntwurf.delete(d)
   Object.assign(d,{beleg:z,haltung:satz,grund,hinweise,sent:true})
