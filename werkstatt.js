@@ -262,23 +262,71 @@ function trail(n,id){
  <div class="row">${pos>0?`<button data-read="${list[pos-1]}" data-path="${id}">← Blatt ${list[pos-1]}</button>`:''}
  ${pos<list.length-1?`<button class="primary" data-path="${id}" data-read="${list[pos+1]}">Folge der Fährte zu Blatt ${list[pos+1]} →</button>`:'<button onclick="sources()">Andere Fährte wählen</button>'}</div></div>`
 }
+function absatz(o,k,at,n){
+ const [style,t]=o.text[k], notes=o.notes.filter(a=>a[3]===k)
+ let prose=esc(t),gloss=''
+ if(notes.length){
+  const quote=notes[0][1].replace(/\s*…$/,'')
+  const start=t.indexOf(quote)
+  prose=esc(t.slice(0,start))+'<span role="button" tabindex="0" aria-expanded="false" aria-controls="tinte'+k+'" class="tinte" title="Randnotiz lesen">'+esc(quote)+'</span>'+esc(t.slice(start+quote.length))
+  gloss='<aside hidden id="tinte'+k+'" class="glosse">'+notes.map(([kind,,comment])=>'<p><em>'+esc(kind)+'</em> '+esc(comment)+'</p>').join('')+'<button data-fold="'+k+'">Notiz schliessen ↑</button></aside>'
+ }
+ const tag=style?'h3':'p'
+ return '<'+tag+' id="abs'+k+'" class="schrift art'+style+(k===at?' marke':'')+(n===1?' anfang':'')+'">'+prose+'</'+tag+'>'+gloss
+}
 function notesPage(n,at,path){
  reading=n
  const o=pages[n-1],j=Math.max(0,quests.filter(q=>q[0]<=n).length-1)
  const links=appendix.slice(1,5).flatMap(c=>c.filter((v,k)=>v[2]&&refs(c[k-1][1]).includes(n)))
- modal(`<b>Generierte Weiterdichtung · Blatt ${n} / 37</b><h2>${esc(o.title)}</h2>
- <select id="blatt" aria-label="Blatt wählen">${pages.map((p,k)=>`<option value="${k+1}" ${k+1===n?'selected':''}>${k+1} · ${esc(p.title)}</option>`).join('')}</select>
- <small>Die Überschrift benennt die Frage des Kommentars. Öffne die Randbemerkungen unter den Absätzen.</small>
+ const turn=step=>{
+  const next=n+step
+  if(pages[next-1])notesPage(next)
+ }
+ modal(`<section class="leseraum" aria-label="Nachlass">
+ <div class="lesekopf">
+ <button data-read="${n-1}" ${n===1?'disabled':''} aria-label="Voriges Blatt">←</button>
+ <label>Blatt ${n} / 37 ⌄<select id="blatt" aria-label="Blatt wählen">${pages.map((p,k)=>`<option value="${k+1}" ${k+1===n?'selected':''}>${k+1} · ${esc(p.text[0][1])}</option>`).join('')}</select></label>
+ <button data-read="${n+1}" ${n===37?'disabled':''} aria-label="Nächstes Blatt">→</button>
+ <button class="zurFeder" data-go="${j}">${feder} Zur Feder</button></div>
+ <div class="lesepaar">
+ <div class="kupfer" style="${attrs(j)}"><div><small>Generierte Weiterdichtung</small><h2>${esc(o.title)}</h2></div></div>
+ <article class="papier">
  ${path!=null?trail(n,path):''}
- <button data-go="${j}">Zur Schreibaufgabe · ${quests[j][1]}</button>
- ${o.text.map(([style,t],k)=>{
-  const tag=style?'h3':'p'
-  return `<${tag} id="abs${k}" class="schrift ${k===at?'marke':''}">${esc(t)}</${tag}>`+o.notes.map(([kind,label,comment,pos])=>pos!==k?'':`<details><summary>${kind} · ${esc(label)}</summary><p>${esc(comment)}</p></details>`).join('')
- }).join('')}
+ <div class="wink">✧ <i>Berühre die unterstrichenen Worte für eine Randnotiz.</i></div>
+ ${o.text.map((_,k)=>absatz(o,k,at,n)).join('')}
  ${path!=null?trail(n,path):''}
- ${links.length?'<h3>Quellen zu diesem Blatt</h3>'+links.map(sourceLink).join(''):''}
- <div class="row">${n>1?'<button data-read="'+(n-1)+'">← Zurück</button>':''}${n<37?'<button class="primary" data-read="'+(n+1)+'">Weiter →</button>':''}</div>`)
+ <div class="briefende"><button data-go="${j}">Zur Feder · ${esc(quests[j][1])}</button>${n<37?'<button data-read="'+(n+1)+'">Weiterblättern →</button>':''}</div>
+ ${links.length?'<details><summary>Quellen zu diesem Blatt</summary>'+links.map(sourceLink).join('')+'</details>':''}
+ </article></div></section>`)
+ const room=$('.leseraum')
  ui('blatt').onchange=e=>notesPage(+e.target.value)
+ room.onclick=e=>{
+  const fold=e.target.dataset.fold
+  const mark=fold!=null?$('#abs'+fold+' .tinte'):e.target.closest('.tinte')
+  if(!mark)return
+  const note=ui(mark.getAttribute('aria-controls'))
+  note.hidden=!note.hidden
+  mark.setAttribute('aria-expanded',String(!note.hidden))
+  if(note.hidden)mark.focus({preventScroll:true})
+  const el=note.hidden?mark:note
+  if(el.getBoundingClientRect().top<60||el.getBoundingClientRect().bottom>innerHeight)el.scrollIntoView({block:'center'})
+ }
+ room.tabIndex=-1
+ room.focus({preventScroll:true})
+ room.onkeydown=e=>{
+  if(e.target.matches('select')||e.altKey||e.ctrlKey||e.metaKey)return
+  if(e.target.matches('.tinte')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)}
+ }
+ let start
+ room.ontouchstart=e=>{start=e.touches.length===1&&!e.target.closest('button,select,a')?e.touches[0]:null}
+ room.ontouchcancel=()=>{start=null}
+ room.ontouchend=e=>{
+  if(!start||!getSelection().isCollapsed)return
+  const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY
+  start=null
+  if(Math.abs(dx)>Math.max(70,2*Math.abs(dy)))turn(dx<0?1:-1)
+ }
  if(at!=null)ui('abs'+at).scrollIntoView({block:'center'})
 }
 function sourceLink([,t,u]){return `<p><a rel="noopener noreferrer" target="_blank" href="${esc(u)}">${esc(t)} ↗</a></p>`}
@@ -340,5 +388,6 @@ fetch('nachlass.json').then(res=>res.json()).then(data=>{
  ui('quellen').onclick=sources
  for(const k of ['quellen','heft','karte','kapitel','lesen'])ui(k).disabled=false
  go(i,false)
+ if(location.hash==='#nachlass')notesPage(1)
 }).catch(()=>ui('arbeit').textContent='Die Briefmappe konnte nicht geöffnet werden. Lade die Seite neu.')
 window.addEventListener('resize',()=>{if(ui('text'))measure()})
