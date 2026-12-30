@@ -328,3 +328,52 @@ dialog .probestart{display:flex;align-items:center;gap:14px;text-align:left;font
  .probelesen:has(.probenende:not([hidden])) .lesekopf{height:44px}
  .probenende:not([hidden]){min-height:calc(100dvh - 44px);gap:5px}
 }
+
+/* Kleine Leseblätter. Beim Drehen bleiben dieselben Eingabefelder im Buch. */
+.probelesen .kleinblatt{display:none}
+@media(max-width:800px),(max-height:540px){
+ .probelesen:has(.lesepaar:not([hidden])){text-size-adjust:100%;-webkit-text-size-adjust:100%}
+ .probelesen:has(.lesepaar:not([hidden])) .lesekopf{height:44px}
+ .probelesen .lesepaar{display:flex;min-height:calc(100dvh - 44px)}
+ .probelesen .kleinblatt{display:block}
+ .probelesen :is(.kupfer,.grossblatt),#probeWeg details blockquote,#probeWahl h2,
+ #probeOriginal .schrift:not(.aktuell),#probenblatt:has(#probeFeder:not([hidden])) #probeWahl>:not(#probeLesen),
+ #probenblatt:has(#probeGegenueber:not([hidden])) :is(#probeVergleich,#probeFeder>p,#probeFeder label,#probeWahl),
+ #probenblatt:has(details[open])>.probemerke,#probenblatt:has(#probeWahl:not([hidden]))>.probemerke,
+ #probeFeder:has(details[open]) :is(#probeText,#probeRat),
+ #probeGegenueber:has(details[open]) details:not([open]){display:none}
+ .probelesen .papier{width:min(100%,580px);padding:10px max(14px,env(safe-area-inset-left),env(safe-area-inset-right));font:17px/1.3 Georgia}
+ .probelesen .papier :is(p,h2,blockquote,details){margin:0 0 6px}
+ .probelesen .papier h2{font:normal 1.4em/1.1 Hand,Georgia;color:var(--auburn)}
+ .probelesen .papier :is(button,summary){margin:0;font:italic 1em/1.18 Georgia;padding:5px 0;min-height:40px;color:var(--auburn)}
+ .probelesen .papier :is(blockquote,label,.probemerke){font:italic 1em/1.24 Georgia}
+ .probelesen .papier #probeText{display:block;font:italic 17px/22px Georgia;background:repeating-linear-gradient(transparent 0 21px,#ab966566 21px 22px);min-height:0;height:clamp(66px,24dvh,220px);resize:none;margin:3px 0}
+ .probelesen .blattwechsel{display:flex;align-items:center;justify-content:space-between;color:#715337}
+ .probelesen .blattwechsel button{width:48px;text-align:center;font:20px Georgia}
+ .probelesen #probeZurFeder{margin:auto}
+ #probeGegenueber summary{cursor:pointer}
+ #probeGegenueber #probeAbschluss{font-weight:bold;color:var(--ink)}
+ #probeGegenueber details[open] summary::after{content:" · zurück"}
+ #probeRat:focus{outline:none}
+ #probeOriginal>p:first-child{display:none}
+ #probeFeder:has(#probeGegenueber:not([hidden])):not(:has(details[open])) .zitat{display:block;font-style:italic;color:#715337}
+ #probeFeder .zitat{display:none}
+ #probeGegenueber details{padding:0;border:none}
+ #probeGegenueber details:not([open]){display:inline-block;margin-right:8px}
+ #probeGegenueber blockquote{padding-left:8px}
+}
+@media(max-width:360px),(max-height:420px){
+ .probelesen .papier{padding:5px max(12px,env(safe-area-inset-left),env(safe-area-inset-right));font:16px/1.2 Georgia}
+ .probelesen .papier :is(p,h2,blockquote,details){margin:0 0 3px}
+ .probelesen .papier :is(button,summary){min-height:36px;padding:4px 0}
+ .probelesen .papier #probeText{height:66px}
+}
+@media(max-height:340px){
+ .probelesen .papier{font:15px/1.16 Georgia}
+ .probelesen .papier :is(blockquote,label,.probemerke){line-height:1.16}
+ .probelesen .papier :is(button,summary){min-height:32px;padding:3px 0}
+ .probelesen .papier #probeText{height:44px;font-size:16px}
+ .probelesen #probeOriginal .blattwechsel{float:right;width:48%}
+ .probelesen #probeZurFeder{margin:0}
+ .probelesen #probeFeder label,#probeWeg h2{display:none}
+}

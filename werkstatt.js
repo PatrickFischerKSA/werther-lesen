@@ -563,44 +563,50 @@ function nachlassprobe(){
  <div class="lesepaar"><div class="kupfer" style="${attrs(0)}"><div><small>Schreibprobe · Generierte Weiterdichtung</small><h2>Was die Kinder nicht sehen</h2></div></div>
  <article class="papier" id="probenblatt">
  <div id="probeWeg">
- <h2>Charlottes Tagebuch</h2>
+ <div class="kleinblatt"><h2>Was die Kinder nicht sehen</h2>
+ <p>1803 · Du bist Charlotte. Du schneidest den Enkeln Brot und denkst an Werther. Vor 32 Jahren sah er Dich Brot für Deine Geschwister schneiden.</p>
+ <p>Öffne den Nachlass und tippe auf Blatt ${n}. Was berühren die Kinder?</p></div>
+ <div class="grossblatt"><h2>Charlottes Tagebuch</h2>
  <p>1803. Du bist Charlotte. Als Du Deinen Enkeln Brot schneidest, erinnerst Du Dich an Werther. Er sah Dich vor 32 Jahren beim Brotschneiden für Deine Geschwister.</p>
  <p>Dein erster Satz steht schon im Probeentwurf.</p><blockquote>«Heute schnitt ich den Kleinen Brot.»</blockquote>
- <p>Öffne «Wo steht das im Nachlass?» und tippe auf den Titel mit der Blattnummer. Was berühren die Kinder?</p>
+ <p>Öffne «Wo steht das im Nachlass?» und tippe auf den Titel mit der Blattnummer. Was berühren die Kinder?</p></div>
  <details class="probe herkunft"><summary>Wo steht das im Nachlass?</summary>
  <button id="probeLesen">${esc(label)} · Blatt ${n} ↗</button>
  <blockquote>${esc(blatt[pos][1])}</blockquote></details>
  </div>
  <div id="probeWahl" hidden>
  <h2 tabindex="-1">Zurück am Schreibtisch</h2>
- <p>Welches Detail findest Du tatsächlich im markierten Absatz?</p>
- <button id="probeIrrtum">Die Kinder greifen nach der goldenen Uhr.</button>
- <button id="probeRinde">Die Kinder legen ihre Hände an die Brotrinde.</button>
+ <p>Was steht im goldenen Absatz?</p>
+ <button id="probeIrrtum">Sie greifen nach der goldenen Uhr.</button>
+ <button id="probeRinde">Ihre Hände liegen an der Brotrinde.</button>
  <p id="probeAntwort" role="status"></p>
  </div>
  <div id="probeFeder" hidden>
- <p>Behalte die Hände an der Rinde bei. Erfinde, was Charlotte den Kindern sagt und was sie nur ihrem Tagebuch anvertraut.</p>
+ <p class="kleinblatt">Die Hände an der Rinde hast Du richtig erkannt. Was sagst Du den Enkeln? Was schreibst Du nur ins Tagebuch?</p>
+ <p class="grossblatt">Behalte die Hände an der Rinde bei. Erfinde, was Charlotte den Kindern sagt und was sie nur ihrem Tagebuch anvertraut.</p>
+ <p class="kleinblatt zitat">Blatt ${n} · «jedes mit seinem Händchen schon an der Rinde»</p>
  <label for="probeText">Dein Probeentwurf · 16. Juni 1803</label>
- <textarea id="probeText" maxlength="1000" rows="5">Heute schnitt ich den Kleinen Brot.</textarea>
- <button id="probeVergleich">Meinen Entwurf neben die Fundstelle legen →</button>
+ <textarea id="probeText" aria-label="Dein Probeentwurf" maxlength="1000" rows="5">Heute schnitt ich den Kleinen Brot.</textarea>
+ <button id="probeVergleich">Mit der Fundstelle vergleichen →</button>
  <div id="probeGegenueber" hidden>
- <h3 tabindex="-1">Aus dem Nachlass · Blatt ${n}</h3>
+ <div class="grossblatt"><h3 tabindex="-1">Aus dem Nachlass · Blatt ${n}</h3>
  <blockquote>${esc(blatt[pos][1])}</blockquote>
- <h3>Dein Text</h3><p class="schrift" id="probeEigen"></p>
+ <h3>Dein Text</h3><p class="schrift" id="probeEigen"></p></div>
  <p id="probeRat"></p>
- <details class="probe"><summary>Eine mögliche Fortsetzung lesen</summary>
- <blockquote>«Kaum lagen die kleinen Finger an der Kruste, da sah ich ihn wieder in der Tür. ‹Das Brot ist noch warm›, sagte ich. Ach, wie kalt mir die Hände waren!»</blockquote>
- <p>Die Finger an der Kruste stammen aus dem Nachlass. Charlottes Worte und die kalten Hände sind erfunden. So spüren wir, was sie vor den Kindern verbirgt.</p></details>
- <p>Im Spiel findest Du «Wo steht das im Nachlass?» unter der Vorgeschichte Deiner Rolle. Öffne den Titel mit der Blattnummer und kehre mit × zurück. Dein Entwurf bleibt stehen. Für A wählst Du zusätzlich einen Beleg aus Goethe, für B aus dem Stellenkommentar.</p>
+ <details class="probe"><summary>Eine Fortsetzung</summary>
+ <blockquote>«Die Finger an der Kruste – da stand er wieder in der Tür. ‹Das Brot ist warm›, sagte ich. Wie kalt mir die Hände waren!»</blockquote>
+ <p>Belegt sind die Finger an der Kruste. Erfunden ist der Gegensatz zwischen warmem Brot und kalten Händen.</p></details>
+ <details class="probe spielspur"><summary>Im Spiel</summary><p>Unter der Vorgeschichte öffnest Du «Wo steht das im Nachlass?» und dann ein Blatt. Mit × kehrst Du zum Entwurf zurück. Belege A mit Goethe, B mit dem Stellenkommentar.</p></details>
  <button id="probeAbschluss">Probe abschliessen →</button>
  </div></div>
- <p class="probemerke">Der Probeentwurf wird beim Verlassen der Übung verworfen.</p>
+ <p class="probemerke">Beim Verlassen verfällt der Probeentwurf.</p>
  </article>
  <article id="probeOriginal" class="papier" hidden>
  <p><i>Charlottes erstes Heft · Blatt ${n} · 16. Juni 1803</i></p>
- <p>Der gesuchte Absatz ist golden markiert. Achte auf die Hände der Kinder. Kehre dann mit × oben rechts zur Probe zurück.</p>
+ <p class="kleinblatt">Generierte Weiterdichtung · Wo sind die Hände?</p><p class="grossblatt">Der gesuchte Absatz ist golden markiert. Achte auf die Hände der Kinder. Kehre dann mit × oben rechts zur Probe zurück.</p>
  ${[pos-1,pos,pos+1].map(k=>`<p class="schrift ${k===pos?'marke':''}">${esc(blatt[k][1])}</p>`).join('')}
- <button id="probeZurFeder">← Zurück zum Probeentwurf</button></article>
+ <div class="kleinblatt blattwechsel"><button id="probeVor" aria-label="Voriger Absatz">←</button><span id="probeNr" aria-live="polite"></span><button id="probeNach" aria-label="Nächster Absatz">→</button></div>
+ <button id="probeZurFeder">← Zurück zur Probe</button></article>
  </div>
  <section class="probenende" hidden aria-labelledby="endeTitel">
  <h2 id="endeTitel" tabindex="-1">Wie weiter?</h2>
@@ -613,6 +619,19 @@ function nachlassprobe(){
  <p class="probemerke">Der Probeentwurf wird beim Verlassen verworfen.</p>
  </section></section>`)
  const d=$('dialog'),close=ui('close'),start=ui('probeText').value
+ const abschnitte=[...ui('probeOriginal').querySelectorAll('.schrift')]
+ function blaettern(i){
+  abschnitte.forEach((el,k)=>el.classList.toggle('aktuell',k===i))
+  ui('probeNr').textContent='Absatz '+(i+1)+' von 3'
+  ui('probeVor').disabled=i===0
+  ui('probeNach').disabled=i===2
+  ui('probeVor').onclick=()=>blaettern(i-1)
+  ui('probeNach').onclick=()=>blaettern(i+1)
+ }
+ const hilfen=[...ui('probeGegenueber').querySelectorAll('details')]
+ for(const hilfe of hilfen)hilfe.ontoggle=()=>{
+  if(hilfe.open)for(const andere of hilfen)if(andere!==hilfe)andere.open=false
+ }
  function zeige(el){
   el.focus({preventScroll:true})
   el.scrollIntoView({block:'center'})
@@ -626,12 +645,13 @@ function nachlassprobe(){
   close.setAttribute('aria-label','Schliessen')
   close.onclick=()=>d.close()
   d.oncancel=null
-  ui('probeLesen').textContent='Die Fundstelle noch einmal lesen · Blatt '+n+' ↗'
+  ui('probeLesen').textContent='Noch einmal lesen · Blatt '+n+' ↗'
   ui('probeWahl').prepend(ui('probeLesen'))
-  zeige($('#probeWahl h2'))
+  zeige(ui('probeLesen'))
  }
  ui('probeLesen').onclick=()=>{
   ui('probenblatt').hidden=true
+  blaettern(1)
   ui('probeOriginal').hidden=false
   ui('probeZurueck').textContent='← Zur Probe'
   close.setAttribute('aria-label','Zurück zur Probe')
@@ -659,20 +679,24 @@ function nachlassprobe(){
  }
  ui('probeZurFeder').onclick=zurueck
  ui('probeIrrtum').onclick=()=>{
-  ui('probeAntwort').textContent='Die Uhr ist Charlottes Geburtstagsgeschenk. Lies die markierte Stelle noch einmal. Wo liegen die kleinen Hände?'
+  ui('probeAntwort').textContent='Die Uhr gehört Charlotte. Lies noch einmal nach. Was berühren die Kinder?'
  }
  ui('probeRinde').onclick=()=>{
   ui('probeAntwort').textContent='Genau. Du hast ein Detail gefunden, das die Erinnerung auslöst.'
   ui('probeFeder').hidden=false
   zeige(ui('probeText'))
  }
- ui('probeText').oninput=()=>ui('probeGegenueber').hidden=true
+ ui('probeText').oninput=()=>{
+  ui('probeGegenueber').hidden=true
+  for(const hilfe of hilfen)hilfe.open=false
+ }
  ui('probeVergleich').onclick=()=>{
   const text=ui('probeText').value.trim()
   ui('probeEigen').textContent=text||'Dein Blatt ist noch leer.'
-  ui('probeRat').textContent=!text||text===start?'Schreibe noch einen Satz dazu. Was passiert, als die Kinder nach der Kruste greifen?':normal(text).includes(normal(blatt[pos][1]))?'Du hast den ganzen Absatz übernommen. Behalte ein Detail und formuliere mit Deinen eigenen Worten, was Charlotte verschweigt.':'Prüfe Deinen Text. Welche Worte zeigen die Hände am Brot? An welcher Stelle erfährt das Tagebuch mehr als die Kinder?'
+  ui('probeRat').textContent=!text||text===start?'Schreibe noch einen Satz dazu. Was passiert, als die Kinder nach der Kruste greifen?':normal(text).includes(normal(blatt[pos][1]))?'Du hast den Absatz übernommen. Behalte ein Detail. Was verschweigt Charlotte?':'Zeigst Du die Hände am Brot? Wo erfährt das Tagebuch mehr als die Kinder?'
   ui('probeGegenueber').hidden=false
-  zeige($('#probeGegenueber h3'))
+  ui('probeRat').tabIndex=-1
+  zeige(ui('probeRat'))
  }
  function zurWerkstatt(){
   d.close()
