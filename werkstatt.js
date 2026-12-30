@@ -593,13 +593,13 @@ function nachlassprobe(){
  <p>Die Finger an der Kruste stammen aus dem Nachlass. Charlottes Worte und die kalten Hände sind erfunden. So spüren wir, was sie vor den Kindern verbirgt.</p></details>
  <p>Im Spiel findest Du «Wo steht das im Nachlass?» unter der Vorgeschichte Deiner Rolle. Öffne den Titel mit der Blattnummer und kehre mit × zurück. Dein Entwurf bleibt stehen. Für A wählst Du zusätzlich einen Beleg aus Goethe, für B aus dem Stellenkommentar.</p>
  <div class="probenende">
- <button id="probeWeiter">${feder} Zur Quellenwerkstatt →</button>
- <p>Beginne hier oder setze die Arbeit fort, die auf diesem Gerät liegt.</p>
- <button id="probeLaden">Mit persönlichem Code laden →</button>
- <p>Du hast Deinen Spielstand mit einem Code gesichert? Gib Deinen Code ein und wähle «Spielstand abrufen». Erst Deine Bestätigung ersetzt den Stand auf diesem Gerät.</p>
+ <button id="probeWeiter" aria-describedby="weiterHinweis">${feder} Zur Quellenwerkstatt →</button>
+ <p id="weiterHinweis">Wähle das, wenn Du zum ersten Mal spielst oder Dein letzter Entwurf schon auf diesem Gerät liegt.</p>
+ <button id="probeLaden" aria-describedby="ladenHinweis">Mit persönlichem Code laden →</button>
+ <p id="ladenHinweis">Wähle das, wenn Du Deine gesicherte Abschrift brauchst, etwa nach einem Gerätewechsel. Erst wenn Du bestätigst, ersetzt sie den Stand auf diesem Gerät.</p>
  </div>
  </div></div>
- <p class="probemerke">Diese Probe wird beim Verlassen verworfen. Dein Spielstand bleibt unverändert.</p>
+ <p class="probemerke">Der Probeentwurf wird beim Verlassen der Übung verworfen.</p>
  </article>
  <article id="probeOriginal" class="papier" hidden>
  <p><i>Charlottes erstes Heft · Blatt ${n} · 16. Juni 1803</i></p>
