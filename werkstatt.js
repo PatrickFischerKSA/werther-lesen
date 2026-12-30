@@ -675,5 +675,13 @@ fetch('nachlass.json').then(res=>res.json()).then(data=>{
  for(const k of ['quellen','heft','karte','kapitel','lesen'])ui(k).disabled=false
  go(i,false)
  if(location.hash==='#nachlass')notesPage(1)
+ else if(new URLSearchParams(location.search).get('probe')==='was-die-kinder-nicht-sehen'){
+  nachlassprobe()
+  $('dialog').addEventListener('close',()=>{
+   const url=new URL(location.href)
+   url.searchParams.delete('probe')
+   history.replaceState(history.state,'',url)
+  },{once:true})
+ }
 }).catch(()=>ui('arbeit').textContent='Die Briefmappe konnte nicht geöffnet werden. Lade die Seite neu.')
 window.addEventListener('resize',()=>{if(ui('text'))measure()})
