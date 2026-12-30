@@ -19,7 +19,7 @@ function edition(){
  <div class="actions"><button id="druck" onclick="window.print()">Drucken</button><button class="primary" id="pdf">PDF speichern ↓</button></div>
  <small id="pdfStatus" role="status"></small>
  <small>Falls eine Vorschau erscheint, nutze «Teilen» und «In Dateien sichern» oder den Pfeil zum Herunterladen. Enthalten sind deine Vorrede, ausgewählte Originalstellen und freigegebene Antworten.</small>
- <hr><b>Vorschau</b><div id="preview"></div>`)
+ <hr><p><a href="teil3.html">Teil III · Briefstimmen – zur Schreibwerkstatt →</a></p><b>Vorschau</b><div id="preview"></div>`)
  for(const [id,feld] of [['buchtitel','titel'],['vorrede','preface']]){
   const input=ui(id)
   input.value=state[feld]||''
@@ -105,7 +105,7 @@ function resetDialog(){
 }
 function bestaetigen(alles){
  modal(`<b>Letzte Rückfrage</b><h2>${alles?'Spielstand auf diesem Gerät tilgen?':'Blatt '+(n+1)+' tilgen?'}</h2>
- <p>${alles?'Du tilgst alle Entwürfe, Antworten, Markierungen, Hörnotizen und deine Ausgabe samt Vorrede in diesem Browser. Online gesicherte Spielstände bleiben erhalten. Dein Spielcode wird in diesem Tab vergessen. Die Anleitung startet erneut.':'Auf diesem Blatt gehen Entwurf, Antwort, Siegel, Markierung, Druckauswahl und Hörnotizen verloren. Alle anderen Blätter bleiben erhalten.'} Das lässt sich nicht rückgängig machen.</p>
+ <p>${alles?'Du tilgst alle Entwürfe, Antworten, Markierungen, Hörnotizen und deine Ausgabe samt Vorrede sowie die Schreibversuche aus Teil III in diesem Browser. Online gesicherte Spielstände bleiben erhalten. Dein Spielcode wird in diesem Tab vergessen. Die Anleitung startet erneut.':'Auf diesem Blatt gehen Entwurf, Antwort, Siegel, Markierung, Druckauswahl und Hörnotizen verloren. Alle anderen Blätter bleiben erhalten.'} Das lässt sich nicht rückgängig machen.</p>
  ${ausgabe().briefe.length||state.preface?'<button class="pdfLink" onclick="pdfSpeichern(ausgabe())">Vorher aktuelle Ausgabe als PDF sichern ↓</button><small id="pdfStatus" role="status"></small><p class="mini">Die PDF enthält nur die gesetzte Ausgabe. Entwürfe und zurückgehaltene Briefe fehlen darin.</p>':''}
  <div class="actions"><button class="primary" onclick="$('dialog').close()">Abbrechen</button><button class="loeschen" id="entfernen">${alles?'Ja, hier alles tilgen':'Ja, dieses Blatt tilgen'}</button></div>`)
  ui('entfernen').onclick=()=>{

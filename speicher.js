@@ -29,6 +29,14 @@ const Speicher=(()=>{
  }
  function pruefen(x){
   if(!x||!briefe[x.index]||!Number.isInteger(x.index)||!x.letters||typeof x.letters!=='object'||Array.isArray(x.letters))throw Error()
+  if(x.werkstatt!=null){
+   const {chapter,leaves}=x.werkstatt
+   if(!Number.isInteger(chapter)||chapter<0||chapter>=12||!leaves||typeof leaves!=='object'||Array.isArray(leaves))throw Error()
+   for(const [nr,d] of Object.entries(leaves)){
+    if(!/^(?:[0-9]|1[01])$/.test(nr)||!Array.isArray(d.draft)||d.draft.length!==2||!d.draft.every(t=>typeof t==='string'))throw Error()
+    if(!Array.isArray(d.found)||d.found.length!==2||!d.found.every(w=>w===false||typeof w==='string')||typeof d.why!=='string'||![0,1].includes(d.pick)||![0,1].includes(d.active??0))throw Error()
+   }
+  }
   for(const [i,l] of Object.entries(x.letters)){
    if(!/^\d+$/.test(i)||!briefe[i]||!l||typeof l!=='object'||Array.isArray(l))throw Error()
    if(l.mark!=null&&(!Number.isInteger(l.mark)||!briefe[i][2][l.mark]))throw Error()
@@ -59,7 +67,7 @@ const Speicher=(()=>{
    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},sk,bytes.slice(12))
    x=JSON.parse(new TextDecoder().decode(plain));pruefen(x)
   }catch{throw Error('Dieser Spielstand liess sich nicht entschlüsseln.')}
-  modal(`<b>Spielstand laden</b><h2>Weiter bei Blatt ${x.index+1}?</h2><p>Gespeichert sind ${Object.values(x.letters).filter(a=>a.sent).length} versiegelte Antworten. Beim Laden ersetzt du den lokalen Stand mit ${done()} versiegelten Antworten und allen Entwürfen. Ungesicherte Änderungen gehen verloren.</p><div class="actions"><button onclick="Speicher.oeffnen()">Abbrechen</button><button class="primary" id="ladenJa">Lokalen Stand ersetzen</button></div>`)
+  modal(`<b>Spielstand laden</b><h2>Weiter bei Blatt ${x.index+1}?</h2><p>Gespeichert sind ${Object.values(x.letters).filter(a=>a.sent).length} versiegelte Antworten. Teil III enthält ${Object.values(x.werkstatt?.leaves||{}).filter(d=>d.seal).length} versiegelte Werkstattblätter. Beim Laden ersetzt du den lokalen Stand mit ${done()} versiegelten Antworten und allen Entwürfen, auch in Teil III. Ungesicherte Änderungen gehen verloren.</p><div class="actions"><button onclick="Speicher.oeffnen()">Abbrechen</button><button class="primary" id="ladenJa">Lokalen Stand ersetzen</button></div>`)
   ui('ladenJa').onclick=()=>{
    localStorage.setItem(key,JSON.stringify(x));verbinden({code,version:res.version})
    localStorage.setItem(tourKey,'gelesen');location.reload()
@@ -88,7 +96,7 @@ const Speicher=(()=>{
  function vorReset(gesichert=false){
   const lokal=location.protocol==='file:'
   modal(`<b>Ganzen Spielstand hier tilgen</b><h2>${gesichert?'Spielstand online gesichert':'Achtung, ungesicherte Änderungen gehen verloren!'}</h2>
-  <p>Du tilgst deine Briefe, Entwürfe, Notizen und deine Ausgabe in diesem Browser. Auch dein persönlicher Code wird hier vergessen. Deine gesicherte Abschrift bleibt erhalten.</p>
+  <p>Du tilgst deine Briefe, Entwürfe, Notizen, Ausgabe und die Werkstatt aus Teil III in diesem Browser. Auch dein persönlicher Code wird hier vergessen. Deine gesicherte Abschrift bleibt erhalten.</p>
   ${lokal?'<p>In dieser lokalen Datei ist keine Online-Sicherung möglich.</p>':gesichert?`
    <label>Dein persönlicher Spielcode<input id="meinCode" readonly></label>
    <button class="primary" id="kopie">Code kopieren</button>
@@ -115,7 +123,7 @@ const Speicher=(()=>{
  function oeffnen(info=''){
   if(location.protocol==='file:')return modal('<h2>Lokale Ausgabe</h2><p>Diese Datei speichert in deinem Browser. Die verschlüsselte Sicherung ist in der <a href="https://patrickfischerksa.github.io/werther-lesen/">Online-Version</a> verfügbar.</p>')
   modal(`<p id="syncInfo" role="status"></p><b>Briefarchiv · Spielstand</b><h2>Auf einem anderen Gerät weiterlesen</h2>
-  <p>Dein Browser speichert beim Schreiben lokal. Hier kannst du Entwürfe, Antworten, Notizen und Ausgabe verschlüsselt bei Cloudflare sichern. Nach Änderungen erneut speichern.</p>
+  <p>Dein Browser speichert beim Schreiben lokal. Hier kannst du Entwürfe, Antworten, Notizen, Ausgabe und die Werkstatt aus Teil III verschlüsselt bei Cloudflare sichern. Nach Änderungen erneut speichern.</p>
   <small>Wer den Spielcode hat, kann deine Kopie lesen, ändern oder löschen. Verlorene Codes können wir nicht wiederherstellen. Auf einem geteilten Gerät nach dem Sichern den Code vergessen und den Spielstand hier tilgen.</small>
   ${aktiv?`<label>Dein Spielcode<input id="meinCode" readonly></label>
   <div class="actions"><button id="kopie">Code kopieren</button><button class="primary" id="aktuell">Änderungen speichern</button></div>
@@ -151,3 +159,10 @@ const Speicher=(()=>{
  }
  return {oeffnen,vorReset,trennen:()=>verbinden(null)}
 })()
+
+// Beim Zurückblättern darf eine ältere Seite den anderen Spielteil nicht überschreiben.
+let standBeimVerlassen
+window.addEventListener('pagehide',()=>{standBeimVerlassen=localStorage.getItem(key)})
+window.addEventListener('pageshow',e=>{
+ if(e.persisted&&standBeimVerlassen!==localStorage.getItem(key))location.reload()
+})

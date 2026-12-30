@@ -1,7 +1,8 @@
 <!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Werthers Briefe · Wilhelms Spiel</title>
-<link rel="stylesheet" href="stil.css?v=18">
+<link rel="stylesheet" href="stil.css?v=19">
 <div id="seiten"><header><nav><button class="brand" onclick="rolle()"><svg width="35" height="38" viewBox="0 0 40 40" fill="#efbc70"><path d="M2 39Q17 16 31 8L12 28Q20 27 25 21L19 22L29 17Q35 10 37 1Q13 5 10 24Z"/></svg> Werthers Briefe</button><button onclick="anleitung()">Anleitung</button><button onclick="archiv()" id="count"></button><button onclick="edition()">Herausgabe</button><button id="cloudStand" onclick="Speicher.oeffnen()">Spielstand</button><button class="music" onclick="musik()">♫ Musik</button><button id="reset" onclick="resetDialog()" aria-haspopup="dialog">Tilgen</button></nav></header>
 <main>
+<a class="dritt" href="teil3.html">Teil III · Briefstimmen <span>Generierte Weiterdichtung und Schreibwerkstatt →</span></a>
 <section id="head"></section><section id="panels"></section>
 <div class="columns"><article><div class="line"><b id="from"></b><button onclick="document.body.classList.toggle('big')">A− / A+</button></div><div id="letter"></div><button class="primary" onclick="$('#reply').focus()">Antwort verfassen ↓</button></article>
 <aside id="desk"></aside></div>
@@ -32,7 +33,7 @@
 <div id="hinweis" role="status"></div>
 </div>
 </section>
-<script src="briefe.js"></script><script src="klang.js?v=2"></script><script src="lib/pdf-lib.min.js"></script><script src="ausgabe.js?v=7"></script><script src="eckermann.js?v=9"></script><script src="spiel.js?v=9"></script><dialog id="tour" aria-labelledby="tourTitle">
+<script src="briefe.js"></script><script src="klang.js?v=2"></script><script src="lib/pdf-lib.min.js"></script><script src="ausgabe.js?v=8"></script><script src="eckermann.js?v=9"></script><script src="spiel.js?v=9"></script><dialog id="tour" aria-labelledby="tourTitle">
  <div class="line"><select id="tourStep" aria-label="Schritt der Anleitung wählen"></select><button id="skip">Überspringen ×</button></div>
  <h2 id="tourTitle" tabindex="-1"></h2>
  <section>
@@ -226,6 +227,7 @@
   </div>
  </section>
  <section hidden>
+  <p><a href="teil3.html">Teil III · Briefstimmen</a> führt dich zu Elisabeths Familienpapieren. In dieser generierten Weiterdichtung folgst du literarischen und historischen Fährten und erprobst zwei Stimmen mit Eckermanns Hilfe.</p>
   <p>Goethe lässt einen erfundenen Herausgeber auftreten. Er tut so, als habe er echte Briefe gesammelt. Er wählt aus, ordnet und erzählt am Schluss selbst. Schon seine Vorrede bittet uns um Mitgefühl.</p>
   <p><strong>Jetzt entscheidest du.</strong> Im Spiel findest du auch Wilhelms Antworten. Was erfährt man über eure Freundschaft, wenn du kürzt?</p>
   <label>Deine Probeausgabe<select id="probeWahl"><option>Vollständig drucken</option><option>Nur den ersten Satz zeigen</option><option>Zurückhalten</option></select></label>
@@ -249,5 +251,5 @@
  </section>
  <div class="actions"><button id="zurueck">← Zurück</button><button class="primary" id="weiter">Weiter →</button></div>
 </dialog>
-<script src="speicher.js?v=4"></script><script src="lektuere.js?v=3"></script><script src="anleitung.js?v=22"></script>
+<script src="speicher.js?v=5"></script><script src="lektuere.js?v=3"></script><script src="anleitung.js?v=22"></script>
 </html>

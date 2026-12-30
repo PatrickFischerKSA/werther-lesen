@@ -1,0 +1,87 @@
+*{box-sizing:border-box}
+:root{--ink:#183531;--red:#963622;--gold:#efc98e;--paper:#fffaf0;--rule:#cdb997;--sans:system-ui,sans-serif}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 40% 0,#fff8e9,transparent 85%),#ede4d2;font:18px/1.53 Georgia,serif}
+main,nav{width:min(1140px,94%);margin:auto}
+header{background:var(--ink);color:var(--paper)}
+nav,.row,#menue,.mast,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+nav{min-height:58px}
+nav a{margin-right:auto;color:var(--gold);font:600 17px Georgia;text-decoration:none}
+button,select,input,textarea{font:600 15px/1.35 var(--sans);color:inherit;background:transparent;border:1px solid var(--rule);border-radius:3px;min-height:44px;padding:9px 13px;max-width:100%;cursor:pointer}
+button:hover,a:hover,summary:hover{color:var(--red);text-decoration:underline}
+button:disabled{opacity:.55;cursor:default}
+nav button{border:none;font-size:14px}
+nav button:hover,nav a:hover,.primary:hover{color:var(--gold)}
+.primary,[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+[aria-pressed=true]:hover{color:var(--gold)}
+.mast{justify-content:space-between;margin:30px 0 14px}
+b,.eyebrow{font:750 13px/1.4 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3,p{margin:0 0 .65em}
+h1{font:normal clamp(32px,4.2vw,54px)/1.06 Georgia;letter-spacing:-.04em;margin:7px 0}
+h2{font-size:29px;line-height:1.13;margin:8px 0 14px}
+h3{font-size:21px;line-height:1.24;margin:16px 0 8px}
+.mast p{font-style:italic;margin:0}
+#karte{border-radius:50%;width:118px;height:83px;background:var(--red);color:white;font-size:14px}
+#stand{display:block;font:20px Georgia}
+.notice,small,label,summary,footer,.mini,#syncInfo,#syncFehler{font:15px/1.45 var(--sans)}
+.notice{border-top:1px solid var(--rule);padding:10px 0}
+#band,.galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#172824;padding:6px}
+.bild{position:relative;isolation:isolate;aspect-ratio:1.25;overflow:hidden;width:100%;padding:0;border:0;border-radius:0;display:flex;align-items:end;text-align:left;color:white}
+.bild:before,.grossbild{content:"";position:absolute;inset:0;background:url(bilder/nachlass.png) var(--x) var(--y)/408% auto;z-index:-1;transition:transform .4s}
+.bild:before{inset:auto 0;top:50%;aspect-ratio:1;transform:translateY(-50%)}
+.bild:hover:before{transform:translateY(-50%) scale(1.06)}
+.bild span{width:100%;padding:45px 12px 12px;background:linear-gradient(transparent,#0f1d1bec);font:600 clamp(15px,1.7vw,21px)/1.2 Georgia;color:white}
+.bild[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-4px}
+.bild[aria-pressed=true] span{color:var(--gold)}
+.grossbild{position:relative;aspect-ratio:1;z-index:auto;width:min(100%,440px);margin:12px auto}
+#menue{margin:14px 0}
+#kapitel{flex:1;min-width:0}
+#arbeit{display:grid;grid-template-columns:1fr 1fr;gap:17px;align-items:start;outline:none}
+article,.pult,dialog{border:1px solid var(--rule);background:var(--paper);box-shadow:0 6px 18px #46341e12;padding:clamp(14px,2.3vw,29px);min-width:0;overflow-wrap:anywhere}
+.pult{border-top:4px solid var(--red)}
+blockquote,.rat,#syncInfo:not(:empty){margin:14px 0;padding:14px 17px;background:#f3e7cb;border-left:3px solid var(--red)}
+blockquote{font-style:italic}
+label,small,summary{display:block;margin:10px 0}
+label,summary{font-weight:600}
+summary{cursor:pointer;display:list-item}
+details{border-top:1px solid var(--rule);margin-top:16px}
+input,textarea{width:100%;font:18px/1.5 Georgia;background:#fffdf6;cursor:text;margin-top:6px}
+textarea{resize:vertical;min-height:166px}
+#grund{min-height:82px}
+a{color:var(--red)}
+.row>*{flex:1}
+.row{margin:10px 0}
+.row button{padding:8px}
+.haken{color:#206345}
+.rat{font:16px/1.5 var(--sans)}
+.rat:empty{display:none}
+footer{padding:18px 0 55px}
+dialog{width:min(760px,96vw);max-height:94dvh;color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#0f211fcb}
+#close{float:right;position:sticky;top:0;z-index:2;font-size:21px;background:var(--paper)}
+#inside>h2{padding-right:46px}
+dialog .actions{margin:12px 0}
+.galerie{grid-template-columns:repeat(3,1fr)}
+.galerie .bild{aspect-ratio:1}
+.galerie span{font-size:16px}
+#blatt{width:75%}
+.fund{display:block;width:100%;text-align:left;margin:6px 0}
+.marke{background:#f5e1b8;outline:4px solid #f5e1b8}
+.auswahl{border-top:1px solid var(--rule);padding:10px 0}
+.auswahl p,.schrift{white-space:pre-wrap}
+table{border-collapse:collapse;font:13px var(--sans);width:100%;table-layout:fixed}
+td{border:1px solid var(--rule);padding:3px}
+td:first-child{width:36%}
+#syncInfo:not(:empty){margin-right:45px}
+@media(max-width:800px){
+ #arbeit{grid-template-columns:1fr}
+ .mast{margin-top:16px}
+ #karte{border-radius:3px;height:auto;width:100%}
+ #stand{display:inline;font-size:16px}
+ nav{justify-content:center;gap:0}
+ nav a{width:100%;text-align:center;margin:9px 0 0}
+ nav button{padding:6px;font-size:13px}
+ #band,.galerie{grid-template-columns:repeat(2,1fr);gap:4px;padding:4px}
+ .bild span{padding:26px 6px 7px}
+ #lesen{width:100%}
+ .row button,button{font-size:14px}
+}
