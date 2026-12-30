@@ -765,6 +765,7 @@ fetch('nachlass.json').then(res=>res.json()).then(data=>{
  if(location.hash==='#nachlass')notesPage(1)
  else if(new URLSearchParams(location.search).get('probe')==='was-die-kinder-nicht-sehen'){
   nachlassprobe()
+  if(location.hash==='#drehprobe')import('./drehprobe.js').then(m=>m.start())
   $('dialog').addEventListener('close',()=>{
    const url=new URL(location.href)
    url.searchParams.delete('probe')
