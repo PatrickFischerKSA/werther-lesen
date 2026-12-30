@@ -3,7 +3,7 @@
 body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 40% 0,#fff8e9,transparent 85%),#ede4d2;font:18px/1.53 Georgia,serif}
 main,nav{width:min(1140px,94%);margin:auto}
 header{background:var(--ink);color:var(--paper)}
-nav,.row,#menue,.mast,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+nav,.row,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 nav{min-height:58px}
 nav a{margin-right:auto;color:var(--gold);font:600 17px Georgia;text-decoration:none}
 button,select,input,textarea{font:600 15px/1.35 var(--sans);color:inherit;background:transparent;border:1px solid var(--rule);border-radius:3px;min-height:44px;padding:9px 13px;max-width:100%;cursor:pointer}
@@ -13,18 +13,12 @@ nav button{border:none;font-size:14px}
 nav button:hover,nav a:hover,.primary:hover{color:var(--gold)}
 .primary,[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 [aria-pressed=true]:hover{color:var(--gold)}
-.mast{justify-content:space-between;margin:30px 0 14px}
 b,.eyebrow{font:750 13px/1.4 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--red)}
 h1,h2,h3,p{margin:0 0 .65em}
 h1{font:normal clamp(32px,4.2vw,54px)/1.06 Georgia;letter-spacing:-.04em;margin:7px 0}
 h2{font-size:29px;line-height:1.13;margin:8px 0 14px}
 h3{font-size:21px;line-height:1.24;margin:16px 0 8px}
-.mast p{font-style:italic;margin:0}
-#karte{border-radius:50%;width:118px;height:83px;background:var(--red);color:white;font-size:14px}
-#stand{display:block;font:20px Georgia}
 .notice,small,label,summary,footer,.mini,#syncInfo,#syncFehler{font:15px/1.45 var(--sans)}
-.notice{border-top:1px solid var(--rule);padding:10px 0}
-#band,.galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#172824;padding:6px}
 .bild{position:relative;isolation:isolate;aspect-ratio:1.25;overflow:hidden;width:100%;padding:0;border:0;border-radius:0;display:flex;align-items:end;text-align:left;color:white}
 .bild:before,.grossbild{content:"";position:absolute;inset:0;background:url(bilder/nachlass.png) var(--x) var(--y)/408% auto;z-index:-1;transition:transform .4s}
 .bild:before{inset:auto 0;top:50%;aspect-ratio:1;transform:translateY(-50%)}
@@ -33,11 +27,6 @@ h3{font-size:21px;line-height:1.24;margin:16px 0 8px}
 .bild[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-4px}
 .bild[aria-pressed=true] span{color:var(--gold)}
 .grossbild{position:relative;aspect-ratio:1;z-index:auto;width:min(100%,440px);margin:12px auto}
-#menue{margin:14px 0}
-#kapitel{flex:1;min-width:0}
-#arbeit{display:grid;grid-template-columns:1fr 1fr;gap:17px;align-items:start;outline:none}
-article,.pult,dialog{border:1px solid var(--rule);background:var(--paper);box-shadow:0 6px 18px #46341e12;padding:clamp(14px,2.3vw,29px);min-width:0;overflow-wrap:anywhere}
-.pult{border-top:4px solid var(--red)}
 blockquote,.rat,#syncInfo:not(:empty){margin:14px 0;padding:14px 17px;background:#f3e7cb;border-left:3px solid var(--red)}
 blockquote{font-style:italic}
 label,small,summary{display:block;margin:10px 0}
@@ -55,7 +44,7 @@ a{color:var(--red)}
 .rat{font:16px/1.5 var(--sans)}
 .rat:empty{display:none}
 footer{padding:18px 0 55px}
-dialog{width:min(760px,96vw);max-height:94dvh;color:inherit;overscroll-behavior:contain}
+dialog{background:var(--paper);border:1px solid var(--rule);padding:clamp(14px,3vw,29px);overflow-wrap:anywhere;width:min(760px,96vw);max-height:94dvh;color:inherit;overscroll-behavior:contain}
 dialog::backdrop{background:#0f211fcb}
 #close{float:right;position:sticky;top:0;z-index:2;font-size:21px;background:var(--paper)}
 #inside>h2{padding-right:46px}
@@ -73,15 +62,116 @@ td{border:1px solid var(--rule);padding:3px}
 td:first-child{width:36%}
 #syncInfo:not(:empty){margin-right:45px}
 @media(max-width:800px){
- #arbeit{grid-template-columns:1fr}
- .mast{margin-top:16px}
- #karte{border-radius:3px;height:auto;width:100%}
- #stand{display:inline;font-size:16px}
  nav{justify-content:center;gap:0}
  nav a{width:100%;text-align:center;margin:9px 0 0}
  nav button{padding:6px;font-size:13px}
- #band,.galerie{grid-template-columns:repeat(2,1fr);gap:4px;padding:4px}
  .bild span{padding:26px 6px 7px}
- #lesen{width:100%}
  .row button,button{font-size:14px}
 }
+@font-face{font-family:Hand;src:url(schriften/PinyonScript.ttf) format("truetype");font-display:swap}
+:root{--sand:#f3e4c4;--auburn:#802e1c;--ink:#202f2a;--rule:#b5a078;--paper:#faf1db}
+body{min-height:100vh;background:radial-gradient(ellipse at 45% 24%,#385349 0%,#1a3731 55%,#0b1f1e 100%);background-color:#102925}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' width='185' height='185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.64' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h185v185H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+header{background:#0c242096;border-bottom:1px solid #f8e2af33}
+main,nav{width:min(1210px,94%)}
+nav{min-height:50px}
+nav button{font:16px Georgia}
+.kopf{text-align:center;color:var(--sand);padding:19px 0 5px}
+h1{font:normal clamp(27px,3.2vw,44px)/1.08 Georgia;letter-spacing:-.03em;margin:0}
+.kopf p{font:italic 15px/1.4 Georgia;margin:5px 0 0;color:#edd9b2}
+#menue{display:flex;align-items:center;justify-content:space-between;color:#f9eacb;margin:0 auto 9px;gap:5px}
+#menue button,#kapitel,#arbeit button,#arbeit select{border:0;background:none;border-radius:0;padding:3px 0;color:inherit;font:inherit}
+#menue button,#kapitel{font:16px Georgia;min-width:0}
+#menue button:hover{color:#fff4bf}
+#stand{color:var(--gold);font-variant-numeric:tabular-nums}
+.blaettern{display:flex;gap:14px;align-items:center;min-width:0;max-width:50%}
+#kapitel{color:var(--gold);font-style:italic;text-align:center;max-width:280px}
+#kapitel option{color:var(--ink);background:var(--paper)}
+#menue #prev,#menue #next{font-size:24px;min-width:44px}
+#arbeit{position:relative;display:grid;grid-template-columns:1fr 1fr;isolation:isolate;outline:0;margin:0 0 32px;filter:drop-shadow(0 14px 17px #04131075)}
+#arbeit:before{content:"";position:absolute;inset:6px -8px -14px;border:5px solid #563222;box-shadow:0 2px 0 #291a14,0 5px 7px #0a1415aa;background:#a7804e;border-radius:21px 18px 24px 22px;z-index:-2}
+#arbeit article,.pult{--inner:clamp(28px,4.25vw,62px);position:relative;min-width:0;padding:33px var(--inner) 36px;overflow-wrap:anywhere;background-color:var(--paper);box-shadow:0 1px 0 #b49b74,0 3px 0 #e4d2ae,0 4px 0 #8f7456,0 7px 0 #e7d7ad,0 9px 0 #a18963}
+#arbeit article{border-radius:2% 7% 2% 4% / 1% 2% 1% 1%;background-image:linear-gradient(90deg,#ab833339,transparent 3%,transparent 88%,#976d3726 96%,#70492770 99.5%,#51331da3),radial-gradient(ellipse at 45% 38%,#fff9e8,transparent 79%)}
+.pult{border-radius:7% 2% 4% 2% / 2% 1% 1% 1%;background-image:linear-gradient(90deg,#55371ba6,#ac8a5380 1%,#aa854533 4%,transparent 10%,transparent 97%,#bb995744),radial-gradient(ellipse at 42% 41%,#fffbed,transparent 85%)}
+#arbeit article:after,.pult:after{content:"❧";position:absolute;bottom:4px;color:#946e39;text-align:center;left:0;right:0;font-size:21px}
+.band{position:absolute;left:7%;top:-6px;z-index:1;background:linear-gradient(90deg,#662114,#a93621 13%,#882517 93%,#50180f);width:39px;height:70px;padding:15px 0;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,50% 81%,0 100%);color:#ffe7ac;font:17px Georgia}
+#arbeit h2{font:normal clamp(30px,3.1vw,43px)/1 Georgia;letter-spacing:-.03em;text-align:center;margin:0 38px 16px}
+#arbeit #lupe{position:relative;display:block;width:100%;overflow:hidden;aspect-ratio:1.62;isolation:isolate;mask-image:radial-gradient(ellipse 68% 66%,#000 60%,#000d 76%,transparent 100%);background:#e3d0a6}
+#lupe:before{content:"";position:absolute;inset:auto 0;top:50%;aspect-ratio:1;background:url(bilder/nachlass.png) var(--x) var(--y)/408% auto;transform:translateY(-50%);transition:transform .5s}
+#lupe:hover:before{transform:translateY(-50%) scale(1.045)}
+#lupe span{position:absolute;bottom:10%;right:10%;color:white;text-shadow:0 1px 4px #111;font-size:26px}
+#arbeit #lupe:focus-visible{outline-offset:-20px}
+#arbeit .lesen{display:block;margin:auto;color:var(--auburn);font:italic 18px Georgia}
+.aufforderung{font-size:17px;margin:10px 0 7px}
+#arbeit .spur{display:flex;align-items:center;gap:14px;text-align:left;width:100%;margin:9px 0}
+.spur>span:first-child{font:italic 27px Georgia;color:var(--auburn);width:34px;text-align:center;flex-shrink:0}
+.spur b,.stimmen b{display:block;font:700 12px/1.6 var(--sans);letter-spacing:.15em}
+.spur em{font-size:18px;line-height:1.2;display:block}
+#arbeit button:hover,#arbeit a:hover{color:var(--auburn);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.stimmen{text-align:center}
+.stimmen>div{display:flex;align-items:center;justify-content:center;gap:clamp(7px,1.5vw,24px);margin:4px 0 12px}
+#arbeit .stimmen button{position:relative;font:normal clamp(24px,2.5vw,36px)/1.25 Hand,Georgia,serif;min-width:0;color:#6d6049}
+.stimmen i{color:var(--rule);font-size:15px}
+.stimmen button span{font:italic 15px Georgia}
+#arbeit .stimmen button[aria-pressed=true]{color:var(--auburn);font-weight:600}
+.stimmen button[aria-pressed=true]:after{content:"";position:absolute;left:2%;right:0;bottom:3px;height:5px;border-bottom:2px solid var(--auburn);border-radius:50%;transform:rotate(-2deg)}
+.auftrag{font:italic clamp(17px,1.46vw,20px)/1.45 Georgia;margin:16px 0 14px}
+.auftrag:first-letter{float:left;font:normal 3.1em/.8 Georgia;margin:5px 5px 0 0;color:var(--auburn)}
+.schreibe{display:flex;align-items:center;gap:9px;color:var(--auburn);font:italic 18px Georgia;margin:4px 0 0}
+#arbeit textarea{--leading:35px;display:block;background:repeating-linear-gradient(transparent 0 calc(var(--leading) - 1px),#87704454 calc(var(--leading) - 1px) var(--leading));border:0;border-radius:0;outline:0;padding:0;margin:0;resize:none;font:italic 21px/var(--leading) Georgia;color:#173b50;min-height:0;cursor:text}
+#arbeit textarea:focus{background-image:repeating-linear-gradient(transparent 0 calc(var(--leading) - 1px),#7e542388 calc(var(--leading) - 1px) var(--leading));caret-color:var(--red)}
+#arbeit textarea::placeholder{color:#82745b;opacity:1}
+#arbeit #grund{min-height:105px;resize:vertical}
+.zeile,.ratgeber{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#umfang,.technik summary,.technik small{font:14px/1.4 var(--sans);color:#64583e}
+#arbeit #vergleich{font:italic 16px Georgia;color:var(--auburn)}
+.rand{color:var(--auburn);margin:8px 0}
+#arbeit .ratgeber button{font:17px Georgia}
+#arbeit .ratgeber #ki{font-weight:bold}
+#antwort:not(:empty){font:italic 18px/1.45 Georgia;padding:7px 0 6px 17px;position:relative}
+#antwort:not(:empty):before{content:"";position:absolute;width:5px;top:6px;left:0;bottom:10px;border-left:2px solid #943c2a;border-radius:50%;transform:rotate(.45deg)}
+#antwort p,#antwort h3{margin-bottom:6px}
+.technik{margin:0;border:0}
+.technik summary{margin:0;padding:5px 0}
+#schluss{margin:16px 0 0;padding-top:9px;border-top:1px solid var(--rule)}
+#schluss>summary{display:flex;align-items:center;gap:14px;cursor:pointer;font:italic 20px Georgia;margin:2px 0 8px}
+#schluss summary::-webkit-details-marker{display:none}
+#schluss[open]>summary{color:var(--red)}
+#arbeit #wahl,#arbeit #siegel,#urteil button{color:var(--auburn);font:bold 18px Georgia}
+.wachs{display:grid;place-items:center;width:50px;height:49px;flex:none;border-radius:52% 44% 49% 45%;background:radial-gradient(circle,#9c291b 49%,#e4865b 51%,#631a0b 55%,#ae3420 60%,#74170c 72%);font:30px Hand;color:#f5ae75;box-shadow:1px 3px 3px #36180e66,inset 1px 1px 1px #ffb284;text-shadow:0 1px #4e1b10;transform:rotate(-12deg)}
+#schluss[open] .wachs{transform:rotate(4deg)}
+.wechsel{display:none}
+footer{color:var(--sand);text-align:center;font:italic 15px/1.5 Georgia}
+#sicherung{display:block}
+.galerie{display:grid;gap:5px}
+.galerie button{min-width:0}
+dialog button{border:none;color:var(--auburn)}
+dialog .primary{color:var(--paper)}
+dialog button.fund{border-bottom:1px solid var(--rule);border-radius:0}
+dialog blockquote,dialog .rat{background:transparent}
+@media(max-width:840px){
+ nav button{font-size:14px}
+ #arbeit{grid-template-columns:1fr}
+ #arbeit article,.pult{padding:25px 7% 30px;border-radius:4px;box-shadow:0 2px 0 #b49b74,0 4px 0 #e4d2ae;background-image:linear-gradient(90deg,#bc94523b,transparent 7%,transparent 96%,#bb995744)}
+ #arbeit article{margin-bottom:7px}
+ .wechsel{display:block;font:italic 17px Georgia;padding:12px 0;text-align:center}
+ #menue{flex-wrap:wrap;gap:0}
+ .blaettern{max-width:100%;width:100%;justify-content:space-between;order:3}
+ #menue button{font-size:14px}
+ #kapitel{max-width:68%}
+ .kopf{padding-top:14px}
+ #arbeit .stimmen button{font-size:clamp(26px,7vw,33px)}
+ #arbeit .ratgeber button{font-size:16px}
+ .zeile,.ratgeber{justify-content:space-around}
+ #arbeit textarea{font-size:19px;--leading:32px}
+ #arbeit #lupe{max-width:470px;margin:auto}
+ #arbeit h2{margin:0 32px 18px 45px}
+ .band{left:5%}
+ #arbeit:before{inset:2px -4px -10px}
+ .galerie{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .handschrift{animation:eintrag .4s ease-out}
+ @keyframes eintrag{from{opacity:.35;transform:translateY(6px)}}
+}
+@media(max-width:840px){nav button{padding:5px;font-size:14px}.kopf p,h1{text-wrap:balance}}

@@ -2,20 +2,18 @@
 <html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Briefstimmen · Aus dem Nachlasse der Hofrätin S.</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2235%22%20height%3D%2238%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22%23963622%22%3E%3Cpath%20d%3D%22M2%2039Q17%2016%2031%208L12%2028Q20%2027%2025%2021L19%2022L29%2017Q35%2010%2037%201Q13%205%2010%2024Z%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="werkstatt.css">
+<link rel="stylesheet" href="werkstatt.css?v=3">
 <header><nav><a href="./">← Werthers Briefe</a><button id="hilfe">Spielanleitung</button><button id="quellen" disabled>Register &amp; Quellen</button><button onclick="Speicher.oeffnen()">Spielstand</button><button id="heft" disabled>Mein Heft</button></nav></header>
 <main>
-<div class="mast"><div><b>Dritter Teil &nbsp; ✦ &nbsp; Generierte Weiterdichtung</b>
-<h1>Aus dem Nachlasse der Hofrätin S.</h1>
-<p>Briefe und Tagebuchblätter, mit Anmerkungen ihrer Tochter</p></div>
-<button id="karte" disabled>Alle Kapitel <span id="stand">Lädt …</span></button></div>
-<div class="notice">Die Familienpapiere sind erfunden. Text und Bilder sind KI-generiert. Dieser dritte Teil stammt nicht von Goethe.</div>
-<div id="band" aria-label="Bilderfolge der Kapitel"></div>
-<div id="menue"><button id="prev" disabled aria-label="Voriges Kapitel">←</button><select aria-label="Kapitel" id="kapitel" disabled></select><button id="next" disabled aria-label="Nächstes Kapitel">→</button><button id="lesen" disabled>Alle 37 Blätter lesen ↗</button></div>
+<div class="kopf"><h1>Aus dem Nachlasse der Hofrätin S.</h1>
+<p>Teil III &nbsp; · &nbsp; Generierte Weiterdichtung &nbsp; · &nbsp; kein Text Goethes</p></div>
+<div id="menue"><button id="karte" disabled>☷ &nbsp; Alle Kapitel &nbsp; <span id="stand">…</span></button>
+<div class="blaettern"><button id="prev" disabled aria-label="Voriges Kapitel">←</button><select aria-label="Kapitel" id="kapitel" disabled></select><button id="next" disabled aria-label="Nächstes Kapitel">→</button></div>
+<button id="lesen" disabled>Die 37 Blätter lesen ↗</button></div>
 <section id="arbeit" tabindex="-1"></section>
-<footer id="sicherung" role="status"></footer>
+<footer><span id="sicherung" role="status"></span>Erfundene Familienpapiere · Text und Bilder der Weiterdichtung sind KI-generiert.</footer>
 </main>
 <dialog><button id="close" aria-label="Schliessen" onclick="this.parentElement.close()">×</button><div id="inside"></div></dialog>
 <script src="briefe.js"></script><script src="lib/pdf-lib.min.js"></script><script src="ausgabe.js?v=8"></script>
-<script src="speicher.js?v=5"></script><script src="werkstatt.js?v=2"></script>
+<script src="speicher.js?v=5"></script><script src="werkstatt.js?v=3"></script>
 </html>

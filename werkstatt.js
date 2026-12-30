@@ -21,6 +21,12 @@ const quests=[
  [31,'März','Eine Menge am Wehr unter einer Fahne.',[32,4],[31,2],'Elisabeth schreibt im März 1848 an Johann. Verbinde den Puls am Krankenbett mit den Stimmen vor dem Haus. Wem hilft das Öffnen des Wehrs?','Schreibe die zweite Abschrift für eine Familie an der Mühle. Ändere eine Pause und zeige, wer den Preis zu zahlen hätte.'],
  [34,'Soll und Haben','Elisabeth ordnet Briefe neben einem Teller Kirschen.',[37,6],[37,2],'Elisabeth begründet, warum der Zettel mit den Kirschen obenauf liegen soll. Was wird dabei aus dem Ersatzland der Familie Kern?','Johann legt ein anderes Blatt zuoberst. Erzähle, wie dieselben Kirschen nun anders schmecken.']
 ]
+const haende=[
+ ['Charlotte','Elisabeth'],['Der Schreiber','Die Zeugin'],['Der Bote','Das Kind'],['Charlotte','Elisabeth'],
+ ['An Goethe','Für mich'],['Das Kind','Der Prokurator'],['Am Webstuhl','Charlotte'],['Charlotte','Albert'],
+ ['Die Witwe','Die Erben'],['Elisabeth','Der Kaufmann'],['An Johann','An die Müller'],['Elisabeth','Johann']
+]
+const feder=`<svg viewBox="0 0 55 60" width="34" height="37" fill="currentColor" aria-hidden="true"><path d="M3 58Q12 33 49 3 34 18 18 38L30 32 24 33Q45 29 51 1 31 5 22 16L19 24 19 19Q11 28 11 39L8 45Z"/><path d="M2 56Q20 52 32 54T53 52Q43 57 31 56T2 58"/></svg>`
 const fragen=[
  ['Im Vorsaal waren es Geschwister, hier sind es Enkel. Welche Bewegung am Brot lässt die Jahre verschwinden?','Wer erscheint in der Rechnung bloss als Ausgabe? Gib diesem Menschen für einen Augenblick das Wort.'],
  ['Heinrich verliert seine Stelle. Wonach klingt die Bitte deines Schreibers, wenn man ihm eine andere Ursache unterstellt?','Wer hat die Verwundeten selbst gesehen? Lass die Zahl der Betten etwas anderes sagen als den Schlachtbericht.'],
@@ -63,7 +69,6 @@ function gallery(){
 }
 function progress(){
  ui('stand').textContent=sealed()+' / 12'
- ui('band').innerHTML=Array.from({length:4},(_,k)=>card(4*Math.floor(i/4)+k)).join('')
  ui('kapitel').innerHTML=quests.map((q,k)=>`<option value="${k}">${book.leaves[k]?.seal?'✓ ':''}${cap[k]} · ${q[1]}</option>`).join('')
  ui('kapitel').value=i
  ui('prev').disabled=i===0
@@ -94,39 +99,46 @@ function work(){
  serial++
  progress()
  const q=quests[i]
- ui('arbeit').innerHTML=`<article><b>01 · Den Fährten folgen</b><h2>${q[1]}</h2>
- <button id="lupe">Bild vergrössern ↗</button>
- <p class="mini">${q[2]} Was zeigt das Bild, was verschweigt es?</p>
+ const hands=haende[i]
+ ui('arbeit').innerHTML=`<article>
+ <span class="band" aria-hidden="true">${cap[i]}</span>
+ <h2>${q[1]}</h2>
+ <button id="lupe" aria-label="Bild vergrössern · ${q[2]}" style="${attrs(i)}"><span aria-hidden="true">⤢</span></button>
+ <button class="lesen" data-read="${q[0]}">Im Nachlass lesen · Blatt ${q[0]} →</button>
+ <p class="aufforderung">Öffne beide Fährten. Welches Wort nimmst du aus jeder mit?</p>
  ${[0,1].map(k=>{
  const c=clue(k)
- return `<button class="fund" data-clue="${k}">${record.found[k]?'✓ ':''}${c.note[0]} · Blatt ${c.n} ↗<br>${esc(c.note[1])}</button>
- ${record.found[k]?`<details><summary>Deine Spur · ${esc(record.found[k])}</summary><p>${esc(c.note[2])}</p></details>`:''}`
+ return `<button class="spur" data-clue="${k}"><span>${k?'Ⅱ':'Ⅰ'}</span><span><b>${c.note[0]} · Blatt ${c.n}</b><em>${record.found[k]?'✓ '+esc(record.found[k]):'«'+esc(c.note[1])+'»'} ↗</em></span></button>`
  }).join('')}
- <small>Öffne beide Fährten und wähle je ein Wort. Lass beide Spuren wiederkehren. Wenn du sie umschreibst, nenne die gewählten Wörter in der Begründung.</small>
- <button data-read="${q[0]}">Kapitel lesen · Blatt ${q[0]} →</button>
- <h3>Die Gegenprobe</h3><p>${q[trial?5:6]}</p>
- <button id="vergleich">Beide Fassungen vergleichen</button></article>
- <div class="pult"><b>02 · Zwei Hände, ein Geschehen</b>
- <div class="row">${[0,1].map(k=>`<button data-trial="${k}" aria-pressed="${k===trial}">Fassung ${'AB'[k]} · ${count(record.draft[k])} Wörter</button>`).join('')}</div>
- <p>${q[5+trial]}</p><label for="text">Deine Fassung ${'AB'[trial]} · mindestens 25 Wörter</label>
- <textarea id="text" maxlength="1800" rows="7" placeholder="Setze die Feder an …"></textarea>
- <small id="umfang"></small>
- <div class="row"><button id="hilfeRat">Einen Hinweis erbitten</button><button class="primary" id="ki">Eckermanns KI fragen</button></div>
- <small>Beim ersten Mal rund 145 MB. Die KI vergleicht Bedeutungen im Browser. Deine Texte bleiben bei der Prüfung auf dem Gerät. Sie kann sich irren.</small>
- <div id="antwort" class="rat" role="status"></div>
- <details id="schluss" ${record.seal?'open':''}><summary>03 · Für den Druck entscheiden ${record.seal?'✓':''}</summary>
- <label>Welche Fassung soll ins Heft? <select id="wahl"><option>Fassung A</option><option>Fassung B</option></select></label>
+ <a class="wechsel" href="#pult">Zur Feder ↓</a>
+ </article>
+ <div class="pult" id="pult">
+ <div class="stimmen"><b>Wer führt die Feder?</b>
+ <div>${hands.map((name,k)=>`<button data-trial="${k}" aria-pressed="${k===trial}"><span>${'AB'[k]}</span> ${name}</button>`).join('<i aria-hidden="true">⁂</i>')}</div></div>
+ <div class="handschrift">
+ <p class="auftrag">${q[5+trial]}</p>
+ <label for="text" class="schreibe">${feder} <span>Fassung ${"AB"[trial]} · ${hands[trial]}</span></label>
+ <textarea id="text" aria-label="Fassung ${'AB'[trial]} · ${hands[trial]}" maxlength="1800" rows="5" spellcheck="true" placeholder="Setze die Feder an …"></textarea>
+ <div class="zeile"><small id="umfang"></small><button id="vergleich">Fassungen vergleichen ↗</button></div>
+ </div>
+ <div class="rand"><div class="ratgeber"><button id="hilfeRat">Einen Hinweis erbitten</button><button id="ki">Eckermanns KI fragen ↗</button></div>
+ <div id="antwort" role="status"></div>
+ <details class="technik"><summary>Wie liest Eckermann mit?</summary><small>Beim ersten Mal rund 145 MB. Die KI vergleicht Bedeutungen im Browser. Deine Texte bleiben bei der Prüfung auf dem Gerät. Sie kann sich irren.</small></details></div>
+ <details id="schluss" ${record.seal?'open':''}><summary><span class="wachs" aria-hidden="true">S</span><span id="drucktitel">Für den Druck entscheiden ${record.seal?'✓':''}</span></summary>
+ <p>Schreibe beide Stimmen mit je mindestens 25 Wörtern. Verwende die zwei Fundwörter in deinen Fassungen oder greife sie in deiner Begründung auf.</p>
+ <label>Ins Heft kommt <select id="wahl"><option>A · ${hands[0]}</option><option>B · ${hands[1]}</option></select></label>
  <label>Welches Wort verändert den Blick? Was lässt deine andere Fassung vermissen? Begründe mit mindestens zehn Wörtern.<textarea id="grund" maxlength="700"></textarea></label>
- <button class="primary" id="siegel">Blatt versiegeln</button><p role="status" id="urteil"></p></details>
+ <button id="siegel">Blatt versiegeln</button><p role="status" id="urteil"></p></details>
+ <a class="wechsel" href="#menue">↑ Zurück zu den Fährten</a>
  </div>`
- ui('lupe').onclick=()=>modal(`<b>Freie Bilddeutung · ${q[1]}</b><div class="grossbild" role="img" aria-label="${q[2]}" style="${attrs(i)}"></div><button data-read="${q[0]}">Zum Kapitel</button>`)
+ ui('lupe').onclick=()=>modal(`<b>Freie Bilddeutung · ${q[1]}</b><p>${q[2]} Was zeigt das Bild, was verschweigt es?</p><div class="grossbild" role="img" aria-label="${q[2]}" style="${attrs(i)}"></div><button data-read="${q[0]}">Zum Kapitel</button>`)
  ui('text').value=record.draft[trial]
  ui('grund').value=record.why
  ui('wahl').selectedIndex=record.pick
  function changed(){
   const had=record.seal
   record.seal=false
-  if(had){progress();ui('schluss').querySelector('summary').textContent='03 · Für den Druck entscheiden'}
+  if(had){progress();ui('drucktitel').textContent='Für den Druck entscheiden'}
   ui('urteil').textContent=''
   save()
  }
@@ -146,8 +158,10 @@ function work(){
 }
 function measure(){
  const n=count(record.draft[trial])
- ui('umfang').textContent=n+' Wörter · '+(record.found.map(x=>x||'…').join(' / '))
- $('[data-trial="'+trial+'"]').textContent='Fassung '+'AB'[trial]+' · '+n+' Wörter'
+ ui('umfang').textContent=n<25?n+' von 25 Wörtern':n+' Wörter ✓'
+ const el=ui('text')
+ el.style.height='auto'
+ el.style.height=el.scrollHeight+'px'
 }
 function normal(t){return words(t.toLowerCase().replaceAll('ß','ss')).join(' ')}
 function hint(){
@@ -156,6 +170,7 @@ function hint(){
  return fragen[i][trial]+' Stell dir «'+record.found[0]+'» neben «'+record.found[1]+'» vor. Wer würde das eine Wort aussprechen und das andere lieber verschweigen? Versuche es mit direkter Rede.'
 }
 function success(){
+ ui('drucktitel').textContent='Für den Druck entschieden ✓'
  ui('urteil').innerHTML=sealed()===12?'Alle zwölf Blätter sind versiegelt. <button onclick="heft()">Dein Heft öffnen</button>':'Versiegelt. <button data-go="'+quests.findIndex((_,j)=>!book.leaves[j]?.seal)+'">Zum nächsten offenen Blatt →</button>'
 }
 function seal(){
@@ -172,7 +187,7 @@ function seal(){
  record.seal=true;save();progress();success()
 }
 function compare(){
- modal('<b>Vor dem Druck</b><h2>Wie wechselt die Stimme?</h2>'+record.draft.map((t,k)=>`<h3>Fassung ${'AB'[k]}</h3><p class="schrift">${esc(t)||'Noch unbeschrieben.'}</p><small>${rhythm(t)}</small><button data-trial="${k}">Hier weiterfeilen</button>`).join('')+'<p>Wessen Interesse tritt in der zweiten Fassung hervor? Was wird aus der ersten verdrängt?</p>')
+ modal('<b>Vor dem Druck</b><h2>Wie wechselt die Stimme?</h2>'+record.draft.map((t,k)=>`<h3>Fassung ${'AB'[k]} · ${haende[i][k]}</h3><p class="schrift">${esc(t)||'Noch unbeschrieben.'}</p><small>${rhythm(t)}</small><button data-trial="${k}">Hier weiterfeilen</button>`).join('')+'<p>Wessen Interesse tritt in der zweiten Fassung hervor? Was wird aus der ersten verdrängt?</p>')
 }
 function rhythm(t){
  const n=count(t),s=t.split(/[.!?…]+/).filter(x=>count(x)).length
@@ -295,21 +310,21 @@ function go(j,focus=true){
  i=book.chapter=j
  record=entry();trial=record.active||0;reading=j===0?1:quests[j][0]
  work()
- if(focus){save();ui('band').scrollIntoView({block:'start'})}
+ if(focus){save();ui('menue').scrollIntoView({block:'start'})}
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('button')
  if(!el)return
  const {go:chapter,trial:k,clue:c,read:n,pos}=el.dataset
  if(chapter!=null)go(+chapter)
- if(k!=null){$('dialog').close();trial=record.active=+k;save();work();ui('text').focus()}
+ if(k!=null){$('dialog').close();trial=record.active=+k;save();work();ui('text').focus({preventScroll:true});ui('pult').scrollIntoView({block:'nearest'})}
  if(c!=null)showClue(+c)
  if(n!=null)notesPage(+n,pos==null?null:+pos,el.dataset.path)
 })
 ui('hilfe').onclick=()=>modal(`<h2>Willkommen im Nachlass</h2>
 <p>1855 ordnet Elisabeth die Papiere ihrer Mutter Charlotte. Was darf sie über die Familie verraten? Du probierst in zwölf Kapiteln aus, wie sich ein Ereignis mit der erzählenden Stimme verändert.</p>
-<ol><li>Wähle ein Bild. Öffne unter «Literatur» und «Geschichte» je eine Fundstelle und nimm ein Wort mit.</li>
-<li>Schreibe A und B mit je mindestens 25 Wörtern. Beispiel zur Uhr – wer sieht im Brot die Hände der Enkel, wer rechnet aus, was das Brot kostet?</li>
+<ol><li>Wähle unter «Alle Kapitel» ein Bild. Öffne unter «Literatur» und «Geschichte» je eine Fundstelle und nimm ein Wort mit.</li>
+<li>Wechsle unter «Wer führt die Feder?» zwischen den beiden Stimmen. Schreibe A und B mit je mindestens 25 Wörtern. Beispiel zur Uhr – wer sieht im Brot die Hände der Enkel, wer rechnet aus, was das Brot kostet?</li>
 <li>Frag Eckermann, welcher deiner Sätze an die Fundstellen erinnert. Die KI wählt Sätze nach Bedeutungsnähe aus. Sie entscheidet nicht über das Siegel.</li>
 <li>Vergleiche die Stimmen, wähle eine Fassung und begründe deine Wahl an einem Wort. Versiegle das Blatt. Unter «Mein Heft» kannst du deine Auswahl als PDF speichern.</li></ol>
 <p>Im Register stehen dir drei Wege offen. Verfolge etwa den Streit am Wehr, bevor du als Zeugin schreibst.</p><p>Die Werkstatt gehört zum Spielstand. Wähle vor jedem Gerätewechsel «Änderungen speichern» und warte auf «Gespeichert». Lade auf dem anderen Gerät mit demselben Code die neueste Abschrift. Das Laden ersetzt auch die anderen Teile des Spiels.</p>
@@ -326,3 +341,4 @@ fetch('nachlass.json').then(res=>res.json()).then(data=>{
  for(const k of ['quellen','heft','karte','kapitel','lesen'])ui(k).disabled=false
  go(i,false)
 }).catch(()=>ui('arbeit').textContent='Die Briefmappe konnte nicht geöffnet werden. Lade die Seite neu.')
+window.addEventListener('resize',()=>{if(ui('text'))measure()})
