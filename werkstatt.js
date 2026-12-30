@@ -592,12 +592,7 @@ function nachlassprobe(){
  <blockquote>«Kaum lagen die kleinen Finger an der Kruste, da sah ich ihn wieder in der Tür. ‹Das Brot ist noch warm›, sagte ich. Ach, wie kalt mir die Hände waren!»</blockquote>
  <p>Die Finger an der Kruste stammen aus dem Nachlass. Charlottes Worte und die kalten Hände sind erfunden. So spüren wir, was sie vor den Kindern verbirgt.</p></details>
  <p>Im Spiel findest Du «Wo steht das im Nachlass?» unter der Vorgeschichte Deiner Rolle. Öffne den Titel mit der Blattnummer und kehre mit × zurück. Dein Entwurf bleibt stehen. Für A wählst Du zusätzlich einen Beleg aus Goethe, für B aus dem Stellenkommentar.</p>
- <div class="probenende">
- <button id="probeWeiter" aria-describedby="weiterHinweis">${feder} Zur Quellenwerkstatt →</button>
- <p id="weiterHinweis">Wähle das, wenn Du zum ersten Mal spielst oder Dein letzter Entwurf schon auf diesem Gerät liegt.</p>
- <button id="probeLaden" aria-describedby="ladenHinweis">Mit persönlichem Code laden →</button>
- <p id="ladenHinweis">Wähle das, wenn Du Deine gesicherte Abschrift brauchst, etwa nach einem Gerätewechsel. Erst wenn Du bestätigst, ersetzt sie den Stand auf diesem Gerät.</p>
- </div>
+ <button id="probeAbschluss">Probe abschliessen →</button>
  </div></div>
  <p class="probemerke">Der Probeentwurf wird beim Verlassen der Übung verworfen.</p>
  </article>
@@ -606,7 +601,17 @@ function nachlassprobe(){
  <p>Der gesuchte Absatz ist golden markiert. Achte auf die Hände der Kinder. Kehre dann mit × oben rechts zur Probe zurück.</p>
  ${[pos-1,pos,pos+1].map(k=>`<p class="schrift ${k===pos?'marke':''}">${esc(blatt[k][1])}</p>`).join('')}
  <button id="probeZurFeder">← Zurück zum Probeentwurf</button></article>
- </div></section>`)
+ </div>
+ <section class="probenende" hidden aria-labelledby="endeTitel">
+ <h2 id="endeTitel" tabindex="-1">Wie weiter?</h2>
+ <div class="endwege">
+ <div><button id="probeWeiter" aria-describedby="weiterHinweis">Zur Quellenwerkstatt →</button>
+ <p id="weiterHinweis">Hier beginnen oder auf diesem Gerät weiterschreiben.</p></div>
+ <div><button id="probeLaden" aria-describedby="ladenHinweis">Mit persönlichem Code laden →</button>
+ <p id="ladenHinweis">Nach einem Gerätewechsel die Abschrift laden. Erst Deine Bestätigung ersetzt den lokalen Stand.</p></div>
+ </div>
+ <p class="probemerke">Der Probeentwurf wird beim Verlassen verworfen.</p>
+ </section></section>`)
  const d=$('dialog'),close=ui('close'),start=ui('probeText').value
  function zeige(el){
   el.focus({preventScroll:true})
@@ -635,7 +640,23 @@ function nachlassprobe(){
   $('.probelesen .marke').scrollIntoView({block:'center'})
   close.focus({preventScroll:true})
  }
- ui('probeZurueck').onclick=()=>ui('probeOriginal').hidden?ui('hilfe').click():zurueck()
+ const ende=$('.probenende'),seiten=$('.probelesen .lesepaar')
+ ui('probeAbschluss').onclick=()=>{
+  seiten.hidden=true
+  ende.hidden=false
+  ui('probeZurueck').textContent='← Zum Vergleich'
+  ui('endeTitel').focus({preventScroll:true})
+  d.scrollTop=0
+ }
+ ui('probeZurueck').onclick=()=>{
+  if(!ende.hidden){
+   ende.hidden=true
+   seiten.hidden=false
+   ui('probeZurueck').textContent='← Spielanleitung'
+   zeige(ui('probeAbschluss'))
+  }else if(ui('probeOriginal').hidden)ui('hilfe').click()
+  else zurueck()
+ }
  ui('probeZurFeder').onclick=zurueck
  ui('probeIrrtum').onclick=()=>{
   ui('probeAntwort').textContent='Die Uhr ist Charlottes Geburtstagsgeschenk. Lies die markierte Stelle noch einmal. Wo liegen die kleinen Hände?'
