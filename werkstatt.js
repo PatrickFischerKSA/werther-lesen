@@ -592,7 +592,12 @@ function nachlassprobe(){
  <blockquote>«Kaum lagen die kleinen Finger an der Kruste, da sah ich ihn wieder in der Tür. ‹Das Brot ist noch warm›, sagte ich. Ach, wie kalt mir die Hände waren!»</blockquote>
  <p>Die Finger an der Kruste stammen aus dem Nachlass. Charlottes Worte und die kalten Hände sind erfunden. So spüren wir, was sie vor den Kindern verbirgt.</p></details>
  <p>Im Spiel findest Du «Wo steht das im Nachlass?» unter der Vorgeschichte Deiner Rolle. Öffne den Titel mit der Blattnummer und kehre mit × zurück. Dein Entwurf bleibt stehen. Für A wählst Du zusätzlich einen Beleg aus Goethe, für B aus dem Stellenkommentar.</p>
- <button id="probeWeiter">An meinem Entwurf im Spiel weiterschreiben →</button>
+ <div class="probenende">
+ <button id="probeWeiter">${feder} Zur Quellenwerkstatt →</button>
+ <p>Beginne hier oder setze die Arbeit fort, die auf diesem Gerät liegt.</p>
+ <button id="probeLaden">Mit persönlichem Code laden →</button>
+ <p>Du hast Deinen Spielstand mit einem Code gesichert? Gib Deinen Code ein und wähle «Spielstand abrufen». Erst Deine Bestätigung ersetzt den Stand auf diesem Gerät.</p>
+ </div>
  </div></div>
  <p class="probemerke">Diese Probe wird beim Verlassen verworfen. Dein Spielstand bleibt unverändert.</p>
  </article>
@@ -648,7 +653,18 @@ function nachlassprobe(){
   ui('probeGegenueber').hidden=false
   zeige($('#probeGegenueber h3'))
  }
- ui('probeWeiter').onclick=()=>{d.close();ui('text').focus()}
+ function zurWerkstatt(){
+  d.close()
+  ui('menue').scrollIntoView({block:'start'})
+  ui('arbeit').focus({preventScroll:true})
+ }
+ ui('probeWeiter').onclick=zurWerkstatt
+ ui('probeLaden').onclick=()=>{
+  zurWerkstatt()
+  Speicher.oeffnen()
+  const feld=ui('eingabe')
+  if(feld){feld.focus({preventScroll:true});feld.scrollIntoView({block:'center'})}
+ }
 }
 ui('hilfe').onclick=()=>modal(`<h2>Willkommen im Nachlass</h2>
 <p>1855 ordnet Elisabeth die Papiere ihrer Mutter Charlotte. Was darf sie über die Familie verraten? Du probierst in zwölf Kapiteln aus, wie sich ein Ereignis mit der erzählenden Stimme verändert.</p>
