@@ -122,34 +122,74 @@ function stimmenprobe(k){
 function vorbilder(){
  modal('<h2>Wie klingt ein abwesendes Du?</h2><p>Aus dem Stellenkommentar · S. 44–47</p>'+[[5,4],[7,4],[7,8],[7,10],[8,9]].map(([a,b])=>'<p>'+esc(appendix[a][b][1])+'</p>').join('')+'<h3>Zum Vergleich lesen</h3>'+[appendix[6][10],...appendix[8].slice(10)].map(sourceLink).join(''))
 }
-function showClue(k){
- const {n,note:[type,label,comment,at],excerpt}=clue(k)
+function showClue(k,origin=document.activeElement){
+ ui('zuruecklegen')?.click()
+ const {n,note:[,,comment,at],excerpt}=clue(k)
  const [title,t]=zeuge(i,k),parts=saetze(t)
- modal(`<b>${k?'B · Überlieferung und Erfindung':'A · Literarisches Vorbild'}</b><h2>${title}</h2>
- <p>${stimmen[i][3+k]}</p>
- <p class="anweisung">Berühre die Stelle, die Du in Deiner Fassung verwandeln willst.</p>
- <div class="auszug">${parts.map((s,j)=>`<button data-stelle="${j}" aria-pressed="${record.beleg[k]===s}">${esc(s)}</button>`).join(' ')}</div>
- <h3>Daneben im erfundenen Nachlass · Blatt ${n}</h3><blockquote>${esc(excerpt)}</blockquote>
- <button data-read="${n}" data-pos="${at}">Im Zusammenhang lesen ↗</button>
- ${k?'<p>Der Kommentar deutet die erfundene Szene. Was wäre auch ausserhalb der Familienpapiere belegbar? Unterscheide in Deiner Randnotiz Befund und Vermutung.</p>':'<h3>Stellenkommentar</h3><p>'+esc(comment)+'</p>'}
- <details><summary>Originale und Vergleichstexte öffnen</summary>${[appendix[1][stimmen[i][0][0]<40?4:6],...stimmen[i][1].map(([a,b])=>appendix[a][b])].map(sourceLink).join('')}</details>
- <button class="primary" id="nehmen" disabled>Als Beleg für ${'AB'[k]} mitnehmen</button>`)
+ const oldY=scrollY
+ const page=ui('einlage'),chapter=ui('kapitelblick')
+ const [,,date,para]=title.split(' · ')
+ chapter.hidden=true
+ page.hidden=false
+ page.innerHTML=`<span class="band" aria-hidden="true">${'AB'[k]}</span>
+ <button class="rueck" id="zuruecklegen">← ${esc(quests[i][1])}</button>
+ <div class="kupferkopf"><div class="vignette" aria-hidden="true" style="${attrs(i)}"></div>
+ <div><small>${k?'Stellenkommentar':'Goethe · Werther'}</small>
+ <h2>${k?'Blatt '+n:esc(date)}</h2>
+ <i>${k?esc(date):esc(para)}</i></div></div>
+ <p class="anweisung">Tippe auf eine Stelle, um sie anzustreichen.</p>
+ <div class="auszug" role="group" aria-label="${esc(title)}">${parts.map((s,j)=>`<button data-stelle="${j}" aria-pressed="${record.beleg[k]===s}"><span>${esc(s)}</span></button>`).join('')}</div>
+ <button id="nehmen" disabled>${feder}<span>Als Beleg für ${'AB'[k]} mitnehmen</span></button>
+ <div class="florett" aria-hidden="true">❦</div>
+ <div class="gegenblatt"><small>Aus dem Nachlass · Blatt ${n}</small>
+ <blockquote>${esc(excerpt)}</blockquote>
+ <button data-read="${n}" data-pos="${at}">Im Zusammenhang lesen ↗</button></div>
+ <p class="frage">${stimmen[i][3+k]}</p>
+ <details class="probe"><summary>${k?'Was ist überliefert?':'Stellenkommentar'}</summary><p>${k?'Der Kommentar deutet die erfundene Szene. Was wäre auch ausserhalb der Familienpapiere belegbar? Unterscheide in Deiner Randnotiz Befund und Vermutung.':esc(comment)}</p></details>
+ <details class="probe"><summary>Originale und Vergleichstexte</summary>${[appendix[1][stimmen[i][0][0]<40?4:6],...stimmen[i][1].map(([a,b])=>appendix[a][b])].map(sourceLink).join('')}</details>`
  let choice=record.beleg[k]
  const take=ui('nehmen')
  take.disabled=!parts.includes(choice)
- for(const el of document.querySelectorAll('[data-stelle]'))el.onclick=()=>{
+ for(const el of page.querySelectorAll('[data-stelle]'))el.onclick=()=>{
   choice=parts[+el.dataset.stelle]
-  for(const b of document.querySelectorAll('[data-stelle]'))b.setAttribute('aria-pressed',String(b===el))
+  for(const b of page.querySelectorAll('[data-stelle]'))b.setAttribute('aria-pressed',String(b===el))
   take.disabled=false
-  take.textContent='Markierte Stelle für '+ 'AB'[k]+' mitnehmen'
  }
- take.onclick=()=>{
-  if(record.beleg[k]!==choice){
+ function closePage(accept){
+  if(accept&&choice!==record.beleg[k]){
    record.beleg[k]=choice;record.found[k]=choice;record.seal=false;save()
+   serial++;ui('antwort').textContent='';ui('ki').disabled=false
+   progress();ui('drucktitel').textContent='Für den Druck entscheiden';ui('urteil').textContent=''
+   chapter.querySelector('[data-clue="'+k+'"] em').textContent='✓ '+choice+' ↗'
+   if(k===trial){
+    $('.handschrift [data-clue]').textContent='Beleg wiederlesen · '+ 'AB'[k]+' ↗'
+    ui('belegtext').textContent=choice
+    ui('pruefspur').textContent=echoCheck(k)||'Beleg und eigene Stelle gefunden. Trägt Deine Deutung?'
+   }
   }
-  $('dialog').close();work()
+  page.hidden=true;page.replaceChildren();chapter.hidden=false
+  if(accept&&trial!==k){
+   trial=record.active=k;save();work()
+   const hand=$('.stimmen [data-trial="'+k+'"]')
+   hand.focus({preventScroll:true})
+   ui('pult').scrollIntoView({block:'start'})
+   return
+  }
+  scrollTo(0,oldY)
+  if(origin?.matches('[data-clue]'))origin.focus({preventScroll:true})
+  if(accept&&matchMedia('(max-width:840px)').matches){
+   $('.stimmen [aria-pressed=true]').focus({preventScroll:true})
+   ui('pult').scrollIntoView({block:'start'})
+  }
  }
+ take.onclick=()=>closePage(true)
+ ui('zuruecklegen').onclick=()=>closePage(false)
+ page.focus({preventScroll:true})
+ $('#arbeit').scrollIntoView({block:'start'})
 }
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('dialog').open&&ui('zuruecklegen'))ui('zuruecklegen').click()
+})
 function eigen(t){return words(normal(t)).filter(w=>w.length>=4&&!/^(eine|einer|eines|einen|einem|auch|noch|aber|dass|nicht|sich|mich|mein|meine|dein|sein|seine|ihre|wird|wurde|haben|hier|denn|dies|diese|oder|sind|schon|wenn|über|durch|euch|ihnen|ihren|auch|dort|weil|eher|damit|dann|mehr|nach|doch|dieser|ihrem|wieder|wäre|hatte|etwas|ganz|diesem|ohne|eine|meiner|dabei|eigenen)$/.test(w))}
 function zitate(t){return [...t.matchAll(/[«„“"]([^»“”"]+)[»“”"]/g)].map(m=>normal(m[1])).filter(Boolean)}
 function echoCheck(k){
@@ -172,7 +212,7 @@ function randnotiz(k){
  const s=record.beleg[k]
  return `<details class="probe" id="belegarbeit"><summary>${record.rand[k]?'Meine Randnotiz':'Eine Randnotiz schreiben'} · ${'AB'[k]}</summary>
  <button data-clue="${k}">${zeuge(i,k)[0]} ↗</button>
- ${s?`<blockquote>${esc(s)}</blockquote>`:'<p>Öffne oben die Quelle und wähle eine Stelle.</p>'}
+ <blockquote id="belegtext">${s?esc(s):"Öffne oben die Quelle und wähle eine Stelle."}</blockquote>
  <p>${stimmen[i][3+k]}</p><p>Nenne ein Wort aus dem Beleg. Zitiere mindestens zwei eigene Wörter in «…» und erkläre in 15 eigenen Wörtern, ${k?'was verbürgt ist und was Du der Figur zuschreibst.':'wie Deine Stimme das Vorbild verwandelt.'}</p>
  <button id="zitieren">Im Entwurf markierte Worte einsetzen ↓</button>
  <textarea id="notiz" rows="4" maxlength="850" aria-label="Eigene Randnotiz" placeholder="In meiner Fassung …">${esc(record.rand[k])}</textarea>
@@ -191,7 +231,7 @@ function work(){
  const fall=stimmen[i],voice=fall[5+trial]
  const q=quests[i]
  const hands=haende[i]
- ui('arbeit').innerHTML=`<article>
+ ui('arbeit').innerHTML=`<article><section hidden id="einlage" tabindex="-1" aria-label="Quellenblatt"></section><div id="kapitelblick">
  <span class="band" aria-hidden="true">${cap[i]}</span>
  <h2>${q[1]}</h2>
  <button id="lupe" aria-label="Bild vergrössern · ${q[2]}" style="${attrs(i)}"><span aria-hidden="true">⤢</span></button>
@@ -203,7 +243,7 @@ function work(){
  ${stilwahl()}
  <details class="probe"><summary>Originale und Vergleichstexte</summary>${fall[1].map(([a,b])=>sourceLink(appendix[a][b])).join('')}</details>
  <a class="wechsel" href="#pult">Zur Feder ↓</a>
- </article>
+ </div></article>
  <div class="pult" id="pult">
  <div class="stimmen"><b>Wer führt die Feder?</b>
  <div>${hands.map((name,k)=>`<button data-trial="${k}" aria-pressed="${k===trial}"><span>${'AB'[k]}</span> ${name}</button>`).join('<i aria-hidden="true">⁂</i>')}</div></div>
@@ -245,6 +285,7 @@ function work(){
  }
  ui('vorbilder').onclick=vorbilder
  ui('musterlink').onclick=()=>{
+  ui('zuruecklegen')?.click()
   ui('meister').open=true;ui('meister').scrollIntoView({block:'center'});$('#meister summary').focus({preventScroll:true})
  }
  for(const btn of document.querySelectorAll('[data-muster]'))btn.onclick=()=>{
@@ -487,7 +528,7 @@ document.addEventListener('click',e=>{
  const {go:chapter,trial:k,clue:c,read:n,pos}=el.dataset
  if(chapter!=null)go(+chapter)
  if(k!=null){$('dialog').close();trial=record.active=+k;save();work();ui('text').focus({preventScroll:true});ui('pult').scrollIntoView({block:'nearest'})}
- if(c!=null)showClue(+c)
+ if(c!=null)showClue(+c,el)
  if(n!=null)notesPage(+n,pos==null?null:+pos,el.dataset.path)
 })
 ui('hilfe').onclick=()=>modal(`<h2>Willkommen im Nachlass</h2>
