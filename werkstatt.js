@@ -6,20 +6,20 @@ const state=JSON.parse(localStorage.getItem(key)||'{"letters":{},"index":0}')
 const done=()=>Object.values(state.letters).filter(x=>x.sent).length
 const book=state.werkstatt??={chapter:0,leaves:{}}
 const cap=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII']
-// Kapitelanfang, Bild, literarische und historische Fundstelle, Auftrag, Gegenprobe
+// Kapitelanfang, Bild, literarische und historische Fundstelle
 const quests=[
- [2,'Die Uhr','Charlotte hält eine goldene Uhr ans Licht.',[2,2],[4,0],'Charlotte schreibt ins Tagebuch. Beim Brotschneiden steht für einen Augenblick der junge Werther vor ihr. Lass sie vom Brot zu einer Sorge um den Unterhalt der Familie gelangen.','Elisabeth liest das Blatt. Was macht sie aus der Erinnerung, wenn sie den Vater schonen will? Lass einen Satz der Mutter durchscheinen.'],
- [6,'Die untere Mühle','Eine Weberin vor dem Mühlrad.',[7,5],[7,1],'Schreibe als entlassener Schreiber eine Eingabe. Was könnte ein einziger Punkt am Wehrstreit ändern? Führe eine Erinnerung an die Verwundeten als Zeugnis an.','Schreibe als Zeugin, die den Schreiber gehört hat. Was hat sie gesehen, was nur von ihm übernommen?'],
- [8,'Die Ehrensache','Zwei Männer im Morgenlicht.',[8,5],[8,4],'Der Überbringer meldet den Ausgang des Duells in einem höflichen Brief. Lass die Angst durch eine einzige ungehörige Bemerkung dringen.','Eines der Kinder beschreibt die mit Nadeln befestigte Nachricht. Was versteht es unter Ehre? Spare den Schuss aus.'],
- [11,'Zwei Bücher','Zwei Menschen über den Rechnungen.',[11,1],[11,5],'Führe Charlottes Gegenbuch für eine Nacht. Stelle neben eine bezahlte Arbeit eine Stunde, die niemand bezahlt. Bleibe im Jahr 1803.','Elisabeth liest 1855 die Rechnung. Lass sie eine Zahl berichtigen und an der eigenen Rechnung zweifeln.'],
- [17,'Was unter dem Brief steht','Charlotte mit Feder und Brief.',[18,0],[18,7],'Charlotte schreibt an Goethe, was nach der letzten Seite geschah. Lass die Nachricht von der Krönung ihren Satz unterbrechen.','Schreibe denselben Morgen als private Notiz. Welche Zumutung an den Dichter wagt Charlotte nur hier?'],
- [20,'Das Ende des Reichs','Ein Mann prüft ein Schriftstück mit Siegel.',[21,2],[20,0],'Ein Kind fragt Sophie, warum Kartoffeln ins Brot kommen. Lass das Ende des Gerichts in Wetzlar am Tisch spürbar werden.','Ein früherer Prokurator erzählt dieselbe Stunde. Welche Frage des Kindes übergeht er?'],
- [22,'Des Knaben Lied','Eine rote Blume auf dem Stoff.',[23,0],[23,2],'Eine Person am Zugstuhl beschreibt die gestutzten Linden. Erzähle die Arbeit an der Blume so, dass eine zweite Hand darin sichtbar wird.','Charlotte schreibt an die Weberin. Lass sie einem früheren Urteil über die Bäume widersprechen.'],
- [24,'Die Heimkehr','Eine Mutter wartet am offenen Tor.',[24,2],[24,4],'Charlotte bittet den Pfarrer um eine Änderung der Totenliste. Was taugt das Schattenbild als Beweis?','Albert entwirft die gegenteilige Bitte. Lass dieselbe Unsicherheit in eine andere Entscheidung münden.'],
- [28,'Die Witwe','Charlotte im dunklen Schleier.',[27,5],[28,5],'Die Witwe findet 1832 ein Band in einem alten Homer. Erzähle, wie ihr beim Aufschlagen die politische Feier und eine private Nacht durcheinandergeraten.','Eine jüngere Hand verzeichnet beide Gegenstände im Nachlass. Welche Geschichte erfindet sie aus dem Farbfleck?'],
- [29,'Die Deutschen','Eine junge Frau liest einer älteren vor.',[30,0],[29,4],'Elisabeth schreibt nach der Lektüre des Dramas über den Preis eines Widerrufs. Was hätte ein Weber 1844 in den Büchern der Familie gesucht?','Ein Geschäftsmann antwortet ihr. Lass ihn mit einer Zahl etwas beweisen und mit einem Satz verraten, was die Zahl auslässt.'],
- [31,'März','Eine Menge am Wehr unter einer Fahne.',[32,4],[31,2],'Elisabeth schreibt im März 1848 an Johann. Verbinde den Puls am Krankenbett mit den Stimmen vor dem Haus. Wem hilft das Öffnen des Wehrs?','Schreibe die zweite Abschrift für eine Familie an der Mühle. Ändere eine Pause und zeige, wer den Preis zu zahlen hätte.'],
- [34,'Soll und Haben','Elisabeth ordnet Briefe neben einem Teller Kirschen.',[37,6],[37,2],'Elisabeth begründet, warum der Zettel mit den Kirschen obenauf liegen soll. Was wird dabei aus dem Ersatzland der Familie Kern?','Johann legt ein anderes Blatt zuoberst. Erzähle, wie dieselben Kirschen nun anders schmecken.']
+ [2,'Die Uhr','Charlotte hält eine goldene Uhr ans Licht.',[2,2],[4,0]],
+ [6,'Die untere Mühle','Eine Weberin vor dem Mühlrad.',[7,5],[7,1]],
+ [8,'Die Ehrensache','Zwei Männer im Morgenlicht.',[8,5],[8,4]],
+ [11,'Zwei Bücher','Zwei Menschen über den Rechnungen.',[11,1],[11,5]],
+ [17,'Was unter dem Brief steht','Charlotte mit Feder und Brief.',[18,0],[18,7]],
+ [20,'Das Ende des Reichs','Ein Mann prüft ein Schriftstück mit Siegel.',[21,2],[20,0]],
+ [22,'Des Knaben Lied','Eine rote Blume auf dem Stoff.',[23,0],[23,2]],
+ [24,'Die Heimkehr','Eine Mutter wartet am offenen Tor.',[24,2],[24,4]],
+ [28,'Die Witwe','Charlotte im dunklen Schleier.',[27,5],[28,5]],
+ [29,'Die Deutschen','Eine junge Frau liest einer älteren vor.',[30,0],[29,4]],
+ [31,'März','Eine Menge am Wehr unter einer Fahne.',[32,4],[31,2]],
+ [34,'Soll und Haben','Elisabeth ordnet Briefe neben einem Teller Kirschen.',[37,6],[37,2]]
 ]
 const haende=[
  ['Charlotte','Elisabeth'],['Der Schreiber','Die Zeugin'],['Der Bote','Das Kind'],['Charlotte','Elisabeth'],
@@ -78,26 +78,117 @@ function clue(k){
  const [n,j]=quests[i][3+k],page=pages[n-1],note=page.notes[j]
  return {n,j,note,excerpt:page.text[note[3]][1]}
 }
+function zeuge(j,k){
+ const [b,p,start,end]=stimmen[j][0],s=briefe[b][2][p]
+ const [n,r]=quests[j][3+k],o=pages[n-1],note=o.notes[r]
+ return k?['Stellenkommentar · Blatt '+n+' · '+note[0],note[2]]:['Goethe · Werther · '+(b===94?'Schlussbericht':briefe[b][1])+' · Absatz '+(p+1),s.slice(s.indexOf(start),s.indexOf(end)+end.length)]
+}
+function saetze(t){
+ const parts=t.split(/\n+|(?<=[.!?…])\s+(?=[A-ZÄÖÜ«»])/u)
+ return parts.reduce((a,s)=>{
+  if(a.length&&(!eigen(s).length||!eigen(a.at(-1)).length))a[a.length-1]+=' '+s
+  else a.push(s)
+  return a
+ },[])
+}
+function stilwahl(){
+ return `<details class="probe" id="meister"><summary>${record.muster==null?'Ein literarisches Vorbild wählen':vorlagen[record.muster][0]+' · '+vorlagen[record.muster][1]}</summary>
+ <p>Du schreibst heute. Deine Figur kennt spätere Bücher nicht. Entlehne einer Stimme eine Bewegung des Satzes und widerstehe ihr in der anderen Fassung.</p>
+ ${vorlagen.map(([name,title,impuls,a,b,c,d],k)=>`<details><summary>${name} · ${title}</summary>
+ ${sourceLink(appendix[a][b])}<p>${impuls}</p>
+ <details><summary>Aus dem Stellenkommentar</summary><p>${esc(appendix[c][d][1])}</p></details>
+ <button data-muster="${k}">Mit ${name} schreiben →</button></details>`).join('')}</details>`
+}
+function stilfrage(){
+ const m=record.muster
+ if(m==null)return ''
+ const use=[/zeit|takt|puls|körper|uhr|rhythm|schlag|tempo|schnell|langsam|bewegung|dauert/i,/abwes|gespräch|antwort|einwand|widerspr|anrede|dialog|bruder|adress|gegenrede|spricht|rede|stimme/i,/bild|geschäft|erwäg|vergleich|metapher|sachlich|umschlag|zufall|nüchtern/i,/auge|blick|lese|adress|empfän|anrede|gegenüber|sehen|anschau/i,/wechsel|sorge|alltag|ton|bestell|umschlag|bruch|kippt|sprung/i][m]
+ return use.test(record.why.replace(/[«„“"]([^»“”"]+)[»“”"]/g,''))?'':'Wie verwendest Du das Verfahren «'+vorlagen[m][1]+'»? '+vorlagen[m][2]
+}
+function unterschied(){
+ const [a,b]=record.draft
+ if(!a||!b)return 'Schreibe die Gegenstimme, um die Sätze miteinander zu vergleichen.'
+ const features=t=>[t.split(/[.!?…]+/).map(count).filter(Boolean),t.match(/\?/g)?.length||0,t.match(/\b(du|dir|dich|euch|ihr|sie|ihnen)\b/gi)?.length||0,t.match(/[,;–—]/g)?.length||0]
+ const x=features(a),y=features(b)
+ const fmt=z=>'Satzlängen in Wörtern · '+z[0].join(' / ')+' · Fragezeichen '+z[1]+' · Kommas und Einschnitte '+z[3]
+ return 'A · '+fmt(x)+'<br>B · '+fmt(y)+'<br>'+(x[1]!==y[1]?'Wer darf fragen, wer muss antworten?':x[0].length===y[0].length?'Beide Stimmen setzen gleich oft ab. Wo könnte eine von ihnen schweigen?':'Welche Stimme lässt sich mehr Zeit, bevor sie einen Gedanken abschliesst?')
+}
+function stimmenprobe(k){
+ const [n,p,,,ton]=stimmen[i][5+k]
+ return `<p class="ton">${ton}</p><details class="probe"><summary>Sprachprobe lesen · Blatt ${n}</summary><blockquote>${esc(pages[n-1].text[p][1])}</blockquote><button data-read="${n}" data-pos="${p}">Im Nachlass lesen ↗</button>
+ <p>Sprachprobe aus der generierten Weiterdichtung. Achte auf den Satzbau, die Anrede und die Stelle, an der die Stimme sich selbst berichtigt.</p>
+ <button id="vorbilder">Wie die Briefstimmen entstanden ↗</button></details>`
+}
+function vorbilder(){
+ modal('<h2>Wie klingt ein abwesendes Du?</h2><p>Aus dem Stellenkommentar · S. 44–47</p>'+[[5,4],[7,4],[7,8],[7,10],[8,9]].map(([a,b])=>'<p>'+esc(appendix[a][b][1])+'</p>').join('')+'<h3>Zum Vergleich lesen</h3>'+[appendix[6][10],...appendix[8].slice(10)].map(sourceLink).join(''))
+}
 function showClue(k){
  const {n,note:[type,label,comment,at],excerpt}=clue(k)
- modal(`<b>${type} · Blatt ${n}</b><h2>${pages[n-1].title}</h2><blockquote>${esc(excerpt)}</blockquote>
- <button data-read="${n}" data-pos="${at}">Im Zusammenhang lesen</button>
- <h3>Stellenkommentar</h3><p>${esc(comment)}</p>
- <label for="wort">Welches Wort oder Bild nimmst du mit?</label>
- <select id="wort"><option value="">Eine Spur wählen …</option>${[...new Set(words(excerpt).filter(w=>w.length>=4&&!/^(eine|einen|einer|einem|eines|aber|sich|oder|denn|noch|dass|seine|ihre|dies|auch|wenn|nicht|diese|meine|wird|haben|hatte|dann|doch|mich|mein|ihnen|sein|über|wieder|dieser|welche|deren|mehr|nach|schon|sind|kann|hier|sehr|ganz|ihrem|ihren|ihre|diesen|diese|muss)$/i.test(w)))].map(w=>`<option>${w}</option>`).join('')}</select>
- <div class="row"><button class="primary" id="nehmen" disabled>In die Werkstatt mitnehmen</button></div>`)
- const f=ui('wort')
- f.value=record.found[k]||''
- f.onchange=()=>ui('nehmen').disabled=!f.value
- f.onchange()
- ui('nehmen').onclick=()=>{
-  if(record.found[k]!==f.value){record.found[k]=f.value;record.seal=false;save()}
+ const [title,t]=zeuge(i,k),parts=saetze(t)
+ modal(`<b>${k?'B · Überlieferung und Erfindung':'A · Literarisches Vorbild'}</b><h2>${title}</h2>
+ <p>${stimmen[i][3+k]}</p>
+ <p class="anweisung">Berühre die Stelle, die Du in Deiner Fassung verwandeln willst.</p>
+ <div class="auszug">${parts.map((s,j)=>`<button data-stelle="${j}" aria-pressed="${record.beleg[k]===s}">${esc(s)}</button>`).join(' ')}</div>
+ <h3>Daneben im erfundenen Nachlass · Blatt ${n}</h3><blockquote>${esc(excerpt)}</blockquote>
+ <button data-read="${n}" data-pos="${at}">Im Zusammenhang lesen ↗</button>
+ ${k?'<p>Der Kommentar deutet die erfundene Szene. Was wäre auch ausserhalb der Familienpapiere belegbar? Unterscheide in Deiner Randnotiz Befund und Vermutung.</p>':'<h3>Stellenkommentar</h3><p>'+esc(comment)+'</p>'}
+ <details><summary>Originale und Vergleichstexte öffnen</summary>${[appendix[1][stimmen[i][0][0]<40?4:6],...stimmen[i][1].map(([a,b])=>appendix[a][b])].map(sourceLink).join('')}</details>
+ <button class="primary" id="nehmen" disabled>Als Beleg für ${'AB'[k]} mitnehmen</button>`)
+ let choice=record.beleg[k]
+ const take=ui('nehmen')
+ take.disabled=!parts.includes(choice)
+ for(const el of document.querySelectorAll('[data-stelle]'))el.onclick=()=>{
+  choice=parts[+el.dataset.stelle]
+  for(const b of document.querySelectorAll('[data-stelle]'))b.setAttribute('aria-pressed',String(b===el))
+  take.disabled=false
+  take.textContent='Markierte Stelle für '+ 'AB'[k]+' mitnehmen'
+ }
+ take.onclick=()=>{
+  if(record.beleg[k]!==choice){
+   record.beleg[k]=choice;record.found[k]=choice;record.seal=false;save()
+  }
   $('dialog').close();work()
  }
+}
+function eigen(t){return words(normal(t)).filter(w=>w.length>=4&&!/^(eine|einer|eines|einen|einem|auch|noch|aber|dass|nicht|sich|mich|mein|meine|dein|sein|seine|ihre|wird|wurde|haben|hier|denn|dies|diese|oder|sind|schon|wenn|über|durch|euch|ihnen|ihren|auch|dort|weil|eher|damit|dann|mehr|nach|doch|dieser|ihrem|wieder|wäre|hatte|etwas|ganz|diesem|ohne|eine|meiner|dabei|eigenen)$/.test(w))}
+function zitate(t){return [...t.matchAll(/[«„“"]([^»“”"]+)[»“”"]/g)].map(m=>normal(m[1])).filter(Boolean)}
+function echoCheck(k){
+ const s=record.beleg[k],t=record.draft[k],m=record.rand[k],who=haende[i][k]
+ if(!saetze(zeuge(i,k)[1]).includes(s))return 'Wähle zuerst einen Beleg für '+who+'.'
+ if(count(t)<25)return 'Gib '+who+' Raum für mindestens 25 Wörter.'
+ const own=zitate(m).filter(x=>count(x)>=2&&(' '+normal(t)+' ').includes(' '+x+' ')&&!normal(s).includes(x))
+ if(!own.length)return 'Zitiere in der Randnotiz für '+who+' zwei oder mehr aufeinanderfolgende eigene Wörter in «…».'
+ const scene=[stimmen[i][2],stimmen[i][5+k][3],clue(0).excerpt,clue(1).excerpt,...record.beleg].join(' ')
+ const stems=new Set(eigen(scene).filter(w=>w.length>4).map(w=>w.slice(0,5)))
+ const matches=new Set(eigen(t).map(w=>w.slice(0,5)).filter(w=>stems.has(w)))
+ if(matches.size<2)return 'Ich erkenne die Szene bei '+who+' noch kaum. Nenne zwei konkrete Einzelheiten aus dem Nachlass oder den Belegen, etwa '+[...new Set(eigen(clue(k).excerpt).filter(w=>w.length>5))].slice(0,4).join(', ')+'.'
+ const prose=m.replace(/[«„“"]([^»“”"]+)[»“”"]/g,'')
+ if(!eigen(s).some(w=>words(normal(prose)).includes(w)))return 'Nenne in der Randnotiz für '+who+' ein konkretes Wort aus dem Beleg ausserhalb des eigenen Zitats.'
+ if(count(prose)<15||new Set(eigen(prose)).size<5)return 'Erkläre für '+who+' die Wirkung Deiner Änderung in mindestens 15 eigenen Wörtern neben dem Zitat.'
+ if(!/(weil|dadurch|damit|dagegen|während|indem|zeigt|lässt|wirkt|klingt|verschweig|verdeckt|ändert|beleg|vermut|erfind|untersch|statt|anders|jedoch|hingegen|macht|obwohl|sodass|denn|könnte|deshalb|darum|beton|verrat|rückt|verschieb|stellt|deute|bleibt|offen|bricht)/i.test(prose))return 'Erkläre, was sich durch Deine Formulierung ändert. Versuche es zum Beispiel mit «weil» oder «während».'
+ return ''
+}
+function randnotiz(k){
+ const s=record.beleg[k]
+ return `<details class="probe" id="belegarbeit"><summary>${record.rand[k]?'Meine Randnotiz':'Eine Randnotiz schreiben'} · ${'AB'[k]}</summary>
+ <button data-clue="${k}">${zeuge(i,k)[0]} ↗</button>
+ ${s?`<blockquote>${esc(s)}</blockquote>`:'<p>Öffne oben die Quelle und wähle eine Stelle.</p>'}
+ <p>${stimmen[i][3+k]}</p><p>Nenne ein Wort aus dem Beleg. Zitiere mindestens zwei eigene Wörter in «…» und erkläre in 15 eigenen Wörtern, ${k?'was verbürgt ist und was Du der Figur zuschreibst.':'wie Deine Stimme das Vorbild verwandelt.'}</p>
+ <button id="zitieren">Im Entwurf markierte Worte einsetzen ↓</button>
+ <textarea id="notiz" rows="4" maxlength="850" aria-label="Eigene Randnotiz" placeholder="In meiner Fassung …">${esc(record.rand[k])}</textarea>
+ <small id="pruefspur"></small></details>`
+}
+function nachweis(d,j){
+ if(!Array.isArray(d.beleg)||!Array.isArray(d.rand)||!d.beleg.every(Boolean)||!d.rand.every(Boolean))return ''
+ const v=vorlagen[d.muster]
+ return (v?'\n\nStilvorbild · '+appendix[v[3]][v[4]][1]+' · '+v[1]:'')+'\n\n'+[0,1].map(k=>'Fassung '+'AB'[k]+' · '+haende[j][k]+'\n'+(k===d.pick?'Siehe Druckfassung oben.':d.draft[k])+'\n'+zeuge(j,k)[0]+'\n«'+d.beleg[k]+'»\nRandnotiz · '+d.rand[k]).join('\n\n')
 }
 function work(){
  serial++
  progress()
+ for(const field of ['beleg','rand'])if(!Array.isArray(record[field])||record[field].length!==2||!record[field].every(v=>typeof v==='string'))record[field]=['','']
+ if(!Number.isInteger(record.muster)||!vorlagen[record.muster])delete record.muster
+ const fall=stimmen[i],voice=fall[5+trial]
  const q=quests[i]
  const hands=haende[i]
  ui('arbeit').innerHTML=`<article>
@@ -105,29 +196,34 @@ function work(){
  <h2>${q[1]}</h2>
  <button id="lupe" aria-label="Bild vergrössern · ${q[2]}" style="${attrs(i)}"><span aria-hidden="true">⤢</span></button>
  <button class="lesen" data-read="${q[0]}">Im Nachlass lesen · Blatt ${q[0]} →</button>
- <p class="aufforderung">Öffne beide Fährten. Welches Wort nimmst du aus jeder mit?</p>
- ${[0,1].map(k=>{
- const c=clue(k)
- return `<button class="spur" data-clue="${k}"><span>${k?'Ⅱ':'Ⅰ'}</span><span><b>${c.note[0]} · Blatt ${c.n}</b><em>${record.found[k]?'✓ '+esc(record.found[k]):'«'+esc(c.note[1])+'»'} ↗</em></span></button>`
- }).join('')}
+ <p class="konflikt">${fall[2]}</p>
+ <details class="probe"><summary>Wer ordnet diese Papiere?</summary><p>Goethes Herausgeber lässt uns um Lottes Leben fürchten. In dieser generierten Weiterdichtung lebt sie weiter. 1855 richtet die Tochter Elisabeth die Papiere mit ihrem Bruder Johann für die Kinder ein. Ihre Auswahl schützt manche und belastet andere. Auch Du entscheidest mit dem Druck, welche Stimme bleibt.</p><button data-read="1" data-pos="7">Elisabeths Auftrag lesen ↗</button></details>
+ <p class="aufforderung">Lies beide Belege. Verwandle Goethes Blick in A. Prüfe in B, wo das Wissen aufhört und die Erfindung beginnt.</p>
+ ${[0,1].map(k=>`<button class="spur" data-clue="${k}"><span>${'AB'[k]}</span><span><b>${zeuge(i,k)[0]}</b><em>${record.beleg[k]?'✓ '+esc(record.beleg[k]):fall[3+k]} ↗</em></span></button>`).join('')}
+ ${stilwahl()}
+ <details class="probe"><summary>Originale und Vergleichstexte</summary>${fall[1].map(([a,b])=>sourceLink(appendix[a][b])).join('')}</details>
  <a class="wechsel" href="#pult">Zur Feder ↓</a>
  </article>
  <div class="pult" id="pult">
  <div class="stimmen"><b>Wer führt die Feder?</b>
  <div>${hands.map((name,k)=>`<button data-trial="${k}" aria-pressed="${k===trial}"><span>${'AB'[k]}</span> ${name}</button>`).join('<i aria-hidden="true">⁂</i>')}</div></div>
  <div class="handschrift">
- <p class="auftrag">${q[5+trial]}</p>
+ <p class="zeit">${voice[2]}</p><p class="auftrag">${voice[3]}</p>
+ ${stimmenprobe(trial)}
+ <button class="musterlink" id="musterlink">${record.muster==null?'Wähle ein Stilvorbild für den Vergleich ↗':vorlagen[record.muster][0]+' · '+vorlagen[record.muster][2]}</button>
+ <button class="lesen" data-clue="${trial}">${record.beleg[trial]?'Beleg wiederlesen':'Beleg wählen'} · ${'AB'[trial]} ↗</button>
  <label for="text" class="schreibe">${feder} <span>Fassung ${"AB"[trial]} · ${hands[trial]}</span></label>
  <textarea id="text" aria-label="Fassung ${'AB'[trial]} · ${hands[trial]}" maxlength="1800" rows="5" spellcheck="true" placeholder="Setze die Feder an …"></textarea>
  <div class="zeile"><small id="umfang"></small><button id="vergleich">Fassungen vergleichen ↗</button></div>
  </div>
+ ${randnotiz(trial)}
  <div class="rand"><div class="ratgeber"><button id="hilfeRat">Einen Hinweis erbitten</button><button id="ki">Eckermanns KI fragen ↗</button></div>
  <div id="antwort" role="status"></div>
  <details class="technik"><summary>Wie liest Eckermann mit?</summary><small>Beim ersten Mal rund 145 MB. Die KI vergleicht Bedeutungen im Browser. Deine Texte bleiben bei der Prüfung auf dem Gerät. Sie kann sich irren.</small></details></div>
  <details id="schluss" ${record.seal?'open':''}><summary><span class="wachs" aria-hidden="true">S</span><span id="drucktitel">Für den Druck entscheiden ${record.seal?'✓':''}</span></summary>
- <p>Schreibe beide Stimmen mit je mindestens 25 Wörtern. Verwende die zwei Fundwörter in deinen Fassungen oder greife sie in deiner Begründung auf.</p>
+ <p>Jede Stimme braucht zwei konkrete Einzelheiten aus der Szene, mindestens 25 Wörter und eine eigene Randnotiz zum Beleg. Welche Fassung darf für die Familie sprechen?</p>
  <label>Ins Heft kommt <select id="wahl"><option>A · ${hands[0]}</option><option>B · ${hands[1]}</option></select></label>
- <label>Welches Wort verändert den Blick? Was lässt deine andere Fassung vermissen? Begründe mit mindestens zehn Wörtern.<textarea id="grund" maxlength="700"></textarea></label>
+ <label>${record.muster==null?'Wähle ein Stilvorbild.':'Nenne '+vorlagen[record.muster][0]+' und zeige, wo Du dem Vorbild folgst oder widersprichst.'} Zitiere aus A und B je eine unverwechselbare Wendung in «…» mit mindestens zwei Wörtern. Vergleiche an Satzbau, Ton oder Anrede, was Deine Wahl verdeckt. Mindestens 15 eigene Wörter.<textarea id="grund" maxlength="700"></textarea></label>
  <button id="siegel">Blatt versiegeln</button><p role="status" id="urteil"></p></details>
  <a class="wechsel" href="#menue">↑ Zurück zu den Fährten</a>
  </div>`
@@ -145,7 +241,25 @@ function work(){
  ui('text').oninput=()=>{
   record.draft[trial]=ui('text').value
   serial++;ui('antwort').textContent='';ui('ki').disabled=false
-  changed();measure()
+  changed();measure();status()
+ }
+ ui('vorbilder').onclick=vorbilder
+ ui('musterlink').onclick=()=>{
+  ui('meister').open=true;ui('meister').scrollIntoView({block:'center'});$('#meister summary').focus({preventScroll:true})
+ }
+ for(const btn of document.querySelectorAll('[data-muster]'))btn.onclick=()=>{
+  const v=+btn.dataset.muster
+  if(v!==record.muster){record.muster=v;record.seal=false;save()}
+  work();ui('musterlink').scrollIntoView({block:'center'})
+ }
+ const status=()=>ui('pruefspur').textContent=echoCheck(trial)||'Beleg und eigene Stelle gefunden. Trägt Deine Deutung?'
+ ui('notiz').oninput=()=>{record.rand[trial]=ui('notiz').value;changed();status()}
+ ui('belegarbeit').ontoggle=status
+ ui('zitieren').onmousedown=e=>e.preventDefault()
+ ui('zitieren').onclick=()=>{
+  const el=ui('text'),t=el.value.slice(el.selectionStart,el.selectionEnd).trim(),m=ui('notiz')
+  if(count(t)<2){ui('pruefspur').textContent='Markiere oben mindestens zwei Wörter oder tippe sie unten zwischen « und ».';return}
+  m.setRangeText('«'+t+'»',m.selectionStart,m.selectionEnd,'end');m.oninput();m.focus()
  }
  ui('grund').oninput=()=>{record.why=ui('grund').value;changed()}
  ui('wahl').onchange=()=>{record.pick=ui('wahl').selectedIndex;changed()}
@@ -165,9 +279,8 @@ function measure(){
 }
 function normal(t){return words(t.toLowerCase().replaceAll('ß','ss')).join(' ')}
 function hint(){
- const missing=record.found.findIndex(x=>!x)
- if(missing>=0)return 'Öffne zuerst die Fährte «'+clue(missing).note[0]+'». Welches einzelne Wort lässt dich innehalten?'
- return fragen[i][trial]+' Stell dir «'+record.found[0]+'» neben «'+record.found[1]+'» vor. Wer würde das eine Wort aussprechen und das andere lieber verschweigen? Versuche es mit direkter Rede.'
+ const k=trial
+ return stimmen[i][3+k]+' '+stimmen[i][5+k][4]+' '+(echoCheck(k)||fragen[i][k])
 }
 function success(){
  ui('drucktitel').textContent='Für den Druck entschieden ✓'
@@ -176,18 +289,30 @@ function success(){
 function seal(){
  const [a,b]=record.draft.map(normal)
  let msg=''
- if(!record.found.every(Boolean))msg='Nimm aus beiden Fährten ein Wort mit.'
- else if(record.draft.some(t=>count(t)<25||new Set(words(normal(t))).size<12))msg='Schreibe in beiden Fassungen mindestens 25 Wörter in eigenen Sätzen.'
- else if([0,1].some(k=>record.draft.some(t=>normal(clue(k).excerpt).includes(normal(t)))))msg='Du hast den Wortlaut übernommen. Gib der Figur eine eigene Stimme.'
- else if(a===b||words(b).filter(w=>!words(a).includes(w)).length<4)msg='Wage in B einen anderen Blick. Ändere mehr als einzelne Wörter.'
- else if(count(record.why)<10||[a,b].includes(normal(record.why)))msg='Begründe die Wahl in mindestens zehn eigenen Wörtern.'
- else if(record.found.some(w=>!words(a+' '+b+' '+normal(record.why)).includes(normal(w))))msg='Welche Rolle spielen «'+record.found.join('» und «')+'»? Nenne fehlende Wörter in der Begründung, wenn du sie umschrieben hast.'
- else if(!words(normal(record.why)).some(w=>w.length>=4&&words(normal(record.draft[record.pick])).includes(w)))msg='Greife in deiner Begründung ein konkretes Wort deiner gewählten Fassung auf.'
- if(msg){ui('urteil').textContent=msg;return}
+ const why=record.why,quotes=zitate(why).filter(x=>count(x)>=2)
+ const prose=why.replace(/[«„“"]([^»“”"]+)[»“”"]/g,'')
+ msg=echoCheck(0)||echoCheck(1)
+ if(!msg&&record.muster==null)msg='Wähle unter «Ein literarisches Vorbild wählen» eine Schreibweise für den Vergleich.'
+ if(!msg&&!normal(prose).includes(normal(vorlagen[record.muster][0])))msg='Nenne '+vorlagen[record.muster][0]+' im Vergleich. Wo folgst Du dem Vorbild und wo weichst Du ab?'
+ if(!msg)msg=stilfrage()
+ if(!msg){
+  const variants=[a,b].map(t=>new Set(eigen(t)))
+  if([0,1].some(k=>[...variants[k]].filter(w=>!variants[1-k].has(w)).length<5))msg='Die Stimmen liegen zu nah beieinander. Verändere Satzbau und Blickrichtung.'
+  else if([0,1].some(k=>[zeuge(i,0)[1],zeuge(i,1)[1],clue(0).excerpt,clue(1).excerpt,...stimmen[i].slice(5).map(([n,p])=>pages[n-1].text[p][1])].some(src=>{
+   const w=words(normal(record.draft[k]))
+   return w.some((_,j)=>j+12<=w.length&&normal(src).includes(w.slice(j,j+12).join(' ')))
+  })))msg='Zwölf Wörter am Stück folgen der Vorlage. Formuliere die Stelle aus dem Blick Deiner Figur neu.'
+  else if([0,1].some(k=>!quotes.some(q=>(' '+[a,b][k]+' ').includes(' '+q+' ')&&![a,b][1-k].includes(q))))msg='Zitiere je eine eigene Wendung aus A und B in «…». Sie muss nur in dieser Fassung vorkommen.'
+  else if(count(prose)<15||new Set(eigen(prose)).size<5||!/(satz|sätze|anrede|frage|ton|stimme|pause|wiederhol|abb[r]|abgebr|verb|fürwort|pronomen|rede|rhythm|aufzähl|wortwahl|schweig|ansprache|passiv|konjunktiv|ausruf|ellipse|zeiten|tempus|perspektiv|erzähl|kling|sprache|stil)/i.test(prose))msg='Begründe die Wahl in 15 eigenen Wörtern. Was bewirkt etwa die Anrede, eine Pause oder der Satzbau?'
+ }
+ if(msg){ui('urteil').textContent=msg
+  const k=echoCheck(0)?0:echoCheck(1)?1:-1
+  if(k>=0){const btn=document.createElement('button');btn.textContent='Zur Randnotiz '+ 'AB'[k]+' →';btn.onclick=()=>{trial=record.active=k;save();work();ui('belegarbeit').open=true;ui('belegarbeit').scrollIntoView({block:'center'})};ui('urteil').append(btn)}
+  return}
  record.seal=true;save();progress();success()
 }
 function compare(){
- modal('<b>Vor dem Druck</b><h2>Wie wechselt die Stimme?</h2>'+record.draft.map((t,k)=>`<h3>Fassung ${'AB'[k]} · ${haende[i][k]}</h3><p class="schrift">${esc(t)||'Noch unbeschrieben.'}</p><small>${rhythm(t)}</small><button data-trial="${k}">Hier weiterfeilen</button>`).join('')+'<p>Wessen Interesse tritt in der zweiten Fassung hervor? Was wird aus der ersten verdrängt?</p>')
+ modal('<b>Vor dem Druck</b><h2>Wie wechselt die Stimme?</h2><p>'+unterschied()+'</p>'+record.draft.map((t,k)=>`<h3>Fassung ${'AB'[k]} · ${haende[i][k]}</h3><p class="schrift">${esc(t)||'Noch unbeschrieben.'}</p><small>${rhythm(t)}</small><button data-trial="${k}">Hier weiterfeilen</button>`).join('')+'<p>Wessen Interesse tritt in der zweiten Fassung hervor? Was wird aus der ersten verdrängt?</p>')
 }
 function rhythm(t){
  const n=count(t),s=t.split(/[.!?…]+/).filter(x=>count(x)).length
@@ -219,30 +344,26 @@ let pending=false
 async function advice(){
  const reply=ui('antwort'),button=ui('ki'),t=record.draft[trial].trim(),other=record.draft[1-trial].trim()
  if(pending){reply.textContent='Die vorige Lesung läuft noch. Bitte warte einen Augenblick.';return}
- if(!record.found.every(Boolean)||count(t)<10){reply.textContent='Wähle beide Spuren und schreibe mindestens zehn Wörter. '+hint();return}
+ if(!record.beleg.every(Boolean)||count(t)<10){reply.textContent='Wähle beide Belege und schreibe mindestens zehn Wörter. '+hint();return}
  const run=++serial
  button.disabled=pending=true
  reply.textContent='Das Sprachmodell wird im Browser bereitgestellt …'
  const sentences=t.split(/(?<=[.!?…])\s+|\n+/).filter(z=>count(z)>=3)
  if(!sentences.length)sentences.push(t)
  const tracks=[0,1].map(clue)
- const samples=[t,other||t,...tracks.flatMap((c,k)=>[c.excerpt.slice(0,550),c.note[2].slice(0,550)]),...sentences]
+ const samples=[t,other||t,...tracks.flatMap((c,k)=>[record.beleg[k].slice(0,550),c.excerpt.slice(0,550)]),...sentences]
  try{
   const v=await vectors(samples,msg=>{if(run===serial)reply.textContent=msg})
   if(run!==serial)return
   const links=tracks.map((c,k)=>{
-   const best=sentences.map((z,j)=>({z,score:Math.max(similarity(v[6+j],v[2+k*2]),similarity(v[6+j],v[3+k*2]))})).sort((x,y)=>y.score-x.score)[0]
-   const seen=words(normal(t)).includes(normal(record.found[k]))
-   const keyWord=esc(record.found[k])
-   const response=best.score<.28?'Ich finde wenig Nähe. Wie könnte «'+keyWord+'» den Lauf der Szene ändern?':
-    normal(c.excerpt).includes(normal(best.z))?'Hier klingt der Wortlaut der Vorlage an. Was fügt deine Figur hinzu?':
-    fragen[i][k]
-   return {line:best.z,html:`<h3>${c.note[0]} · Blatt ${c.n}</h3><p>«${esc(best.z)}»</p><p>${response}</p><details><summary>${seen?'Wortspur':'Prüfe die Spur'} · ${keyWord}</summary>${esc(c.note[2])}</details>`}
+   const best=sentences.map((z,j)=>({z,score:similarity(v[6+j],v[2+k*2])})).sort((x,y)=>y.score-x.score)[0]
+   const response=best.score<.28?'Ich finde wenig sprachliche Nähe. Wo wird der Beleg in Deiner Fassung wirksam?':stimmen[i][3+k]
+   return {line:best.z,html:`<h3>${zeuge(i,k)[0]}</h3><p>«${esc(best.z)}»</p><p>${response}</p><details><summary>Daneben den Beleg lesen</summary>${esc(record.beleg[k])}</details>`}
   })
   const length=count(t)/sentences.length
   const style=length>26?'Lies den längsten Satz laut. Wo würde die Stimme abbrechen? Setze dort einen Punkt und höre, was sich ändert.':length<8?'Lauter kurze Atemzüge. Welche beiden Beobachtungen könnte ein «und» aneinanderbinden?':'Lies den ersten und letzten Satz laut. Hört man am Schluss noch dieselbe Gewissheit?'
   const pair=other?(similarity(v[0],v[1])>.78?'Beide Fassungen liegen dem Sinn nach nah beieinander. Gib der zweiten Hand ein anderes Interesse. Was würde sie streichen?':'Die Fassungen gehen dem Sinn nach auseinander. Welches gemeinsame Detail lässt die Lesenden dieselbe Szene erkennen?'):'Probiere die Gegenstimme aus. Behalte ein Ding bei und ändere, wer es ansieht.'
-  reply.innerHTML='<b>Eckermanns Lesung · KI</b><p>Zu jeder Fährte siehst du den Satz mit der grössten sprachlichen Nähe. Prüfe selbst, ob die Verbindung trägt.</p>'+links.map(x=>x.html).join('')+(links[0].line===links[1].line?'<p>Beide Spuren führen mich zum selben Satz. Welche zweite Stelle könnte eine davon stützen?</p>':'')+'<h3>Stimme und Gegenstimme</h3><p>'+rhythm(t)+'</p><p>'+style+'</p><p>'+pair+'</p><small>Das Modell misst Ähnlichkeit. Es prüft weder historische Wahrheit noch Absichten.</small>'
+  reply.innerHTML='<b>Eckermanns Lesung · KI</b><p>Zu jeder Fährte siehst du den Satz mit der grössten sprachlichen Nähe. Prüfe selbst, ob die Verbindung trägt.</p>'+links.map(x=>x.html).join('')+(links[0].line===links[1].line?'<p>Beide Spuren führen mich zum selben Satz. Welche zweite Stelle könnte eine davon stützen?</p>':'')+'<h3>Stimme und Gegenstimme</h3><p>'+esc(hint())+'</p><p>'+unterschied()+'</p><p>'+(record.muster==null?'Wähle ein literarisches Vorbild.':vorlagen[record.muster][2])+'</p><p>'+rhythm(t)+'</p><p>'+style+'</p><p>'+pair+'</p><small>Das Modell misst Ähnlichkeit. Es prüft weder historische Wahrheit noch Absichten.</small>'
  }catch{
   if(run===serial)reply.textContent='Die KI ist gerade nicht verfügbar. Hinweis ohne KI · '+hint()
  }finally{pending=false;button.disabled=false}
@@ -347,10 +468,10 @@ function sources(){
 function heft(){
  const list=quests.flatMap((q,k)=>{
   const d=book.leaves[k]
-  return d?.seal?[{kopf:cap[k]+' · '+q[1]+' · Fassung '+'AB'[d.pick],text:d.draft[d.pick]+'\n\nZur Wahl dieser Fassung\n'+d.why+'\n\nFährten · Blatt '+q[3][0]+' und '+q[4][0]}]:[]
+  return d?.seal?[{kopf:cap[k]+' · '+q[1]+' · Fassung '+'AB'[d.pick],text:d.draft[d.pick]+'\n\nZur Wahl dieser Fassung\n'+d.why+'\n\nFährten · Blatt '+q[3][0]+' und '+q[4][0]+nachweis(d,k)}]:[]
  })
  const a={titel:'Briefstimmen · Mein Werkstattheft',vorwort:'Eigene Schreibversuche zu «Aus dem Nachlasse der Hofrätin S.», einer generierten Weiterdichtung zu Goethes Werther. Die Familienpapiere sind erfunden.',briefe:list}
- modal('<b>'+list.length+' von 12 Blättern</b><h2>'+a.titel+'</h2><p>'+a.vorwort+'</p>'+(list.length?'<button class="primary" id="pdf">Als PDF speichern</button><small id="pdfStatus" role="status"></small>':'<p>Folge zwei Fährten, schreibe beide Fassungen und versiegle deine Wahl.</p>')+list.map(x=>'<div class="auswahl"><h3>'+x.kopf+'</h3><p>'+esc(x.text)+'</p></div>').join(''))
+ modal('<b>'+list.length+' von 12 Blättern</b><h2>'+a.titel+'</h2><p>'+a.vorwort+'</p>'+(list.length?'<button class="primary" id="pdf">Als PDF speichern</button><small id="pdfStatus" role="status"></small>':'<p>Lies die Belege, schreibe beide Fassungen samt Randnotizen und versiegle deine Wahl.</p>')+list.map(x=>'<div class="auswahl"><h3>'+x.kopf+'</h3><p>'+esc(x.text)+'</p></div>').join(''))
  if(list.length)ui('pdf').onclick=()=>pdfSpeichern(a,'pdfStatus','Briefstimmen.pdf')
 }
 function go(j,focus=true){
@@ -371,10 +492,13 @@ document.addEventListener('click',e=>{
 })
 ui('hilfe').onclick=()=>modal(`<h2>Willkommen im Nachlass</h2>
 <p>1855 ordnet Elisabeth die Papiere ihrer Mutter Charlotte. Was darf sie über die Familie verraten? Du probierst in zwölf Kapiteln aus, wie sich ein Ereignis mit der erzählenden Stimme verändert.</p>
-<ol><li>Wähle unter «Alle Kapitel» ein Bild. Öffne unter «Literatur» und «Geschichte» je eine Fundstelle und nimm ein Wort mit.</li>
-<li>Wechsle unter «Wer führt die Feder?» zwischen den beiden Stimmen. Schreibe A und B mit je mindestens 25 Wörtern. Beispiel zur Uhr – wer sieht im Brot die Hände der Enkel, wer rechnet aus, was das Brot kostet?</li>
-<li>Frag Eckermann, welcher deiner Sätze an die Fundstellen erinnert. Die KI wählt Sätze nach Bedeutungsnähe aus. Sie entscheidet nicht über das Siegel.</li>
-<li>Vergleiche die Stimmen, wähle eine Fassung und begründe deine Wahl an einem Wort. Versiegle das Blatt. Unter «Mein Heft» kannst du deine Auswahl als PDF speichern.</li></ol>
+<p>Du schreibst zugleich als Figur und als Herausgeber. Die Figur weiss nur, was sie damals erfahren konnte. In Deinen Randnotizen darfst Du späteres Wissen hinzuziehen.</p>
+<ol><li>Öffne links A und B und markiere jeweils eine Stelle. A stammt aus Goethes Roman, B aus dem mitgelieferten Stellenkommentar. Die Familienpapiere sind erfunden. Prüfe historische Aussagen an den verlinkten Vergleichstexten.</li>
+<li>Wähle ein Stilvorbild. Öffne den verlinkten Text und lies den Kommentar dazu. Erprobe das Verfahren in einer Stimme und weiche in der anderen davon ab. Nenne das Vorbild bei der Druckwahl.</li>
+<li>Wechsle rechts die Handschrift. Lies «Sprachprobe lesen». Verändere Satzbau, Anrede und Blickrichtung. Schreibe mindestens 25 Wörter je Stimme.</li>
+<li>Belege jeden Versuch in einer Randnotiz. Beispiel für A mit dem Quellenwort «Schauspiel» und einer frei erfundenen Zeile <i>«Das Messer stockt» unterbricht Charlottes Satz, weil sie in diesem Augenblick selbst erschrickt, während Werther ein Schauspiel bewundert.</i> In B trennst Du Befund und Erfindung.</li>
+<li>Eckermanns KI stellt Deine Sätze neben die Belege. Sie misst sprachliche Nähe. Ob die Deutung überzeugt, bleibt eine Frage für die Lesenden.</li>
+<li>Öffne das Siegel. Zitiere aus jeder Fassung eine eigene Wendung in «…». Begründe Deine Wahl am Stil. In «Mein Heft» erscheinen auch die Gegenstimme und die Belege.</li></ol>
 <p>Im Register stehen dir drei Wege offen. Verfolge etwa den Streit am Wehr, bevor du als Zeugin schreibst.</p><p>Die Werkstatt gehört zum Spielstand. Wähle vor jedem Gerätewechsel «Änderungen speichern» und warte auf «Gespeichert». Lade auf dem anderen Gerät mit demselben Code die neueste Abschrift. Das Laden ersetzt auch die anderen Teile des Spiels.</p>
 <button class="primary" onclick="ui('close').click()">Zur Werkstatt</button>`)
 fetch('nachlass.json').then(res=>res.json()).then(data=>{

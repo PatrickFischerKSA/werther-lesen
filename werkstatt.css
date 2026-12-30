@@ -237,3 +237,20 @@ dialog:has(.leseraum) #close{position:fixed;right:6px;top:3px;background:transpa
 }
 .papier h3.schrift{white-space:normal;text-wrap:wrap}
 .lesekopf label{overflow:hidden} #blatt{font-size:16px;overflow:hidden}
+
+/* Briefstimmen und Belege */
+.konflikt{font:19px/1.48 Georgia;margin:.65em 0}
+.zeit{margin:18px 0 0;font:italic 18px Georgia;color:var(--auburn)}
+.ton,.probe p{font:17px/1.5 Georgia}
+.ton{color:#704030;padding-left:1em;border-left:2px solid #b8895e}
+.probe{border:0;padding:0;margin:8px 0}
+.probe summary,.probe button,.probe a{font:italic 17px/1.45 Georgia;color:var(--auburn);text-align:left}
+.probe blockquote{margin:.5em 0;padding:.3em 1em;border-left:2px solid var(--rule);background:transparent;font:italic 18px/1.5 Georgia}
+.auszug button{display:inline;text-align:left;font:19px/1.58 Georgia;color:var(--ink);min-height:0;padding:1px 0;text-decoration:underline dotted #954b38 1px;text-underline-offset:4px}
+.auszug button[aria-pressed=true]{background:#f1d6a9;color:#722c18;text-decoration-style:solid}
+.anweisung,#pruefspur{color:#79371d;font:italic 16px/1.5 Georgia}
+#arbeit #notiz{resize:vertical;font:italic 18px/35px Georgia;min-height:140px}
+#arbeit .spur{color:var(--ink)}
+#arbeit .spur em{line-height:1.4}
+#arbeit #belegarbeit{padding:7px 0}
+#arbeit .musterlink{font:italic 17px/1.45 Georgia;color:var(--auburn);text-align:left}#meister details{border:0;margin:4px 0 4px 12px;padding:0}
