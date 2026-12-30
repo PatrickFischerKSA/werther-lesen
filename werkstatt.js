@@ -323,5 +323,6 @@ fetch('nachlass.json').then(res=>res.json()).then(data=>{
  ui('lesen').onclick=()=>notesPage(reading)
  ui('heft').onclick=heft
  ui('quellen').onclick=sources
+ for(const k of ['quellen','heft','karte','kapitel','lesen'])ui(k).disabled=false
  go(i,false)
 }).catch(()=>ui('arbeit').textContent='Die Briefmappe konnte nicht geöffnet werden. Lade die Seite neu.')
