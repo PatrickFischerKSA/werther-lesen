@@ -555,6 +555,23 @@ document.addEventListener('click',e=>{
  if(c!=null)showClue(+c,el)
  if(n!=null)notesPage(+n,pos==null?null:+pos,el.dataset.path)
 })
+// Die Tastatur verkleinert oft nur den sichtbaren Ausschnitt des Dokuments.
+function schreibfenster(){
+ const d=$('dialog'),feld=ui('probeText'),v=window.visualViewport
+ const hoehe=v?.height??innerHeight
+ const eng=d.open&&feld&&document.activeElement===feld&&(!v||v.scale===1)&&
+  (innerHeight-hoehe>60||hoehe<220)
+ d.classList.toggle('federblick',!!eng)
+ if(eng){
+  d.style.setProperty('--sicht',Math.floor(hoehe)+'px')
+  d.style.setProperty('--oben',(v?.offsetTop??0)+'px')
+  d.scrollTop=0
+ }
+}
+window.visualViewport?.addEventListener('resize',schreibfenster)
+window.visualViewport?.addEventListener('scroll',schreibfenster)
+window.addEventListener('resize',schreibfenster)
+$('dialog').addEventListener('close',schreibfenster)
 // Probe im Leseraum. Alle Eingaben bleiben im Dialog, getrennt vom Spielstand.
 function nachlassprobe(){
  const [n,pos,label]=stimmen[0][5][7][0],blatt=pages[n-1].text
@@ -582,12 +599,13 @@ function nachlassprobe(){
  <p id="probeAntwort" role="status"></p>
  </div>
  <div id="probeFeder" hidden>
+ <p class="federfrage">Hände an der Rinde. Was sagst Du den Enkeln? Was bleibt im Tagebuch?</p>
  <p class="kleinblatt">Die Hände an der Rinde hast Du richtig erkannt. Was sagst Du den Enkeln? Was schreibst Du nur ins Tagebuch?</p>
  <p class="grossblatt">Behalte die Hände an der Rinde bei. Erfinde, was Charlotte den Kindern sagt und was sie nur ihrem Tagebuch anvertraut.</p>
  <p class="kleinblatt zitat">Blatt ${n} · «jedes mit seinem Händchen schon an der Rinde»</p>
  <label for="probeText">Dein Probeentwurf · 16. Juni 1803</label>
  <textarea id="probeText" aria-label="Dein Probeentwurf" maxlength="1000" rows="5">Heute schnitt ich den Kleinen Brot.</textarea>
- <button id="probeVergleich">Mit der Fundstelle vergleichen →</button>
+ <button id="probeVergleich"><span>Mit der Fundstelle vergleichen →</span><span class="kurz">Vergleichen</span></button>
  <div id="probeGegenueber" hidden>
  <div class="grossblatt"><h3 tabindex="-1">Aus dem Nachlass · Blatt ${n}</h3>
  <blockquote>${esc(blatt[pos][1])}</blockquote>
@@ -619,6 +637,15 @@ function nachlassprobe(){
  <p class="probemerke">Der Probeentwurf wird beim Verlassen verworfen.</p>
  </section></section>`)
  const d=$('dialog'),close=ui('close'),start=ui('probeText').value
+ $('.probelesen').addEventListener('click',e=>{
+  if(e.target.closest('button')&&d.classList.contains('federblick')){
+   ui('probeText')?.blur()
+   schreibfenster()
+  }
+ },true)
+ ui('probeText').onfocus=schreibfenster
+ // Erst nach dem Antippen umstellen, damit der Knopf unter dem Finger bleibt.
+ ui('probeText').onblur=()=>setTimeout(schreibfenster,160)
  const abschnitte=[...ui('probeOriginal').querySelectorAll('.schrift')]
  function blaettern(i){
   abschnitte.forEach((el,k)=>el.classList.toggle('aktuell',k===i))
@@ -641,11 +668,11 @@ function nachlassprobe(){
   ui('probenblatt').hidden=false
   ui('probeWeg').hidden=true
   ui('probeWahl').hidden=false
-  ui('probeZurueck').textContent='← Spielanleitung'
+  ui('probeZurueck').innerHTML='<span>← Spielanleitung</span><span class="kurz">← Anleitung</span>'
   close.setAttribute('aria-label','Schliessen')
   close.onclick=()=>d.close()
   d.oncancel=null
-  ui('probeLesen').textContent='Noch einmal lesen · Blatt '+n+' ↗'
+  ui('probeLesen').innerHTML='<span>Noch einmal lesen · Blatt '+n+' ↗</span><span class="kurz">Blatt '+n+'</span>'
   ui('probeWahl').prepend(ui('probeLesen'))
   zeige(ui('probeLesen'))
  }
@@ -672,7 +699,7 @@ function nachlassprobe(){
   if(!ende.hidden){
    ende.hidden=true
    seiten.hidden=false
-   ui('probeZurueck').textContent='← Spielanleitung'
+   ui('probeZurueck').innerHTML='<span>← Spielanleitung</span><span class="kurz">← Anleitung</span>'
    zeige(ui('probeAbschluss'))
   }else if(ui('probeOriginal').hidden)ui('hilfe').click()
   else zurueck()

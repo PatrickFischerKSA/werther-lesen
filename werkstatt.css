@@ -377,3 +377,21 @@ dialog .probestart{display:flex;align-items:center;gap:14px;text-align:left;font
  .probelesen #probeZurFeder{margin:0}
  .probelesen #probeFeder label,#probeWeg h2{display:none}
 }
+
+/* Schreibzeile über der Bildschirmtastatur */
+.probelesen :is(.kurz,.federfrage){display:none}
+dialog.federblick:has(.probelesen){position:fixed;top:var(--oben);bottom:auto;height:var(--sicht)}
+dialog.federblick:has(.probelesen) #close{top:var(--oben);right:0;width:36px;min-height:36px;height:36px;padding:0}
+.federblick .probelesen:has(.lesepaar:not([hidden])) .lesekopf{height:36px;justify-content:start;padding:0}
+.federblick .probelesen #probeZurueck{font-size:15px;padding:0 3px;min-height:36px}
+.federblick #probeZurueck span:first-child{display:none}
+.federblick #probeZurueck .kurz{display:inline}
+.federblick .probelesen .lesepaar{min-height:0;display:block}
+.federblick .probelesen #probenblatt{margin:0 auto;padding:2px 8px;animation:none}
+.federblick #probenblatt :is(#probeGegenueber,#probeFeder label,#probeFeder .kleinblatt,#probeFeder .grossblatt,#probeWahl>:not(#probeLesen),button>span:first-child){display:none}
+.federblick #probenblatt #probeWahl,.federblick #probenblatt #probeWahl #probeLesen,.federblick #probenblatt #probeVergleich,.federblick #probenblatt button .kurz{display:block}
+.federblick #probenblatt :is(#probeLesen,#probeVergleich){position:absolute;top:0;z-index:4;min-height:36px;padding:0 3px;color:#ffefd2;font:italic 15px Georgia}
+.federblick #probenblatt #probeLesen{right:calc(36px + 32%);width:20%;text-align:center}
+.federblick #probenblatt #probeVergleich{right:36px;width:32%;text-align:center}
+.federblick #probenblatt #probeFeder .federfrage{display:block;margin:0;font:15px/16px Georgia}
+.federblick #probenblatt #probeText{height:clamp(24px,calc(var(--sicht) - 110px),240px);margin:2px 0;min-height:0;font:italic 16px/22px Georgia}
