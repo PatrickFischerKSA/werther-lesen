@@ -289,3 +289,15 @@ dialog:has(.leseraum) #close{position:fixed;right:6px;top:3px;background:transpa
  @keyframes federschwung{from{transform:translate(-8px,3px) rotate(-22deg)}}
 }
 .vorgeschichte{font:18px/1.5 Georgia;margin:.65em 0}.herkunft blockquote{margin:0 0 1em}#arbeit .herkunft button{display:block;font:italic 17px Georgia;color:var(--auburn);text-align:left}
+
+dialog .probestart{display:flex;align-items:center;gap:14px;text-align:left;font:21px/1.35 Georgia;padding:12px 0;margin:8px 0}
+.probestart svg{flex:none}
+.probestart i{font-size:17px}
+.probelesen .lesekopf button{font:italic 18px Georgia}
+.probelesen .papier button{display:block;font:italic 18px/1.4 Georgia;padding:10px 0;text-align:left}
+.probelesen h2{font:normal 1.65em Georgia;text-wrap:balance}
+.probelesen .papier h3{margin-top:1em}
+.probelesen blockquote{font-size:.96em;background:none;padding:0 0 0 15px}
+.probelesen #probeText{background:repeating-linear-gradient(transparent 0 31px,#ab966566 31px 32px);border:0;padding:0;color:#173b50;font:italic 19px/32px Georgia}
+.probemerke{font:italic 16px/1.5 Georgia;color:#715337;margin-top:24px}
+#probeAntwort,#probeRat{color:#76331f;font-style:italic}

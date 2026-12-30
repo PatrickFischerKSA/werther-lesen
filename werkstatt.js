@@ -555,8 +555,104 @@ document.addEventListener('click',e=>{
  if(c!=null)showClue(+c,el)
  if(n!=null)notesPage(+n,pos==null?null:+pos,el.dataset.path)
 })
+// Probe im Leseraum. Alle Eingaben bleiben im Dialog, getrennt vom Spielstand.
+function nachlassprobe(){
+ const [n,pos,label]=stimmen[0][5][7][0],blatt=pages[n-1].text
+ modal(`<section class="leseraum probelesen" aria-label="Schreibprobe mit einer Fundstelle">
+ <div class="lesekopf"><button id="probeZurueck">← Spielanleitung</button></div>
+ <div class="lesepaar"><div class="kupfer" style="${attrs(0)}"><div><small>Schreibprobe · Generierte Weiterdichtung</small><h2>Was die Kinder nicht sehen</h2></div></div>
+ <article class="papier" id="probenblatt">
+ <div id="probeWeg">
+ <h2>Charlottes Tagebuch</h2>
+ <p>1803. Du bist Charlotte. Als Du Deinen Enkeln Brot schneidest, erinnerst Du Dich an Werther. Er sah Dich vor 32 Jahren beim Brotschneiden für Deine Geschwister.</p>
+ <p>Dein erster Satz steht schon im Probeentwurf.</p><blockquote>«Heute schnitt ich den Kleinen Brot.»</blockquote>
+ <p>Öffne «Wo steht das im Nachlass?» und tippe auf den Titel mit der Blattnummer. Was berühren die Kinder?</p>
+ <details class="probe herkunft"><summary>Wo steht das im Nachlass?</summary>
+ <button id="probeLesen">${esc(label)} · Blatt ${n} ↗</button>
+ <blockquote>${esc(blatt[pos][1])}</blockquote></details>
+ </div>
+ <div id="probeWahl" hidden>
+ <h2 tabindex="-1">Zurück am Schreibtisch</h2>
+ <p>Welches Detail findest Du tatsächlich im markierten Absatz?</p>
+ <button id="probeIrrtum">Die Kinder greifen nach der goldenen Uhr.</button>
+ <button id="probeRinde">Die Kinder legen ihre Hände an die Brotrinde.</button>
+ <p id="probeAntwort" role="status"></p>
+ </div>
+ <div id="probeFeder" hidden>
+ <p>Behalte die Hände an der Rinde bei. Erfinde, was Charlotte den Kindern sagt und was sie nur ihrem Tagebuch anvertraut.</p>
+ <label for="probeText">Dein Probeentwurf · 16. Juni 1803</label>
+ <textarea id="probeText" maxlength="1000" rows="5">Heute schnitt ich den Kleinen Brot.</textarea>
+ <button id="probeVergleich">Meinen Entwurf neben die Fundstelle legen →</button>
+ <div id="probeGegenueber" hidden>
+ <h3 tabindex="-1">Aus dem Nachlass · Blatt ${n}</h3>
+ <blockquote>${esc(blatt[pos][1])}</blockquote>
+ <h3>Dein Text</h3><p class="schrift" id="probeEigen"></p>
+ <p id="probeRat"></p>
+ <details class="probe"><summary>Eine mögliche Fortsetzung lesen</summary>
+ <blockquote>«Kaum lagen die kleinen Finger an der Kruste, da sah ich ihn wieder in der Tür. ‹Das Brot ist noch warm›, sagte ich. Ach, wie kalt mir die Hände waren!»</blockquote>
+ <p>Die Finger an der Kruste stammen aus dem Nachlass. Charlottes Worte und die kalten Hände sind erfunden. So spüren wir, was sie vor den Kindern verbirgt.</p></details>
+ <p>Im Spiel findest Du «Wo steht das im Nachlass?» unter der Vorgeschichte Deiner Rolle. Öffne den Titel mit der Blattnummer und kehre mit × zurück. Dein Entwurf bleibt stehen. Für A wählst Du zusätzlich einen Beleg aus Goethe, für B aus dem Stellenkommentar.</p>
+ <button id="probeWeiter">An meinem Entwurf im Spiel weiterschreiben →</button>
+ </div></div>
+ <p class="probemerke">Diese Probe wird beim Verlassen verworfen. Dein Spielstand bleibt unverändert.</p>
+ </article>
+ <article id="probeOriginal" class="papier" hidden>
+ <p><i>Charlottes erstes Heft · Blatt ${n} · 16. Juni 1803</i></p>
+ <p>Der gesuchte Absatz ist golden markiert. Achte auf die Hände der Kinder. Kehre dann mit × oben rechts zur Probe zurück.</p>
+ ${[pos-1,pos,pos+1].map(k=>`<p class="schrift ${k===pos?'marke':''}">${esc(blatt[k][1])}</p>`).join('')}
+ <button id="probeZurFeder">← Zurück zum Probeentwurf</button></article>
+ </div></section>`)
+ const d=$('dialog'),close=ui('close'),start=ui('probeText').value
+ function zeige(el){
+  el.focus({preventScroll:true})
+  el.scrollIntoView({block:'center'})
+ }
+ function zurueck(){
+  ui('probeOriginal').hidden=true
+  ui('probenblatt').hidden=false
+  ui('probeWeg').hidden=true
+  ui('probeWahl').hidden=false
+  ui('probeZurueck').textContent='← Spielanleitung'
+  close.setAttribute('aria-label','Schliessen')
+  close.onclick=()=>d.close()
+  d.oncancel=null
+  ui('probeLesen').textContent='Die Fundstelle noch einmal lesen · Blatt '+n+' ↗'
+  ui('probeWahl').prepend(ui('probeLesen'))
+  zeige($('#probeWahl h2'))
+ }
+ ui('probeLesen').onclick=()=>{
+  ui('probenblatt').hidden=true
+  ui('probeOriginal').hidden=false
+  ui('probeZurueck').textContent='← Zur Probe'
+  close.setAttribute('aria-label','Zurück zur Probe')
+  close.onclick=zurueck
+  d.oncancel=e=>{e.preventDefault();zurueck()}
+  $('.probelesen .marke').scrollIntoView({block:'center'})
+  close.focus({preventScroll:true})
+ }
+ ui('probeZurueck').onclick=()=>ui('probeOriginal').hidden?ui('hilfe').click():zurueck()
+ ui('probeZurFeder').onclick=zurueck
+ ui('probeIrrtum').onclick=()=>{
+  ui('probeAntwort').textContent='Die Uhr ist Charlottes Geburtstagsgeschenk. Lies die markierte Stelle noch einmal. Wo liegen die kleinen Hände?'
+ }
+ ui('probeRinde').onclick=()=>{
+  ui('probeAntwort').textContent='Genau. Du hast ein Detail gefunden, das die Erinnerung auslöst.'
+  ui('probeFeder').hidden=false
+  zeige(ui('probeText'))
+ }
+ ui('probeText').oninput=()=>ui('probeGegenueber').hidden=true
+ ui('probeVergleich').onclick=()=>{
+  const text=ui('probeText').value.trim()
+  ui('probeEigen').textContent=text||'Dein Blatt ist noch leer.'
+  ui('probeRat').textContent=!text||text===start?'Schreibe noch einen Satz dazu. Was passiert, als die Kinder nach der Kruste greifen?':normal(text).includes(normal(blatt[pos][1]))?'Du hast den ganzen Absatz übernommen. Behalte ein Detail und formuliere mit Deinen eigenen Worten, was Charlotte verschweigt.':'Prüfe Deinen Text. Welche Worte zeigen die Hände am Brot? An welcher Stelle erfährt das Tagebuch mehr als die Kinder?'
+  ui('probeGegenueber').hidden=false
+  zeige($('#probeGegenueber h3'))
+ }
+ ui('probeWeiter').onclick=()=>{d.close();ui('text').focus()}
+}
 ui('hilfe').onclick=()=>modal(`<h2>Willkommen im Nachlass</h2>
 <p>1855 ordnet Elisabeth die Papiere ihrer Mutter Charlotte. Was darf sie über die Familie verraten? Du probierst in zwölf Kapiteln aus, wie sich ein Ereignis mit der erzählenden Stimme verändert.</p>
+<button class="probestart" id="probeStart" onclick="nachlassprobe()" ${pages?'':'disabled'}>${feder}<span>Wo steht das im Nachlass?<br><i>Eine Stelle finden und selbst weiterschreiben →</i></span></button>
 <p>Du kannst in jedem Kapitel beginnen. Unter «Wo steht das im Nachlass?» findest Du die passenden Absätze für Deine Rolle. Du schreibst zugleich als Figur und als Herausgeber. Die Figur weiss nur, was sie damals erfahren konnte. In Deinen Randnotizen darfst Du späteres Wissen hinzuziehen.</p>
 <ol><li>Öffne links A und B und markiere jeweils eine Stelle. A stammt aus Goethes Roman, B aus dem mitgelieferten Stellenkommentar. Die Familienpapiere sind erfunden. Prüfe historische Aussagen an den verlinkten Vergleichstexten.</li>
 <li>Wähle ein Stilvorbild. Öffne den verlinkten Text und lies den Kommentar dazu. Probiere die Schreibweise in einer Fassung aus und schreibe die andere bewusst anders. Nenne das Vorbild bei der Druckwahl.</li>
@@ -568,6 +664,7 @@ ui('hilfe').onclick=()=>modal(`<h2>Willkommen im Nachlass</h2>
 <button class="primary" onclick="ui('close').click()">Zur Werkstatt</button>`)
 fetch('nachlass.json').then(res=>res.json()).then(data=>{
  pages=data.pages;appendix=data.appendix;paths=data.paths
+ if(ui('probeStart'))ui('probeStart').disabled=false
  ui('prev').onclick=()=>go(i-1)
  ui('next').onclick=()=>go(i+1)
  ui('kapitel').onchange=e=>go(+e.target.value)
