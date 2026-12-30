@@ -288,3 +288,4 @@ dialog:has(.leseraum) #close{position:fixed;right:6px;top:3px;background:transpa
  #nehmen:enabled svg{animation:federschwung .45s ease-out}
  @keyframes federschwung{from{transform:translate(-8px,3px) rotate(-22deg)}}
 }
+.vorgeschichte{font:18px/1.5 Georgia;margin:.65em 0}.herkunft blockquote{margin:0 0 1em}#arbeit .herkunft button{display:block;font:italic 17px Georgia;color:var(--auburn);text-align:left}

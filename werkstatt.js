@@ -108,6 +108,29 @@ function stimmenprobe(k){
 function vorbilder(){
  modal('<h2>Wie klingt ein abwesendes Du?</h2><p>Aus dem Stellenkommentar · S. 44–47</p>'+[[5,4],[7,4],[7,8],[7,10],[8,9]].map(([a,b])=>'<p>'+esc(appendix[a][b][1])+'</p>').join('')+'<h3>Zum Vergleich lesen</h3>'+[appendix[6][10],...appendix[8].slice(10)].map(sourceLink).join(''))
 }
+function auftakt(k){
+ if(k===0)return `<p class="konflikt">${stimmen[0][2]}</p>
+ <p><em>32 Jahre später.</em> Hier beginnt die erfundene Fortsetzung. Werther ist längst tot. Charlotte schneidet wieder Brot, diesmal für ihre Enkel. Sie erinnert sich an den jungen Mann in der Tür.</p>
+ <p>Schreibe zuerst <strong>A</strong> als Charlotte. Öffne dazu Werthers Brief. Streiche an, was Du aus seiner Beschreibung in Dein Tagebuch übernehmen möchtest.</p>`
+ return `<p class="konflikt"><em>1855, weitere 52 Jahre später.</em> Charlottes Tochter Elisabeth ordnet mit ihrem Bruder Johann, genannt Hans, die Familienpapiere. Hans schreibt, Vater Albert habe Mutter Charlotte immer unterstützt. Beim Abschreiben der Worte «in allen Wechselfällen des Lebens» stockt Elisabeth. Stimmt «allen» wirklich?</p>
+ <p><strong>Caroline ist Charlottes Schwester</strong> und damit Elisabeths Tante. Albert, Charlottes Mann, hat Caroline jährlich 120 Gulden zugesagt. Charlotte schreibt, dass Caroline seit Ostern acht weniger bekommt. Die acht Gulden liegen in Charlottes Nähkorb.</p>
+ <p>Weiss Albert davon? Das lässt Charlotte offen. Lies für <strong>B</strong> den Kommentar zur Familie und entscheide als Elisabeth, wie Du Deinem Bruder davon erzählst.</p>`
+}
+function lesebruecke(k){
+ if(k)return `<p>Mit «meiner Schwester» meint Charlotte <strong>Caroline</strong>, die Tante ihrer Tochter Elisabeth. Charlottes Mann Albert hat Caroline jährlich 120 Gulden zugesagt. Lies auch, was Charlotte zwei Absätze später schreibt.</p>`
+ return `<p>Werther steht 1771 in der Tür und sieht Lotte, also Charlotte, beim Brotschneiden für ihre Geschwister. Lies, was er sieht. Achte besonders auf das Brot. Wie könnte Charlotte 1803 dieselbe Bewegung beschreiben, wenn ihr dabei Werther wieder einfällt?</p>`
+}
+function fundstellen(voice){
+ return `<details class="probe herkunft"><summary>Wo steht das im Nachlass?</summary>
+ <p>Diese Stellen stammen aus der erfundenen Familiengeschichte. Du kannst sie hier nachlesen, während Du schreibst.</p>
+ ${voice[7].map(([n,pos,label])=>`<button data-read="${n}" data-pos="${pos}">${esc(label)} · Blatt ${n} ↗</button><blockquote>${esc(pages[n-1].text[pos][1])}</blockquote>`).join('')}</details>`
+}
+function wechselhilfe(k){
+ return k?'':`<details class="probe weg"><summary>Wie wird aus Werthers Brief mein Tagebucheintrag?</summary>
+ <p>Werther schreibt über Lotte «Sie hielt ein schwarzes Brot». In Deinem Tagebuch wird aus «sie» ein «ich». Du kannst jetzt erzählen, was niemand von aussen sieht.</p>
+ <p><i>Ein erfundenes Beispiel</i></p><blockquote>«Ich hielt das Brot noch in der Hand. Den Kindern sagte ich, ich sei müde. Ach, wie nahe mir die Tür auf einmal war!»</blockquote>
+ <p>Was antwortest Du den Enkeln? Was behältst Du für Dich? Schreibe Deine eigene Version.</p></details>`
+}
 function showClue(k,origin=document.activeElement){
  ui('zuruecklegen')?.click()
  const {n,note:[,,comment,at],excerpt}=clue(k)
@@ -123,15 +146,17 @@ function showClue(k,origin=document.activeElement){
  <div><small>${k?'Stellenkommentar':'Goethe · Werther'}</small>
  <h2>${k?'Blatt '+n:esc(date)}</h2>
  <i>${k?esc(date):esc(para)}</i></div></div>
+ ${i===0?lesebruecke(k):''}
  <p class="anweisung">Tippe auf eine Stelle, um sie anzustreichen.</p>
  <div class="auszug" role="group" aria-label="${esc(title)}">${parts.map((s,j)=>`<button data-stelle="${j}" aria-pressed="${record.beleg[k]===s}"><span>${esc(s)}</span></button>`).join('')}</div>
  <button id="nehmen" disabled>${feder}<span>Als Beleg für ${'AB'[k]} mitnehmen</span></button>
  <div class="florett" aria-hidden="true">❦</div>
  <div class="gegenblatt"><small>Aus dem Nachlass · Blatt ${n}</small>
  <blockquote>${esc(excerpt)}</blockquote>
+ ${i===0?`<blockquote>${esc(k?pages[3].text[4][1]:pages[1].text[9][1])}</blockquote>`:''}
  <button data-read="${n}" data-pos="${at}">Im Zusammenhang lesen ↗</button></div>
  <p class="frage">${stimmen[i][3+k]}</p>
- <details class="probe"><summary>${k?'Was ist überliefert?':'Stellenkommentar'}</summary><p>${k?'Der Kommentar deutet die erfundene Szene. Was wäre auch ausserhalb der Familienpapiere belegbar? Unterscheide in Deiner Randnotiz Befund und Vermutung.':esc(comment)}</p></details>
+ <details class="probe"><summary>${k?'Was ist belegt?':'Stellenkommentar'}</summary><p>${k?'Der Kommentar deutet die erfundene Szene. Was wäre auch ausserhalb der Familienpapiere belegbar? Unterscheide in Deiner Randnotiz Befund und Vermutung.':esc(comment)}</p></details>
  <details class="probe"><summary>Originale und Vergleichstexte</summary>${[appendix[1][stimmen[i][0][0]<40?4:6],...stimmen[i][1].map(([a,b])=>appendix[a][b])].map(sourceLink).join('')}</details>`
  let choice=record.beleg[k]
  const take=ui('nehmen')
@@ -184,9 +209,9 @@ function echoCheck(k){
  if(count(t)<25)return 'Schreibe mindestens 25 Wörter für Fassung '+ 'AB'[k]+'.'
  const own=zitate(m).filter(x=>count(x)>=2&&(' '+normal(t)+' ').includes(' '+x+' ')&&!normal(s).includes(x))
  if(!own.length)return 'Zitiere in der Randnotiz für '+who+' zwei oder mehr aufeinanderfolgende eigene Wörter in «…».'
- const scene=[stimmen[i][2],stimmen[i][5+k][3],clue(0).excerpt,clue(1).excerpt,...record.beleg].join(' ')
- const stems=new Set(eigen(scene).filter(w=>w.length>4).map(w=>w.slice(0,5)))
- const matches=new Set(eigen(t).map(w=>w.slice(0,5)).filter(w=>stems.has(w)))
+ const scene=[...(i===0?[pages[3].text[4][1],pages[1].text[9][1]]:[]),stimmen[i][2],stimmen[i][5+k][3],clue(0).excerpt,clue(1).excerpt,...record.beleg].join(' ')
+ const stems=new Set(eigen(scene).filter(w=>w.length>4||/^(brot|hand|kind|geld|wald|buch|wehr|band|puls|zeit|lohn|saum|arzt|acht)$/.test(w)).map(w=>w.slice(0,5)))
+ const matches=new Set(eigen(t).map(w=>stems.has(w.slice(0,4))?w.slice(0,4):w.slice(0,5)).filter(w=>stems.has(w)))
  if(matches.size<2)return 'Ich erkenne die Szene bei '+who+' noch kaum. Greife zwei Details aus der Szene auf. Suche zum Beispiel im Beleg nach Wörtern wie '+[...new Set(eigen(clue(k).excerpt).filter(w=>w.length>5))].slice(0,4).join(', ')+'.'
  const prose=m.replace(/[«„“"]([^»“”"]+)[»“”"]/g,'')
  if(!eigen(s).some(w=>words(normal(prose)).includes(w)))return 'Nenne in der Randnotiz für '+who+' ein konkretes Wort aus dem Beleg ausserhalb des eigenen Zitats.'
@@ -225,10 +250,10 @@ function work(){
  <h2>${q[1]}</h2>
  <button id="lupe" aria-label="Bild vergrössern · ${q[2]}" style="${attrs(i)}"><span aria-hidden="true">⤢</span></button>
  <button class="lesen" data-read="${q[0]}">Im Nachlass lesen · Blatt ${q[0]} →</button>
- <p class="konflikt">${fall[2]}</p>
- <details class="probe"><summary>Wer ordnet diese Papiere?</summary><p>Goethes Herausgeber lässt uns um Lottes Leben fürchten. In dieser generierten Weiterdichtung lebt sie weiter. 1855 richtet die Tochter Elisabeth die Papiere mit ihrem Bruder Johann für die Kinder ein. Ihre Auswahl schützt manche und belastet andere. Auch Du entscheidest mit dem Druck, welche Stimme bleibt.</p><button data-read="1" data-pos="7">Elisabeths Auftrag lesen ↗</button></details>
- <p class="aufforderung">Beginne mit A. Wähle eine Stelle bei Goethe und schreibe die Szene aus der Sicht Deiner Figur. Öffne danach B und nutze den Stellenkommentar für die zweite Fassung.</p>
- ${[0,1].map(k=>`<button class="spur" data-clue="${k}"><span>${'AB'[k]}</span><span><b>${zeuge(i,k)[0]}</b><em>${record.beleg[k]?'✓ '+esc(record.beleg[k]):fall[3+k]} ↗</em></span></button>`).join('')}
+ ${i===0?'':`<p class="konflikt">${fall[2]}</p>
+ <details class="probe"><summary>Wer ordnet diese Papiere?</summary><p>Goethes Herausgeber lässt uns um Lottes Leben fürchten. In dieser generierten Weiterdichtung lebt sie weiter. 1855 wählen Charlottes Kinder Elisabeth und Johann, genannt Hans, Briefe und Tagebuchseiten für die nächste Generation aus. Ihre Auswahl schützt manche und belastet andere. Auch Du entscheidest mit dem Druck, welche Stimme bleibt.</p><button data-read="1" data-pos="7">Elisabeths Auftrag lesen ↗</button></details>
+ <p class="aufforderung">Wähle bei A eine Stelle aus Goethes Roman. Sie dient Dir als Vergleich für Deine eigene Szene. Für B wählst Du eine Erklärung aus dem Stellenkommentar. Halte in den Randnotizen fest, wie Du beide Texte verwendet hast.</p>`}
+ ${[0,1].map(k=>`${i===0?auftakt(k):''}<button class="spur" data-clue="${k}"><span>${'AB'[k]}</span><span><b>${zeuge(i,k)[0]}</b><em>${record.beleg[k]?'✓ '+esc(record.beleg[k]):fall[3+k]} ↗</em></span></button>`).join('')}
  ${stilwahl()}
  <details class="probe"><summary>Originale und Vergleichstexte</summary>${fall[1].map(([a,b])=>sourceLink(appendix[a][b])).join('')}</details>
  <a class="wechsel" href="#pult">Zur Feder ↓</a>
@@ -237,7 +262,11 @@ function work(){
  <div class="stimmen"><b>Wer führt die Feder?</b>
  <div>${hands.map((name,k)=>`<button data-trial="${k}" aria-pressed="${k===trial}"><span>${'AB'[k]}</span> ${name}</button>`).join('<i aria-hidden="true">⁂</i>')}</div></div>
  <div class="handschrift">
- <p class="zeit">${voice[2]}</p><p class="auftrag">${voice[3]}</p>
+ <p class="zeit">${voice[2]}</p>
+ <p class="vorgeschichte">${voice[6]}</p>
+ ${fundstellen(voice)}
+ <p class="auftrag">${voice[3]}</p>
+ ${i===0?wechselhilfe(trial):''}
  ${stimmenprobe(trial)}
  <details class="probe einstieg"><summary>Wie könnte ich anfangen?</summary><blockquote>«${voice[5]}»</blockquote><p>Das ist ein erfundener Anfang. Du kannst ihn fortsetzen oder selbst beginnen.</p></details>
  <button class="musterlink" id="musterlink">${record.muster==null?'Wähle ein Stilvorbild für den Vergleich ↗':vorlagen[record.muster][0]+' · '+vorlagen[record.muster][2]}</button>
@@ -247,6 +276,7 @@ function work(){
  <div class="zeile"><small id="umfang"></small><button id="vergleich">Fassungen vergleichen ↗</button></div>
  </div>
  ${randnotiz(trial)}
+ ${i===0&&trial===0?'<button class="lesen" data-trial="1">Weiter zu B · Elisabeth liest Mutters Tagebuch →</button>':''}
  <div class="rand"><div class="ratgeber"><button id="hilfeRat">Einen Hinweis erbitten</button><button id="ki">Eckermanns KI fragen ↗</button></div>
  <div id="antwort" role="status"></div>
  <details class="technik"><summary>Wie liest Eckermann mit?</summary><small>Beim ersten Mal rund 145 MB. Die KI vergleicht Bedeutungen im Browser. Deine Texte bleiben bei der Prüfung auf dem Gerät. Sie kann sich irren.</small></details></div>
@@ -521,13 +551,13 @@ document.addEventListener('click',e=>{
  if(!el)return
  const {go:chapter,trial:k,clue:c,read:n,pos}=el.dataset
  if(chapter!=null)go(+chapter)
- if(k!=null){$('dialog').close();trial=record.active=+k;save();work();ui('text').focus({preventScroll:true});ui('pult').scrollIntoView({block:'nearest'})}
+ if(k!=null){$('dialog').close();trial=record.active=+k;save();work();$('.stimmen [aria-pressed=true]').focus({preventScroll:true});ui('pult').scrollIntoView({block:'start'})}
  if(c!=null)showClue(+c,el)
  if(n!=null)notesPage(+n,pos==null?null:+pos,el.dataset.path)
 })
 ui('hilfe').onclick=()=>modal(`<h2>Willkommen im Nachlass</h2>
 <p>1855 ordnet Elisabeth die Papiere ihrer Mutter Charlotte. Was darf sie über die Familie verraten? Du probierst in zwölf Kapiteln aus, wie sich ein Ereignis mit der erzählenden Stimme verändert.</p>
-<p>Du schreibst zugleich als Figur und als Herausgeber. Die Figur weiss nur, was sie damals erfahren konnte. In Deinen Randnotizen darfst Du späteres Wissen hinzuziehen.</p>
+<p>Du kannst in jedem Kapitel beginnen. Unter «Wo steht das im Nachlass?» findest Du die passenden Absätze für Deine Rolle. Du schreibst zugleich als Figur und als Herausgeber. Die Figur weiss nur, was sie damals erfahren konnte. In Deinen Randnotizen darfst Du späteres Wissen hinzuziehen.</p>
 <ol><li>Öffne links A und B und markiere jeweils eine Stelle. A stammt aus Goethes Roman, B aus dem mitgelieferten Stellenkommentar. Die Familienpapiere sind erfunden. Prüfe historische Aussagen an den verlinkten Vergleichstexten.</li>
 <li>Wähle ein Stilvorbild. Öffne den verlinkten Text und lies den Kommentar dazu. Probiere die Schreibweise in einer Fassung aus und schreibe die andere bewusst anders. Nenne das Vorbild bei der Druckwahl.</li>
 <li>Wähle oben den Namen Deiner Figur. Öffne «Sprachprobe lesen» für ein Beispiel aus dem Nachlass. Unter «Wie könnte ich anfangen?» findest Du einen erfundenen Satzanfang. Schreibe für jede Figur mindestens 25 Wörter mit zwei Details aus der Szene.</li>
