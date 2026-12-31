@@ -7,17 +7,14 @@
 #vortrag button,#vortrag select{font:600 14px system-ui;cursor:pointer;border:0;padding:6px 3px;min-height:35px;color:inherit;background:transparent}
 #vortrag button:hover{color:#efbd73}
 #vortrag #stimmeZu{font:24px Georgia;padding:0 7px}
-#vortrag #sprich{color:#ffdf9e;min-width:78px;text-align:left}
 #vortrag select{max-width:100%;border-bottom:1px solid #bf9d68}
 #vortrag option{background:#fff9ea;color:#19362c}
-#vortrag #stimmwahl{flex:1;min-width:75px}
 #vortrag audio{display:block;width:min(100%,640px);height:36px;margin:2px auto}
 #vortrag label{font:14px system-ui}
 #vortrag input{accent-color:#efbd73}
 @media(max-height:450px){
  #vortrag:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px}
  #vortrag .stimmzeile{gap:4px}
- #vortrag #stimmwahl{width:92px}
  #vortrag strong{font-size:14px}
  #vortrag #dateiton{flex:1}
 }

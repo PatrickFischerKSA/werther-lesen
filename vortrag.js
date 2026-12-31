@@ -1,215 +1,190 @@
-// Lokale Lesung. Nur installierte Stimmen und vom Benutzer gewählte Dateien.
+// Rainer, LibriVox. Zeitangaben beziehen sich auf die beiden Buchaufnahmen.
 function Lesestimme(texte,wechsel,blaettern){
- const el=id=>document.getElementById(id), leiste=el('vortrag'),seite=el('seiten')
- const synth=window.speechSynthesis,wahl=el('stimmwahl'),knopf=el('sprich'),ton=el('lokalton')
- const meldung=el('stimmstand'),folgen=el('stimmfolge')
- let stellen=[],index=0,blatt=-1,nr=0,lauf=false,rest=0,ansage,quelle='',beginn=0,ende=1,korrektur=0
- const gewichte=texte.map(b=>b[2].join(' ').length)
- const summe=i=>gewichte.slice(0,i).reduce((a,b)=>a+b,0)
- function weiter(){
-  if(!blaettern||!el('fortlaufend').checked||blatt+1>=texte.length)return false
-  if(quelle&&ende>=1)return false
-  blaettern(blatt+1,true)
-  if(!quelle)sprechen()
-  return true
- }
- function stimmen(){
-  const alt=wahl.value
-  wahl.replaceChildren()
-  for(const s of synth?.getVoices()||[]){
-   if(/^de([-_]|$)/i.test(s.lang)&&s.localService)wahl.add(new Option(s.name+' · '+s.lang,s.voiceURI))
+ const el=id=>document.getElementById(id),leiste=el('vortrag'),seite=el('seiten')
+ const ton=el('lokalton'),meldung=el('stimmstand'),folgen=el('stimmfolge')
+ const buch=i=>i<39?1:2
+ const anfang=i=>lesezeiten[i][0][2]
+ const eingebettet=el('ton1')!==null
+ let blatt=-1,stellen=[],aktuell=-1,von=0,bis=0,quelle='',buchNr=0,timer,verschiebung=0
+ const gewicht=[0]
+ for(const b of texte)gewicht.push(gewicht.at(-1)+b[2].join(' ').length)
+ function aufnahme(n){
+  if(!eingebettet)return 'lesung/werther-'+n+'.mp3'
+  const daten=el('ton'+n).textContent,teile=[]
+  for(let i=0;i<daten.length;i+=65536){
+   const s=atob(daten.slice(i,i+65536)),bytes=new Uint8Array(s.length)
+   for(let j=0;j<s.length;j++)bytes[j]=s.charCodeAt(j)
+   teile.push(bytes)
   }
-  if(!wahl.length)wahl.add(new Option('Deutsche Stimme fehlt',''))
-  else if([...wahl.options].some(o=>o.value===alt))wahl.value=alt
-  if(!leiste.hidden&&!quelle&&!lauf)stand()
+  return URL.createObjectURL(new Blob(teile,{type:'audio/mpeg'}))
  }
- function stand(){
-  knopf.textContent=lauf?'Ⅱ Pause':index>=stellen.length?'↻ Nochmals':'▶ Lesen'
-  knopf.disabled=!!quelle||!wahl.value
-  meldung.textContent=quelle?'Tondatei · Leselicht nach Dauer geschätzt':!wahl.value?
-   'Installiere eine deutsche Stimme auf dem Gerät oder wähle eine Tondatei.':
-   'Gerätestimme · Stelle '+Math.min(index+1,stellen.length)+' von '+stellen.length
- }
- function licht(i,anteil=0){
-  if(i!==index)stellen[index]?.span.classList.remove('beleuchtet')
-  index=i
-  const span=stellen[i]?.span
-  if(!span)return
-  span.classList.add('beleuchtet')
-  if(!folgen.checked)return
-  const r=span.getBoundingClientRect(),h=seite.clientHeight,zeilen=span.getClientRects()
-  const z=r.height<h-20?r:zeilen[Math.floor(anteil*(zeilen.length-1))]
-  if(z&&(z.top<6||z.bottom>h-8))seite.scrollTop+=z.top-Math.max(6,(h-z.height)*.35)
- }
- function halt(){
-  nr++
-  if(ansage){ansage=null;synth.cancel()}
-  lauf=false
-  stand()
- }
- function sprechen(){
-  const stimme=synth?.getVoices().find(x=>x.localService&&x.voiceURI===wahl.value)
-  if(!stimme||quelle)return
-  if(index>=stellen.length){index=rest=0}
-  const s=stellen[index],start=rest,token=++nr
-  const u=new SpeechSynthesisUtterance(s.text.slice(start))
-  u.voice=stimme
-  u.lang=stimme.lang
-  u.rate=Number(el('sprechtempo').value)
-  ansage=u
-  lauf=true
-  licht(index)
-  stand()
-  u.onboundary=e=>{
-   if(token!==nr||e.name!=='word')return
-   rest=start+e.charIndex
-   licht(index,Math.min(1,rest/s.text.length))
-  }
-  u.onerror=()=>{
-   if(token!==nr)return
-   ansage=null
-   lauf=false
-   stand()
-   meldung.textContent='Die Stimme konnte nicht lesen. Wähle eine andere Stimme oder eine Datei.'
-  }
-  u.onend=()=>{
-   if(token!==nr)return
-   ansage=null
-   rest=0
-   licht(index+1)
-   if(index<stellen.length)sprechen()
-   else if(!weiter()){lauf=false;stand();meldung.textContent='Ende dieses Blatts'}
-  }
-  synth.speak(u)
- }
- function dateiZu(){
+ function freigeben(){
   ton.pause()
-  if(quelle){
-   URL.revokeObjectURL(quelle)
-   quelle=''
-   ton.removeAttribute('src')
-   ton.load()
-  }
-  el('dateiton').hidden=true
-  el('stimmton').hidden=false
+  if(ton.src.startsWith('blob:'))URL.revokeObjectURL(ton.src)
+  ton.removeAttribute('src')
+  ton.load()
+  buchNr=0
+  quelle=''
   el('tondatei').value=''
  }
- function zu(){
-  if(leiste.hidden)return
-  halt()
-  dateiZu()
-  leiste.hidden=true
-  for(const p of document.querySelectorAll('#letter p'))p.textContent=p.textContent
-  el('klang').hidden=false
-  el('stimme').setAttribute('aria-expanded','false')
+ function text(){
+  aktuell=-1
+  verschiebung=0
   stellen=[]
+  const zeiten=lesezeiten[blatt],absatz=document.querySelectorAll('#letter p')
+  absatz.forEach(p=>p.replaceChildren())
+  zeiten.forEach(([j,start,t],k)=>{
+   const nachher=zeiten[k+1]
+   const span=document.createElement('span')
+   span.textContent=texte[blatt][2][j].slice(start,nachher?.[0]===j?nachher[1]:undefined)
+   absatz[j].append(span)
+   stellen.push({span,t})
+  })
+ }
+ function licht(i,anteil=0,immer=false){
+  if(i!==aktuell){
+   stellen[aktuell]?.span.classList.remove('beleuchtet')
+   aktuell=i
+   stellen[i]?.span.classList.add('beleuchtet')
+  }
+  const span=stellen[i]?.span
+  if(!span||(!folgen.checked&&!immer))return
+  const r=span.getBoundingClientRect(),h=seite.clientHeight,zeilen=span.getClientRects()
+  const z=r.height<h-20?r:zeilen[Math.floor(anteil*(zeilen.length-1))]
+  if(z&&(immer||z.top<6||z.bottom>h-8))seite.scrollTop+=z.top-Math.max(6,(h-z.height)*.35)
+ }
+ function bereit(){
+  meldung.textContent=quelle?'Eigene Aufnahme · Zeiten geschätzt':'Rainer · LibriVox · Blatt '+(blatt+1)+' von 95'
+ }
+ function zeitbereich(){
+  von=anfang(blatt)
+  bis=blatt===38||blatt===94?ton.duration:anfang(blatt+1)
+  if(quelle){
+   const umfang=el('umfangTon').value
+   const a=umfang==='gesamt'?0:umfang==='buch'?(blatt<39?0:39):blatt
+   const b=umfang==='gesamt'?texte.length:umfang==='buch'?(blatt<39?39:texte.length):blatt+1
+   const sek=i=>ton.duration*(gewicht[i]-gewicht[a])/(gewicht[b]-gewicht[a])
+   von=sek(blatt)
+   bis=sek(blatt+1)
+   const laenge=stellen.reduce((s,x)=>s+x.span.textContent.length,0)
+   let pos=0
+   for(const x of stellen){x.t=von+(bis-von)*pos/laenge;pos+=x.span.textContent.length}
+  }
+ }
+ function nachfuehren(){
+  if(leiste.hidden||!stellen.length||!Number.isFinite(ton.duration)||ton.seeking)return
+  const t=ton.currentTime
+  if(t>=bis-.02&&!ton.paused){
+   if(weiter())return
+   ton.pause()
+   meldung.textContent='Ende dieses Blatts'
+   return
+  }
+  const zeit=t+verschiebung
+  const i=Math.max(0,stellen.findLastIndex(x=>x.t<=zeit))
+  const ende=stellen[i+1]?.t??bis
+  licht(i,Math.max(0,Math.min(1,(zeit-stellen[i].t)/Math.max(.01,ende-stellen[i].t))))
+ }
+ function weiter(){
+  if(!blaettern||!el('fortlaufend').checked||blatt>=94||quelle&&bis>=ton.duration-.02)return false
+  blaettern(blatt+1,true)
+  return true
+ }
+ function spielen(){
+  ton.play().catch(e=>{
+   if(e.name!=='AbortError'&&!leiste.hidden)meldung.textContent='Bitte die Wiedergabe am Abspielknopf starten.'
+  })
+ }
+ function positionieren(){
+  if(leiste.hidden||!Number.isFinite(ton.duration))return
+  zeitbereich()
+  ton.currentTime=von
+  bereit()
+  licht(0)
+ }
+ function laden(){
+  freigeben()
+  buchNr=buch(blatt)
+  el('umfangTon').hidden=el('zurLesung').hidden=true
+  ton.src=aufnahme(buchNr)
+  ton.load()
+  spielen()
  }
  function auf(){
   wechsel()
   leiste.hidden=false
   el('klang').hidden=true
   el('stimme').setAttribute('aria-expanded','true')
-  stellen=[]
-  index=rest=korrektur=0
-  let laenge=0
-  for(const p of document.querySelectorAll('#letter p')){
-   const text=p.textContent
-   p.replaceChildren()
-   // Kurze Sinneinheiten vermeiden lange Sprechaufträge unter Windows.
-   let pos=0
-   while(pos<text.length){
-    let bis=text.length
-    if(bis-pos>145){
-     const a=text.slice(pos+44,pos+145)
-     const grenze=a.search(/[.!?;:][»“”]?\s/)
-     const schnitt=grenze>=0?a.indexOf(' ',grenze):Math.max(a.lastIndexOf(', '),a.lastIndexOf(' – '))
-     bis=pos+45+(schnitt>=0?schnitt:Math.max(0,a.lastIndexOf(' ')))
-    }
-    const span=document.createElement('span')
-    span.textContent=text.slice(pos,bis)
-    p.append(span)
-    if(span.textContent.trim())stellen.push({span,text:span.textContent,ab:laenge})
-    laenge+=bis-pos
-    pos=bis
-   }
-  }
-  for(const s of stellen)s.ab/=laenge
-  stimmen()
-  stand()
+  text()
+  meldung.textContent='Lesung wird geladen …'
+  laden()
  }
- function tonlicht(){
-  if(!quelle||!Number.isFinite(ton.duration)||!ton.duration)return
-  const fort=(ton.currentTime/ton.duration-beginn)/(ende-beginn)+korrektur
-  const i=Math.max(0,stellen.findLastIndex(s=>s.ab<=fort))
-  const anfang=stellen[i].ab
-  licht(i,Math.min(1,Math.max(0,(fort-anfang)/((stellen[i+1]?.ab??1)-anfang))))
-  if(ton.currentTime>=ton.duration*ende&&!ton.paused){
-   if(weiter())return
-   ton.pause()
-   meldung.textContent='Ende dieses Blatts'
-  }
+ function zu(){
+  if(leiste.hidden)return
+  leiste.hidden=true
+  clearInterval(timer)
+  freigeben()
+  for(const p of document.querySelectorAll('#letter p'))p.textContent=p.textContent
+  el('klang').hidden=false
+  el('stimme').setAttribute('aria-expanded','false')
+  stellen=[]
+ }
+ function blattwechsel(i,automatisch=false){
+  const vorher=blatt
+  blatt=i
+  if(leiste.hidden)return
+  const umfang=el('umfangTon').value
+  if(!blaettern&&!automatisch)return zu()
+  if(quelle&&(umfang==='blatt'||umfang==='buch'&&buch(vorher)!==buch(i)))return zu()
+  text()
+  bereit()
+  if(!quelle&&buchNr!==buch(i))return laden()
+  zeitbereich()
+  if(!automatisch)ton.currentTime=von
+  licht(0)
  }
  function springe(delta){
-  const i=Math.min(stellen.length-1,Math.max(0,index+delta))
-  if(quelle){
-   if(ton.duration)korrektur=stellen[i].ab-(ton.currentTime/ton.duration-beginn)/(ende-beginn)
-   licht(i)
-   return
-  }
-  const weiter=lauf
-  halt()
-  rest=0
-  licht(i)
-  if(weiter)sprechen()
-  else stand()
+  if(!Number.isFinite(ton.duration))return
+  const i=Math.min(stellen.length-1,Math.max(0,aktuell+delta))
+  if(quelle)verschiebung=stellen[i].t-ton.currentTime
+  else ton.currentTime=stellen[i].t
+  licht(i,0,true)
  }
- function bereich(fortlaufend=false){
-  const umfang=el('umfangTon').value
-  const von=umfang==='gesamt'?0:umfang==='buch'?(blatt<39?0:39):blatt
-  const bis=umfang==='gesamt'?texte.length:umfang==='buch'?(blatt<39?39:texte.length):blatt+1
-  const dauer=summe(bis)-summe(von)
-  beginn=(summe(blatt)-summe(von))/dauer
-  ende=(summe(blatt+1)-summe(von))/dauer
-  korrektur=0
-  if(fortlaufend!==true&&Number.isFinite(ton.duration))ton.currentTime=beginn*ton.duration
-  stand()
-  tonlicht()
+ ton.onloadedmetadata=positionieren
+ ton.onplaying=()=>{
+  bereit()
+  clearInterval(timer)
+  timer=setInterval(nachfuehren,150)
  }
+ ton.onpause=()=>clearInterval(timer)
+ ton.onplay=()=>{
+  if(ton.currentTime>=bis-.02||ton.currentTime<von)ton.currentTime=von
+ }
+ ton.onseeked=()=>{
+  if(leiste.hidden||!Number.isFinite(ton.duration))return
+  if(!quelle&&blaettern&&(ton.currentTime<von-.05||ton.currentTime>=bis)){
+   const i=lesezeiten.findLastIndex((row,j)=>buch(j)===buchNr&&row[0][2]<=ton.currentTime)
+   if(i>=0&&i!==blatt)blaettern(i,true)
+  }else if(ton.currentTime<von-.05||ton.currentTime>bis+.05)ton.currentTime=von
+  nachfuehren()
+ }
+ ton.onended=()=>{if(!weiter())meldung.textContent='Ende der Lesung'}
+ ton.onerror=()=>{if(!leiste.hidden&&ton.hasAttribute('src'))meldung.textContent='Tondatei nicht verfügbar. Bitte die Aufnahme erneut öffnen.'}
  el('tondatei').onchange=e=>{
   const datei=e.target.files[0]
   if(!datei)return
-  halt()
-  dateiZu()
+  freigeben()
   quelle=URL.createObjectURL(datei)
-  el('stimmton').hidden=true
-  el('dateiton').hidden=false
+  el('umfangTon').hidden=el('zurLesung').hidden=false
   ton.src=quelle
-  stand()
+  ton.load()
  }
- ton.onloadedmetadata=bereich
- ton.ontimeupdate=tonlicht
- ton.onplay=()=>{if(ton.currentTime>=ton.duration*ende||ton.currentTime<ton.duration*beginn)ton.currentTime=ton.duration*beginn}
- ton.onerror=()=>{if(quelle)meldung.textContent='Dieses Tonformat kann der Browser nicht lesen. Versuche eine MP3-Datei.'}
- el('umfangTon').onchange=bereich
- el('zurStimme').onclick=()=>{dateiZu();rest=0;stand()}
+ el('umfangTon').onchange=positionieren
+ el('zurLesung').onclick=()=>{text();laden()}
  el('stimme').onclick=()=>leiste.hidden?auf():zu()
  el('stimmeZu').onclick=zu
  el('stimmeVor').onclick=()=>springe(1)
  el('stimmeZurueck').onclick=()=>springe(-1)
- folgen.onchange=()=>licht(index)
- knopf.onclick=()=>lauf?halt():sprechen()
- wahl.onchange=el('sprechtempo').onchange=()=>{if(lauf){halt();sprechen()}}
- synth?.addEventListener('voiceschanged',stimmen)
- stimmen()
- function blattwechsel(i,automatisch=false){
-  const umfang=el('umfangTon').value
-  const behalten=quelle&&(umfang==='gesamt'||(umfang==='buch'&&(blatt<39)===(i<39)))
-  blatt=i
-  if(leiste.hidden)return
-  if(!automatisch&&!behalten)return zu()
-  if(!automatisch)ton.pause()
-  auf()
-  if(quelle)bereich(automatisch)
- }
+ folgen.onchange=nachfuehren
  return {zu,blatt:blattwechsel}
 }
