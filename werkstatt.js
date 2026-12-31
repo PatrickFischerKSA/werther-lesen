@@ -39,7 +39,9 @@ function save(){
   ui('sicherung').textContent='Auf diesem Gerät bewahrt. Vor dem Gerätewechsel unter «Spielstand» sichern und «Gespeichert» abwarten.'
  }catch{ui('sicherung').textContent='Speichern auf diesem Gerät fehlgeschlagen. Sichere dein Heft als PDF.'}
 }
+const vorleser=Briefklang($('dialog'),n=>notesPage(n))
 function modal(html){
+ if(!html.includes('id="blatt"'))vorleser.ende()
  ui('inside').innerHTML=html
  const d=$('dialog')
  if(!d.open)d.showModal()
@@ -485,6 +487,7 @@ function notesPage(n,at,path){
  ${links.length?'<details><summary>Quellen zu diesem Blatt</summary>'+links.map(sourceLink).join('')+'</details>':''}
  </article></div></section>`)
  const room=$('.leseraum')
+ vorleser.blatt(n,at)
  ui('blatt').onchange=e=>notesPage(+e.target.value)
  room.onclick=e=>{
   const fold=e.target.dataset.fold
@@ -741,6 +744,7 @@ function nachlassprobe(){
 ui('hilfe').onclick=()=>modal(`<h2>Willkommen im Nachlass</h2>
 <p>1855 ordnet Elisabeth die Papiere ihrer Mutter Charlotte. Was darf sie über die Familie verraten? Du probierst in zwölf Kapiteln aus, wie sich ein Ereignis mit der erzählenden Stimme verändert.</p>
 <button class="probestart" id="probeStart" onclick="nachlassprobe()" ${pages?'':'disabled'}>${feder}<span>Wo steht das im Nachlass?<br><i>Eine Stelle finden und selbst weiterschreiben →</i></span></button>
+<p>Mit «Hörbuch» hörst Du die 37 Blätter der generierten Weiterdichtung. Wähle oben ein Blatt. Das Licht wandert mit der Stimme und die Seiten wechseln von selbst. «Folgen» schaltet das Mitscrollen um. Mit «Mit Ton sichern» erhältst Du Text und Lesung in einer Datei für unterwegs.</p>
 <p>Du kannst in jedem Kapitel beginnen. Unter «Wo steht das im Nachlass?» findest Du die passenden Absätze für Deine Rolle. Du schreibst zugleich als Figur und als Herausgeber. Die Figur weiss nur, was sie damals erfahren konnte. In Deinen Randnotizen darfst Du späteres Wissen hinzuziehen.</p>
 <ol><li>Öffne links A und B und markiere jeweils eine Stelle. A stammt aus Goethes Roman, B aus dem mitgelieferten Stellenkommentar. Die Familienpapiere sind erfunden. Prüfe historische Aussagen an den verlinkten Vergleichstexten.</li>
 <li>Wähle ein Stilvorbild. Öffne den verlinkten Text und lies den Kommentar dazu. Probiere die Schreibweise in einer Fassung aus und schreibe die andere bewusst anders. Nenne das Vorbild bei der Druckwahl.</li>
@@ -758,11 +762,13 @@ fetch('nachlass.json').then(res=>res.json()).then(data=>{
  ui('kapitel').onchange=e=>go(+e.target.value)
  ui('karte').onclick=gallery
  ui('lesen').onclick=()=>notesPage(reading)
+ ui('hoeren').disabled=false
+ ui('hoeren').onclick=()=>{notesPage(reading);vorleser.spielen()}
  ui('heft').onclick=heft
  ui('quellen').onclick=sources
  for(const k of ['quellen','heft','karte','kapitel','lesen'])ui(k).disabled=false
  go(i,false)
- if(location.hash==='#nachlass')notesPage(1)
+ if(['#nachlass','#hoerbuch'].includes(location.hash))notesPage(1)
  else if(new URLSearchParams(location.search).get('probe')==='was-die-kinder-nicht-sehen'){
   nachlassprobe()
   if(location.hash==='#drehprobe')import('./drehprobe.js').then(m=>m.start())

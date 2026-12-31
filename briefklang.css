@@ -1,0 +1,13 @@
+.briefklang{position:fixed;bottom:0;left:0;right:0;background:#153630;color:#fff3d6;padding:6px 10px max(6px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:6px 18px;z-index:6;flex-wrap:wrap;font:16px Georgia,serif;box-shadow:0 -3px 12px #38270620}
+.briefklang audio{width:min(440px,46vw);height:38px}
+.briefklang label{font:inherit;display:flex;align-items:center;gap:4px;cursor:pointer}
+.briefklang input{width:18px;height:18px;accent-color:#ab572b}
+.briefklang a,.briefklang button{background:none;color:#ffdb99;border:0;font:italic 17px Georgia,serif;padding:6px 0;cursor:pointer}
+.briefklang [hidden],.briefklang small:empty,dialog:not(:has(#blatt)) .briefklang{display:none}
+.papier .vorgelesen{background:#ffe29b;box-shadow:0 0 0 5px #ffe29b;border-radius:2px;color:#302211}
+.leseraum:has(#blatt) .papier{padding-bottom:145px}
+@media(max-width:650px){
+ .briefklang{gap:3px 12px;font-size:15px}
+ .briefklang audio{width:calc(100% - 94px)}
+ .briefklang a,.briefklang button{font-size:15px}
+}
