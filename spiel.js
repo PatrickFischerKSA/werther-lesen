@@ -79,6 +79,7 @@ function render(i,top=true){
  }
  $('#reply').oninput=()=>{briefHoehe();d.text=$('#reply').value;d.sent=false;delete d.grund;save();check()}
  check()
+ Hoerbuch.blatt(i)
  if(top)$('#seiten').scrollTop=0
 }
 function hint(){
@@ -124,6 +125,7 @@ function zuordnen(i){
  $('#comment').textContent=(i===k?'Das passt zur Rahmung. ':'Prüfe deine Lesart am Übergang zum vorigen Absatz. ')+['Der Absatz steht in Werthers Aufzeichnung. Wo leiht er jemand anderem seine Stimme?','Hier führt der Herausgeber durch das Material. Welche Behauptung könnte er kaum selbst bezeugen?','Hier hörst du die Stimmen aus Ossian in Werthers Übertragung. Wer spricht durch wen?'][k]+' Deine Zuschreibung bleibt in der Ausgabe stehen.'
 }
 function schicht(value){
+ if(value)Hoerbuch.schliessen()
  document.querySelectorAll('#letter p').forEach((p,j)=>p.hidden=value!==0&&layer(j)!==value-1)
 }
 const synonyms={Schuld:'unschuld|verantwort|reue',Tal:'thal|bach|wiese',Kunst:'maler|zeich|pinsel',Krug:'krüg|wasser',Stand:'ständ|rang',Bäume:'baum|bäum',Nähe:'nah|näher',Gehen:'geh|ging',Mutter:'mütter',Tod:'sterb|tode',Hand:'händ',Kind:'knabe',Augen:'auge|blick',Beistand:'beisteh|komme|hilfe',Fort:'reis|aufbruch',Wärme:'warm',Gefallen:'gefällt',Gerecht:'recht',Halt:'halten|hält',Geben:'gib|gab'}
@@ -191,6 +193,7 @@ function echoNotiz(){
  $('#echo').innerHTML=notes?'<details><summary>Meine Hörnotizen</summary>'+notes+'</details>':''
 }
 function musik(){
+ Hoerbuch.schliessen()
  const passage=r[2][d.mark??0]
  modal(`<b>Musik · Blatt ${n+1}</b><h2>Ein Brief, zwei Klangwelten</h2>
  <p>Lies die Stelle erst in Stille. Wähle eine Aufnahme. Du kannst das Filmfenster beim Schreiben einklappen. Die Musik läuft weiter.</p>
