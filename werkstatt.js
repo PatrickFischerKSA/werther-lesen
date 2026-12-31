@@ -744,7 +744,21 @@ function nachlassprobe(){
 ui('hilfe').onclick=()=>modal(`<h2>Willkommen im Nachlass</h2>
 <p>1855 ordnet Elisabeth die Papiere ihrer Mutter Charlotte. Was darf sie über die Familie verraten? Du probierst in zwölf Kapiteln aus, wie sich ein Ereignis mit der erzählenden Stimme verändert.</p>
 <button class="probestart" id="probeStart" onclick="nachlassprobe()" ${pages?'':'disabled'}>${feder}<span>Wo steht das im Nachlass?<br><i>Eine Stelle finden und selbst weiterschreiben →</i></span></button>
-<p>Mit «Hörbuch» hörst Du die 37 Blätter der generierten Weiterdichtung. Wähle oben ein Blatt. Das Licht wandert mit der Stimme und die Seiten wechseln von selbst. «Folgen» schaltet das Mitscrollen um. Mit «Mit Ton sichern» erhältst Du Text und Lesung in einer Datei für unterwegs.</p>
+<p>Mit «Hörbuch» kannst Du alle 37 Blätter hören und mitlesen.</p>
+<details id="mitTon"><summary>«Briefstimmen» mit Ton herunterladen und ohne Internet lesen</summary>
+<h3>Solange Du noch im Netz bist</h3>
+<ol><li>Öffne <a href="teil3.html#hoerbuch" target="_blank" rel="noopener">die 37 Blätter in einem neuen Fenster</a>. So kannst Du hier nachschauen.</li>
+<li>Wähle unten <strong>«Mit Ton sichern ↓»</strong>. Warte, bis «Lesedatei wird vorbereitet …» verschwindet. Beginnt der Download nicht von selbst, tippe auf «Lesedatei speichern ↓».</li>
+<li>Warte, bis <strong>Briefstimmen.html</strong> vollständig gespeichert ist (rund 100 MB). Darin stecken Text und Ton. «MP3 ↓» gibt Dir allein die Aufnahme.</li></ol>
+<h3>Wo findest Du die Datei?</h3>
+<details><summary>Windows</summary><p>Drücke die Windows-Taste und E zugleich. Öffne im Explorer «Downloads». Klicke mit der rechten Maustaste auf «Briefstimmen» und wähle «Öffnen mit» → Edge oder Chrome. Die Endung .html ist manchmal ausgeblendet.</p></details>
+<details><summary>iPad und iPhone</summary><p>Öffne «Dateien» → «Durchsuchen» → «Downloads». Schau auch unter «iCloud Drive» nach. Kopiere die Datei vor der Reise nach «Auf meinem iPad» oder «Auf meinem iPhone».</p><p>Halte die Kopie gedrückt. Wähle über «Öffnen mit» oder «Teilen» eine App, die lokale HTML-Dateien mit JavaScript und Ton abspielt, falls eine solche App angeboten wird. Die Vorschau allein reicht oft nicht.</p></details>
+<details><summary>Android-Handy</summary><p>Öffne «Dateien» oder «Eigene Dateien» und gehe zu «Downloads». Tippe auf «Briefstimmen.html». Falls Du gefragt wirst, wähle einen Browser, etwa Chrome. In Chrome findest Du die Datei auch unter ⋮ → «Downloads».</p></details>
+<h3>Die Hörprobe vor dem Aufbruch</h3>
+<p>Schalte WLAN und mobile Daten aus. Öffne die gespeicherte Datei von Deinem Gerät. Wähle oben ein Blatt und tippe unten auf <strong>«▶ Hörbuch»</strong>. Der gesprochene Absatz leuchtet golden auf. Mit «Folgen» rollt der Text mit. Auch wenn Du «Folgen» ausschaltest, blättert die Lesung von selbst weiter. Mit der Pausentaste hältst Du sie an.</p>
+<p><strong>Keine Stimme oder kein Abspielknopf?</strong> Prüfe die Lautstärke und öffne die Datei in einer anderen geeigneten App. Geht das auf Deinem Gerät nicht, verbinde Dich nochmals mit dem Netz und lade über «MP3 ↓» die Aufnahme zum Hören herunter. Für das Leselicht kannst Du den Schülerlink mit Internet verwenden.</p>
+<p>Die Lesedatei enthält die 37 Blätter. Zum Schreiben und Sichern Deiner Entwürfe kehrst Du über den Schülerlink in die Werkstatt zurück.</p>
+</details>
 <p>Du kannst in jedem Kapitel beginnen. Unter «Wo steht das im Nachlass?» findest Du die passenden Absätze für Deine Rolle. Du schreibst zugleich als Figur und als Herausgeber. Die Figur weiss nur, was sie damals erfahren konnte. In Deinen Randnotizen darfst Du späteres Wissen hinzuziehen.</p>
 <ol><li>Öffne links A und B und markiere jeweils eine Stelle. A stammt aus Goethes Roman, B aus dem mitgelieferten Stellenkommentar. Die Familienpapiere sind erfunden. Prüfe historische Aussagen an den verlinkten Vergleichstexten.</li>
 <li>Wähle ein Stilvorbild. Öffne den verlinkten Text und lies den Kommentar dazu. Probiere die Schreibweise in einer Fassung aus und schreibe die andere bewusst anders. Nenne das Vorbild bei der Druckwahl.</li>
@@ -768,7 +782,13 @@ fetch('nachlass.json').then(res=>res.json()).then(data=>{
  ui('quellen').onclick=sources
  for(const k of ['quellen','heft','karte','kapitel','lesen'])ui(k).disabled=false
  go(i,false)
- if(['#nachlass','#hoerbuch'].includes(location.hash))notesPage(1)
+ if(location.hash==='#mit-ton'){
+  ui('hilfe').click()
+  ui('mitTon').open=true
+  ui('mitTon').querySelector('summary').focus()
+  ui('mitTon').scrollIntoView({block:'start'})
+ }
+ else if(['#nachlass','#hoerbuch'].includes(location.hash))notesPage(1)
  else if(new URLSearchParams(location.search).get('probe')==='was-die-kinder-nicht-sehen'){
   nachlassprobe()
   if(location.hash==='#drehprobe')import('./drehprobe.js').then(m=>m.start())
