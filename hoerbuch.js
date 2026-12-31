@@ -3,6 +3,7 @@ const Hoerbuch=(()=>{
  const dock=ui('lesung'),kasten=ui('aufnahme'),knopf=ui('vorlesen'),status=ui('lesestand')
  const folgen=ui('leseFolgen'),pause=ui('lesePause')
  let blattNr=-1,spuren,stellen=[],teil=0,aktiv=-1,versatz=0
+ let pausiert=false,position=0,versuche=0,letzterFehler=-10,weiterTimer
  let spieler,timer,warte,api,fertig=false,bereit=false,folgeNr=0
  function schnitte(text){
   // An Satzzeichen, bei langen Sätzen auch an Wortgrenzen teilen.
@@ -66,6 +67,17 @@ const Hoerbuch=(()=>{
   return spuren.slice(0,teil).reduce((z,x)=>z+x[3]-x[2],0)+Math.max(0,sek-start)
  }
  function licht(){
+  abgleichen()
+  const [,dauer,start,ende]=spuren[teil]
+  const sek=spieler?.getCurrentTime?.()
+  if(Number.isFinite(sek)&&sek>=start){
+   position=sek
+   if(ende<dauer&&sek>=ende){
+    abschliessen()
+    spieler.pauseVideo()
+    return
+   }
+  }
   const t=laufzeit()+versatz
   const i=Math.max(0,stellen.findLastIndex(s=>s.ab<=t))
   zeigen(i)
@@ -74,8 +86,8 @@ const Hoerbuch=(()=>{
   const seite=ui('seiten'),h=seite.clientHeight,el=stellen[i].el
   if(el.getBoundingClientRect().height<=h-12)return
   const zeilen=el.getClientRects()
-  const ende=stellen[i+1]?.ab??spuren.reduce((z,x)=>z+x[3]-x[2],0)
-  const zeile=zeilen[Math.max(0,Math.min(zeilen.length-1,Math.floor((t-stellen[i].ab)/(ende-stellen[i].ab)*zeilen.length)))]
+  const abschnittEnde=stellen[i+1]?.ab??spuren.reduce((z,x)=>z+x[3]-x[2],0)
+  const zeile=zeilen[Math.max(0,Math.min(zeilen.length-1,Math.floor((t-stellen[i].ab)/(abschnittEnde-stellen[i].ab)*zeilen.length)))]
   if(zeile&&(zeile.bottom>h-5||zeile.top<0))seite.scrollTop+=zeile.top-h*.25
  }
  function ruecken(delta){
@@ -83,10 +95,27 @@ const Hoerbuch=(()=>{
   versatz=stellen[i].ab-laufzeit()
   zeigen(i,true)
  }
+ function stoerung(code){
+  // Nur einen vorübergehenden Wiedergabefehler erneut versuchen.
+  // Ein blockiertes Video oder eine bewusste Pause bleibt unangetastet.
+  if(code===5&&bereit&&!fertig&&!pausiert&&
+     versuche<3&&position-letzterFehler>=5){
+   versuche++
+   letzterFehler=position
+   // Zuerst die laufende Sitzung erhalten, danach den Player neu aufbauen.
+   if(versuche===1){
+    clearInterval(timer)
+    status.textContent='Lesung wird fortgesetzt …'
+    starten(Math.max(spuren[teil][2],position-0.5))
+   }else oeffnen(true)
+  }else fehler()
+ }
  function fehler(){
+  clearTimeout(weiterTimer)
   clearTimeout(warte)
   clearInterval(timer)
-  status.textContent='Wiedergabe nicht möglich. Öffne die Aufnahme auf YouTube.'
+  status.textContent='Lesung unterbrochen. Versuche es hier erneut oder öffne YouTube.'
+  ui('leseLink').href='https://www.youtube.com/watch?v='+spuren[teil][0]+'&t='+Math.floor(position)+'s'
   pause.disabled=false
   pause.textContent='Erneut laden'
   bereit=false
@@ -97,30 +126,58 @@ const Hoerbuch=(()=>{
   ui('lesetitel').textContent='Blatt '+(blattNr+1)+' · Teil '+(teil+1)+' von '+spuren.length
   return {videoId:id,startSeconds:start,...(ende<dauer?{endSeconds:ende}:{})}
  }
+ // Die Reihenfolge bleibt im selben YouTube-Player. Ein angeschnittenes
+ // Schlussstück darf nicht über die Blattgrenze hinauslaufen.
+ function starten(ab){
+  const video=daten()
+  if(spuren.length>1)spieler.loadPlaylist(spuren.map(s=>s[0]),teil,ab??video.startSeconds)
+  else spieler.loadVideoById({...video,startSeconds:ab??video.startSeconds})
+ }
+ function abgleichen(){
+  const index=spieler?.getPlaylistIndex?.()
+  if(Number.isInteger(index)&&index>=0&&index<spuren.length&&index!==teil){
+   teil=index
+   versuche=0
+   letzterFehler=-10
+   position=spuren[teil][2]
+   daten()
+  }
+ }
+ function abschliessen(){
+  clearTimeout(weiterTimer)
+  clearInterval(timer)
+  fertig=true
+  zeigen(-1)
+  status.textContent='Ende dieses Blatts'
+  pause.textContent='↻ Nochmals'
+ }
  function wechsel(e){
   if(e.target!==spieler||dock.hidden||!bereit)return
   clearInterval(timer)
   if(e.data===1){
+   clearTimeout(weiterTimer)
+   abgleichen()
+   pausiert=false
    film.pause()
    if(fertig){fertig=false;versatz=0}
    status.textContent='Hans Sigl · Reclam Hörbücher'
    pause.textContent='Ⅱ Pause'
-   licht()
    timer=setInterval(licht,180)
+   licht()
   }else if(e.data===0){
    if(teil+1<spuren.length){
-    teil++
     status.textContent='Nächster Teil …'
-    spieler.loadVideoById(daten())
-   }else{
-    fertig=true
-    zeigen(-1)
-    status.textContent='Ende dieses Blatts'
-    pause.textContent='↻ Nochmals'
-   }
-  }else if(e.data===2||e.data===5){
+    const folge=teil+1
+    // Nur einspringen, wenn die Liste nach dem Ende stehen geblieben ist.
+    clearTimeout(weiterTimer)
+    weiterTimer=setTimeout(()=>{
+     if(spieler?.getPlayerState()===0&&spieler.getPlaylistIndex()===folge-1)
+      spieler.playVideoAt(folge)
+    },1800)
+   }else abschliessen()
+  }else if(!fertig&&(e.data===2||e.data===5)){
    pause.textContent='▶ Start'
-   if(!fertig&&e.data===2)licht()
+   if(e.data===2)licht()
   }
  }
  function laden(){
@@ -136,6 +193,7 @@ const Hoerbuch=(()=>{
  }
  function stoppen(){
   folgeNr++
+  clearTimeout(weiterTimer)
   clearTimeout(warte)
   clearInterval(timer)
   spieler?.destroy?.()
@@ -144,7 +202,7 @@ const Hoerbuch=(()=>{
   bereit=fertig=false
   zeigen(-1)
  }
- async function oeffnen(){
+ async function oeffnen(fortsetzung=false){
   stoppen()
   const nr=folgeNr
   const filter=document.querySelector('#letter select')
@@ -154,11 +212,17 @@ const Hoerbuch=(()=>{
   dock.hidden=false
   ui('klang').hidden=true
   knopf.setAttribute('aria-expanded','true')
-  teil=versatz=0
   spuren=lesespuren[blattNr]
+  pausiert=false
+  if(!fortsetzung){
+   teil=versatz=versuche=0
+   letzterFehler=-10
+   position=spuren[0][2]
+  }
   vorbereiten()
   const erste=daten()
-  status.textContent='YouTube wird geladen …'
+  erste.startSeconds=Math.max(erste.startSeconds,position-0.5)
+  status.textContent=fortsetzung?'Lesung wird fortgesetzt …':'YouTube wird geladen …'
   pause.disabled=true
   pause.textContent='▶ Start'
   warte=setTimeout(fehler,15000)
@@ -176,11 +240,11 @@ const Hoerbuch=(()=>{
       bereit=true
       pause.disabled=false
       status.textContent='YouTube · Warte auf den Beginn der Lesung …'
-      e.target.loadVideoById(erste)
+      starten(erste.startSeconds)
      },
      onStateChange:wechsel,
      onAutoplayBlocked:()=>{if(nr===folgeNr){status.textContent='Zum Hören auf Start tippen.';pause.textContent='▶ Start'}},
-     onError:()=>{if(nr===folgeNr)fehler()}
+     onError:e=>{if(nr===folgeNr)stoerung(e.data)}
     }})
   }catch{if(nr===folgeNr)fehler()}
  }
@@ -198,9 +262,9 @@ const Hoerbuch=(()=>{
  ui('leseZurueck').onclick=()=>ruecken(-1)
  folgen.onchange=()=>{if(folgen.checked)zeigen(aktiv,true)}
  pause.onclick=()=>{
-  if(!bereit)return oeffnen()
-  if(fertig){fertig=false;teil=versatz=0;spieler.loadVideoById(daten())}
-  else if(spieler.getPlayerState()===1)spieler.pauseVideo()
+  if(!bereit){versuche=0;letzterFehler=-10;return oeffnen(true)}
+  if(fertig){fertig=false;teil=versatz=versuche=0;letzterFehler=-10;position=spuren[0][2];starten()}
+  else if(spieler.getPlayerState()===1){pausiert=true;spieler.pauseVideo()}
   else spieler.playVideo()
  }
  film.addEventListener('play',schliessen)
