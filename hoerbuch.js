@@ -102,12 +102,10 @@ const Hoerbuch=(()=>{
      versuche<3&&position-letzterFehler>=5){
    versuche++
    letzterFehler=position
-   // Zuerst die laufende Sitzung erhalten, danach den Player neu aufbauen.
-   if(versuche===1){
-    clearInterval(timer)
-    status.textContent='Lesung wird fortgesetzt …'
-    starten(Math.max(spuren[teil][2],position-0.5))
-   }else oeffnen(true)
+   // Die aktive Liste und die Abspielberechtigung bleiben erhalten.
+   clearInterval(timer)
+   status.textContent='Lesung wird fortgesetzt …'
+   starten(Math.max(spuren[teil][2],position-0.5))
   }else fehler()
  }
  function fehler(){

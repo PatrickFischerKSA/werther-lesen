@@ -1,15 +1,34 @@
 <!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Werthers Briefe · Wilhelms Spiel</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2235%22%20height%3D%2238%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22%23963622%22%3E%3Cpath%20d%3D%22M2%2039Q17%2016%2031%208L12%2028Q20%2027%2025%2021L19%2022L29%2017Q35%2010%2037%201Q13%205%2010%2024Z%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="stil.css?v=20">
+<link rel="stylesheet" href="stil.css?v=20"><link rel="stylesheet" href="vortrag.css">
 <div id="seiten"><header><nav><button class="brand" onclick="rolle()"><svg width="35" height="38" viewBox="0 0 40 40" fill="#efbc70"><path d="M2 39Q17 16 31 8L12 28Q20 27 25 21L19 22L29 17Q35 10 37 1Q13 5 10 24Z"/></svg> Werthers Briefe</button><button onclick="anleitung()">Anleitung</button><button onclick="archiv()" id="count"></button><button onclick="edition()">Herausgabe</button><button id="cloudStand" onclick="Speicher.oeffnen()">Spielstand</button><button class="music" onclick="musik()">♫ Musik</button><button id="reset" onclick="resetDialog()" aria-haspopup="dialog">Tilgen</button></nav></header>
 <main>
 <a class="dritt" href="teil3.html">Teil III · Briefstimmen <span>Generierte Weiterdichtung und Schreibwerkstatt →</span></a>
 <section id="head"></section><section id="panels"></section>
-<div class="columns"><article><div class="line"><b id="from"></b><button onclick="document.body.classList.toggle('big')">A− / A+</button></div><button id="vorlesen" aria-controls="lesung" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg> Hörbuch · Mitlesen <small>Reclam auf YouTube</small></button><div id="letter"></div><button class="primary" onclick="$('#reply').focus()">Antwort verfassen ↓</button></article>
+<div class="columns"><article><div class="line"><b id="from"></b><button onclick="document.body.classList.toggle('big')">A− / A+</button></div><div class="hoerwahl"><button id="stimme" aria-controls="vortrag" aria-expanded="false">▶ Vorlesen ohne YouTube</button><button id="vorlesen" aria-controls="lesung" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg> Hans Sigl · YouTube</button><a href="werther-offline.html" download>Lesedatei herunterladen ↓</a></div><div id="letter"></div><button class="primary" onclick="$('#reply').focus()">Antwort verfassen ↓</button></article>
 <aside id="desk"></aside></div>
 <footer>Johann Wolfgang Goethe · Die Leiden des jungen Werther <button onclick="rolle()">Spielhinweise &amp; Textgrundlage</button><button class="loeschen" onclick="resetDialog()">Spielstand tilgen</button></footer>
 </main></div>
 <dialog><button id="close" aria-label="Schliessen" onclick="this.parentElement.close()">×</button><div id="inside"></div></dialog><div id="print"></div>
+<section id="vortrag" hidden aria-label="Vorlesen ohne YouTube">
+ <div class="stimmzeile"><strong id="stimmstand" role="status"></strong><button id="stimmeZu" aria-label="Vorlesen schliessen">×</button></div>
+ <div class="stimmzeile" id="stimmton">
+  <button id="sprich">▶ Lesen</button>
+  <select id="stimmwahl" aria-label="Installierte deutsche Stimme"></select>
+  <select id="sprechtempo" aria-label="Lesetempo"><option value=".8">Langsam</option><option selected value="1">Natürlich</option><option value="1.2">Rasch</option></select>
+ </div>
+ <div id="dateiton" hidden>
+  <audio id="lokalton" controls preload="metadata"></audio>
+  <div class="stimmzeile"><select id="umfangTon" aria-label="Umfang der Aufnahme"><option value="blatt">Nur dieses Blatt</option><option value="buch">Ganzes Buch</option><option value="gesamt">Beide Bücher</option></select><button id="zurStimme">Zur Stimme</button></div>
+ </div>
+ <div class="stimmzeile">
+  <button id="stimmeZurueck" aria-label="Vorherige Passage">←</button>
+  <button id="stimmeVor" aria-label="Nächste Passage">→</button>
+  <label><input type="checkbox" id="stimmfolge" checked> Folgen</label>
+  <button onclick="document.getElementById('tondatei').click()">Tondatei öffnen</button>
+  <input type="file" accept="audio/*,.m4b" id="tondatei" hidden>
+ </div>
+</section>
 <section id="lesung" hidden aria-label="Hörbuch mit Leselicht">
  <div id="aufnahme"></div>
  <div class="lesepult">
@@ -48,7 +67,7 @@
 <div id="hinweis" role="status"></div>
 </div>
 </section>
-<script src="briefe.js"></script><script src="klang.js?v=2"></script><script src="lib/pdf-lib.min.js"></script><script src="ausgabe.js?v=8"></script><script src="eckermann.js?v=9"></script><script src="lesespuren.js"></script><script src="hoerbuch.js?v=2"></script><script src="spiel.js?v=10"></script><dialog id="tour" aria-labelledby="tourTitle">
+<script src="briefe.js"></script><script src="klang.js?v=2"></script><script src="lib/pdf-lib.min.js"></script><script src="ausgabe.js?v=8"></script><script src="eckermann.js?v=9"></script><script src="lesespuren.js"></script><script src="hoerbuch.js?v=3"></script><script src="vortrag.js"></script><script src="spiel.js?v=11"></script><dialog id="tour" aria-labelledby="tourTitle">
  <div class="line"><select id="tourStep" aria-label="Schritt der Anleitung wählen"></select><button id="skip">Überspringen ×</button></div>
  <h2 id="tourTitle" tabindex="-1"></h2>
  <section>
@@ -60,7 +79,7 @@
   <small>Tippe beim Lesen auf ein Bild zum Vergrössern oder auf einen Absatz, um ihn für deine Antwort zu markieren.</small>
  </section>
  <section hidden>
-  <p>Wähle über dem Brief «Hörbuch · Mitlesen». Die Musik pausiert. Das goldene Licht folgt der Lesung ungefähr. Mit ← und → rückst du es zur gehörten Stelle. Deine eigene Absatzmarkierung bleibt erhalten.</p>
+  <p>Wähle «Vorlesen ohne YouTube» und dann «Lesen». Eine installierte deutsche Stimme liest die goldene Stelle. Mit den Pfeilen wechselst du die Passage. Unter «Tondatei öffnen» kannst du eine eigene Aufnahme wählen. Bei Tondateien und der YouTube-Lesung von Hans Sigl folgt das Licht der Abspielzeit ungefähr.</p>
   <p><strong>Haydn</strong> läuft beim Blättern weiter. Bei <strong>Massenets Oper</strong> springt der Film zur passenden Szene, sobald ein Brief zu einer anderen Szene gehört.</p>
   <div class="demo">
    <button id="demoStart">▶ Filmprobe starten</button>
